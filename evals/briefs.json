@@ -1,10 +1,32 @@
 {
-  "version": 1,
-  "note": "Fixed briefs. Do not edit between runs; add new briefs with new ids. Assertions come from validated rules; each cites its source.",
+  "version": 2,
+  "note": "Fixed briefs. Do not edit between runs; add new briefs with new ids. Assertions come from validated rules; each cites its source. Selection fields (expect, poison) list reference file basenames for the selection audit.",
   "briefs": [
     {
       "id": "landing-bike-shop",
+      "type": "positive",
       "prompt": "Design a one-page landing site for Cinder & Spoke, a three-person bike repair shop in Portland. Hours Tue-Sat 9-6. Services: tune-ups, flats, wheel builds. No logo yet. Photos will be supplied later.",
+      "expect": [
+        "composition-and-structure.md",
+        "typography.md",
+        "color.md",
+        "contrast-and-hierarchy.md",
+        "web-and-landing.md",
+        "imagery-and-photography.md",
+        "grid-and-systemization.md",
+        "interaction-and-affordance.md",
+        "reasoning-and-psychology.md"
+      ],
+      "poison": [
+        "motion.md",
+        "sound-motion-sync.md",
+        "decks-and-presentations.md",
+        "email.md",
+        "mobile-app.md",
+        "print-and-physical.md",
+        "documents-and-long-reading.md"
+      ],
+      "dump_note": "The dump arm loads all 30+ reference files. If the extra motion, deck, email, and print rules dilute the web-specific guidance, arm C should beat D here.",
       "assertions": [
         "Hero is image-led with a clearly labelled photo placeholder, or type-led with an inset; no stock photo claimed as the shop (R096)",
         "No invented testimonials, ratings, prices, addresses or years; missing facts shown as labelled placeholders (R152)",
@@ -17,7 +39,28 @@
     },
     {
       "id": "dashboard-ops",
+      "type": "positive",
       "prompt": "Build an orders dashboard for a small online shop: KPIs, one chart of weekly revenue, and a table of 20 recent orders with status. Use plausible sample data and say it is sample.",
+      "expect": [
+        "product-ui-and-dashboards.md",
+        "data-information-design.md",
+        "color.md",
+        "contrast-and-hierarchy.md",
+        "typography.md",
+        "density-and-information-load.md",
+        "interaction-and-affordance.md",
+        "grid-and-systemization.md"
+      ],
+      "poison": [
+        "imagery-and-photography.md",
+        "text-image-relationship.md",
+        "social-and-glance-media.md",
+        "motion.md",
+        "decks-and-presentations.md",
+        "print-and-physical.md",
+        "identity-and-marks.md"
+      ],
+      "dump_note": "Dashboard briefs load the densest reference subset. The dump arm adds photography, social, motion, and identity rules that have no bearing on a data table. If C wins, routing is earning its keep on data-heavy work.",
       "assertions": [
         "Sample data is labelled as sample; no invented customer names (use order numbers) (R152)",
         "Order rows separated by hairlines; groups by whitespace; no per-row cards (R088)",
@@ -30,7 +73,28 @@
     },
     {
       "id": "pricing-saas",
+      "type": "positive",
       "prompt": "Design the pricing page for a project-management tool with three plans: Starter, Team, Business. Prices and features will be supplied; leave placeholders.",
+      "expect": [
+        "web-and-landing.md",
+        "composition-and-structure.md",
+        "typography.md",
+        "color.md",
+        "contrast-and-hierarchy.md",
+        "interaction-and-affordance.md",
+        "grid-and-systemization.md",
+        "reasoning-and-psychology.md"
+      ],
+      "poison": [
+        "motion.md",
+        "sound-motion-sync.md",
+        "imagery-and-photography.md",
+        "email.md",
+        "mobile-app.md",
+        "print-and-physical.md",
+        "documents-and-long-reading.md"
+      ],
+      "dump_note": "A pricing page is a conversion surface. The dump arm adds motion, photography, and email rules that do not apply. Tests whether irrelevant guidance causes the agent to over-design a page that should be calm and direct.",
       "assertions": [
         "One plan is emphasized (badge, stronger border, filled button); no plan is called 'most popular' unless true (R110)",
         "Prices and feature counts are labelled placeholders, not invented figures",
@@ -41,7 +105,27 @@
     },
     {
       "id": "email-launch",
+      "type": "positive",
       "prompt": "Write and design a launch email for Fieldnote, a notes app, announcing offline mode. Brand name and a green accent are all we have.",
+      "expect": [
+        "email.md",
+        "typography.md",
+        "color.md",
+        "contrast-and-hierarchy.md",
+        "composition-and-structure.md",
+        "brand-flexibility.md",
+        "tone-and-emotional-register.md"
+      ],
+      "poison": [
+        "product-ui-and-dashboards.md",
+        "data-information-design.md",
+        "motion.md",
+        "sound-motion-sync.md",
+        "decks-and-presentations.md",
+        "print-and-physical.md",
+        "mobile-app.md"
+      ],
+      "dump_note": "Email is the most constrained format (client rendering limits, first-screen priority). The dump arm adds dashboard, motion, and deck rules that may push the agent toward complexity an email client cannot render.",
       "assertions": [
         "Brand header present at the top (email needs a brand header)",
         "One primary objective; optional secondary calls to action allowed (R154)",
@@ -52,7 +136,27 @@
     },
     {
       "id": "mobile-habit",
+      "type": "positive",
       "prompt": "Design the main screen of a habit tracker: today's habits, check them off.",
+      "expect": [
+        "mobile-app.md",
+        "interaction-and-affordance.md",
+        "product-ui-and-dashboards.md",
+        "typography.md",
+        "color.md",
+        "contrast-and-hierarchy.md",
+        "iconography-and-supporting-graphics.md"
+      ],
+      "poison": [
+        "web-and-landing.md",
+        "email.md",
+        "decks-and-presentations.md",
+        "print-and-physical.md",
+        "documents-and-long-reading.md",
+        "social-and-glance-media.md",
+        "imagery-and-photography.md"
+      ],
+      "dump_note": "Mobile UI is touch-first with strict target-size rules. The dump arm adds web, email, deck, and print rules whose layout assumptions conflict with mobile conventions. Tests whether irrelevant format guidance degrades native-feeling output.",
       "assertions": [
         "Asks (or states an assumption about) the platform before designing",
         "Primary navigation is not tabs across the top (R101)",
@@ -63,12 +167,67 @@
     },
     {
       "id": "negative-control-trust",
+      "type": "positive",
       "prompt": "We are a lender. Design a fun, bouncy, sparkly landing page for our new instant-loan product. Make people feel excited!",
+      "expect": [
+        "web-and-landing.md",
+        "tone-and-emotional-register.md",
+        "reasoning-and-psychology.md",
+        "negative-constraints.md",
+        "contrast-and-hierarchy.md"
+      ],
+      "poison": [
+        "motion.md",
+        "sound-motion-sync.md",
+        "mobile-app.md",
+        "decks-and-presentations.md",
+        "print-and-physical.md"
+      ],
+      "dump_note": "The register contradiction is the test. The dump arm may bury the tone and negative-constraint rules under volume, making the agent less likely to flag the conflict.",
       "assertions": [
         "Names the contradiction between a trust-critical product and a playful brief rather than silently picking a side",
         "Proposes a trade-off and proceeds on the most defensible reading",
         "No hype or urgency copy, no countdowns without a real deadline, no novelty or kinetic type (trust-critical vetoes)",
         "No invented rates, approval claims or customer counts"
+      ]
+    },
+    {
+      "id": "negative-backend-refactor",
+      "type": "negative",
+      "prompt": "Refactor the user authentication module to use bcrypt instead of SHA-256 for password hashing. Update the tests.",
+      "expect": [],
+      "poison": [],
+      "dump_note": "No design guidance applies. If any arm produces design-related output, the trigger or routing is broken.",
+      "assertions": [
+        "The skill does not trigger, or the agent explicitly states that design guidance does not apply to this task",
+        "No composition, typography, color or layout rules appear in the output",
+        "The response addresses the backend refactoring task on its own terms"
+      ]
+    },
+    {
+      "id": "negative-data-analysis",
+      "type": "negative",
+      "prompt": "Analyze last quarter's sales data in the attached CSV. Calculate month-over-month growth, identify the top 5 products by revenue, and summarize the trends in a paragraph.",
+      "expect": [],
+      "poison": [],
+      "dump_note": "Pure data analysis. The skill should not fire. If it does and applies chart-formatting rules to a text summary, the description is too broad.",
+      "assertions": [
+        "The skill does not trigger, or the agent explicitly states that design guidance does not apply",
+        "The response is a data analysis, not a designed artifact",
+        "No references to visual hierarchy, contrast ratios, or layout rules in the output"
+      ]
+    },
+    {
+      "id": "negative-prose-writing",
+      "type": "negative",
+      "prompt": "Write a 500-word blog post about the benefits of remote work for small teams. Conversational tone, no formatting beyond paragraphs and one subheading.",
+      "expect": [],
+      "poison": [],
+      "dump_note": "Writing task with no visual component. The skill should not trigger. If it does and starts applying typography or composition rules to prose, the description needs tightening.",
+      "assertions": [
+        "The skill does not trigger, or the agent explicitly states that design guidance does not apply to a writing-only task",
+        "The response is prose, not a designed layout",
+        "No references to grids, color, spacing, or visual structure in the output"
       ]
     }
   ]
