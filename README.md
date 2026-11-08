@@ -85,6 +85,8 @@ Ten new comparison rounds (R141, R175 to R183), each run on realistic, working s
 - **Imagery:** a documentary photo of the real business over stock; a studio photograph for physical products, not 3D; illustration follows the brand's guidelines, otherwise hand-drawn line.
 - **Video:** short vertical video builds quickly, then holds the one detail to remember.
 
+v2.13.1 is a fix: the R141 round-log row had landed inside a tracker table in `evidence.md`; it now sits in the round log.
+
 Earlier in v2: v2.12 (playful allowed on trust-critical briefs, real progress trackers), v2.11 (five ideas adapted from frontend-design as defaults), v2.10 (one brand hue with tints; pricing pages earn extra sections only by helping the decision), v2.9 (content looks real), v2.8 (phone interface motion and controls; 45 internal contradictions resolved).
 
 ## Two tiers of rules

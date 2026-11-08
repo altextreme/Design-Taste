@@ -4,7 +4,7 @@ description: "Anthony Tackett's design prescription. Apply it whenever you gener
 license: MIT. See LICENSE; third-party credits in NOTICE.md.
 metadata:
   author: Anthony Tackett
-  version: "2.13"
+  version: "2.13.1"
 ---
 
 # Design Taste — Anthony's Prescription
