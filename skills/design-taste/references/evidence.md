@@ -1,12 +1,12 @@
 # Design Taste: Evidence
 
-Each principle in principles/*.md cites rounds (R001–R174). This file holds the coverage tracker and the round log those citations point to. Read it only to resolve ambiguity or to quote his reasoning.
+Each principle in principles/*.md cites rounds (R001–R183). This file holds the coverage tracker and the round log those citations point to. Read it only to resolve ambiguity or to quote his reasoning.
 
 ## Coverage Tracker
 
 Legend: ⬜ untested · 🟨 partial · ✅ resolved · 🔁 ambiguous — branch deeper
 
-**Progress: 116 / 126 resolved across 94 rounds, 9 partial, 1 flagged (🔁)** · Composition 17/17 · Typography 12/13 · Color 10/10 · Hierarchy 4/4 · Motion 14/18 · Tone 5/5 · Material 7/8 · Imagery 6/6 · Iconography 5/5 · Grid 3/3 · Brand 3/3 · Text/Image 4/4 · Data 4/4 · Interaction 4/7 · Sync 3/3 · Density 3/4 · Series 2/2 · Culture 3/3 · Imperfection 2/2 · Negative Constraints 5/5
+**Progress: 120 / 132 resolved across 99 rounds, 12 partial, 0 flagged (🔁)** · Composition 17/17 · Typography 13/14 · Color 10/10 · Hierarchy 4/4 · Motion 14/18 · Tone 5/5 · Material 9/9 · Imagery 6/6 · Iconography 5/5 · Grid 3/3 · Brand 3/3 · Text/Image 4/4 · Data 5/7 · Interaction 4/7 · Sync 3/3 · Density 3/4 · Series 2/2 · Culture 3/3 · Imperfection 2/2 · Negative Constraints 5/5
 
 ### Composition & Structure (COMP)
 | ID | Dimension | Status | Rounds |
@@ -44,7 +44,8 @@ Legend: ⬜ untested · 🟨 partial · ✅ resolved · 🔁 ambiguous — branc
 | TYPE-10 | Alignment logic | ✅ | R030 |
 | TYPE-11 | All-caps vs. mixed case | ✅ | R028 |
 | TYPE-12 | Italics usage | ✅ | R025 |
-| TYPE-13 | Weight on controls: medium vs regular | 🟨 | R170 (queue 9; one round) |
+| TYPE-13 | Weight on controls: medium vs regular | ✅ | R170 (phone), R180 (desktop) |
+| TYPE-14 | Case on product screens: sentence case vs Title Case | 🟨 | R180 (one round; Title Case) |
 
 ### Color (COLR)
 | ID | Dimension | Status | Rounds |
@@ -110,7 +111,8 @@ Legend: ⬜ untested · 🟨 partial · ✅ resolved · 🔁 ambiguous — branc
 | MATL-05 | Glow / light emission | ✅ | R064 |
 | MATL-06 | Texture as decoration vs. meaning | ✅ | R062, R064 |
 | MATL-07 | Surface treatments: one per role vs the same box everywhere | ✅ | R159 (queue 49) |
-| MATL-08 | Left-edge stripe on cards vs a hairline frame | 🔁 | R170 (queue 13; confounded with fill, outline and radius; retest queue 76) |
+| MATL-08 | Left-edge stripe on cards vs a hairline frame | ✅ | R170 (confounded), R177 (isolated: no stripe; a stripe must carry meaning) |
+| MATL-09 | Corner radius amount on product screens: slight vs medium vs soft | ✅ | R177 (Depends: by tone), R178 (serious: slight; playful: medium, not soft or fully rounded) |
 
 ### Imagery & Photography (IMG)
 | ID | Dimension | Status | Rounds |
@@ -160,6 +162,9 @@ Legend: ⬜ untested · 🟨 partial · ✅ resolved · 🔁 ambiguous — branc
 | DATA-02 | Iconographic vs. literal representation | ✅ | R075 |
 | DATA-03 | Label density | ✅ | R074 |
 | DATA-04 | Numerals in stacked currency: tabular vs proportional | ✅ | R170 (queue 11; "always") |
+| DATA-05 | Colors for several series on one chart: brand tints vs a hue per series vs gray plus one highlight | 🟨 | R175 (one round) |
+| DATA-06 | Chart type for shares of a whole: donut vs sorted bars vs one split bar | ✅ | R175 (four parts), R183 (seven parts, two close in size) |
+| DATA-07 | Stat card contents: number vs plus change vs plus change and trend line | 🟨 | R175 (one round) |
 
 ### Interaction & Affordance (INTR)
 | ID | Dimension | Status | Rounds |
@@ -219,7 +224,7 @@ Legend: ⬜ untested · 🟨 partial · ✅ resolved · 🔁 ambiguous — branc
 
 ## Coverage Tracker, Phase 2: Channels, Formats & Media
 
-Started 2026-10-07. Phase 1 (above) resolved the foundation across 108 dimensions. Phase 2 tests how it carries into specific channels, formats and media. Each dimension is one comparison round; the Phase 1 rules are the control. **Progress: 48 / 52 resolved, 0 partial, 0 flagged (🔁).** Order of work: Product UI, Web, Social, Email, Decks, Documents, Mobile, Print, Identity, Media.
+Started 2026-10-07. Phase 1 (above) resolved the foundation across 108 dimensions. Phase 2 tests how it carries into specific channels, formats and media. Each dimension is one comparison round; the Phase 1 rules are the control. **Progress: 51 / 62 resolved, 11 partial, 0 flagged (🔁).** Order of work: Product UI, Web, Social, Email, Decks, Documents, Mobile, Print, Identity, Media.
 
 ### Product UI & Dashboards (UI)
 | ID | Dimension | Status | Rounds |
@@ -242,6 +247,14 @@ Started 2026-10-07. Phase 1 (above) resolved the foundation across 108 dimension
 | UI-16 | Unfinished setup: a quiet pointer, not a recurring progress nag | ✅ | R167 (queue 58, Zeigarnik) |
 | UI-17 | Waits: never pad; show real stages for a real wait; say what was checked on a fast result | ✅ | R167 (conflict), R168 (resolved: truth and frequency separate the cases) |
 | UI-18 | Dashboard containment: open sections vs sections in panels vs everything boxed | 🟨 | R173 (eval run 4), R174 (one round; metric cards and grouping won, row cards rejected on follow-up) |
+| UI-19 | First load of a list: labelled spinner vs skeleton rows vs rows streaming in | 🟨 | R176 (one round) |
+| UI-20 | Refresh of a list on screen: swap to skeleton vs keep rows | ✅ | R176 (asked-for refresh: skeleton), R183 (automatic refresh: update in place, tint new rows) |
+| UI-21 | Long work list: numbered pages vs Show more vs loading as you scroll | 🟨 | R176 (one round) |
+| UI-22 | Gap between groups vs within: about 1.5x vs 3x vs 5x, open groups | 🟨 | R177 (one round; 3x, agrees with the 3 to 4x default) |
+| UI-23 | When a field is first checked: on Save vs on leaving the field vs as you type | 🟨 | R179 (one round; agrees with the default) |
+| UI-24 | Marking fields: asterisk on required vs "optional" on the rest vs both | 🟨 | R179 (one round; with a line above the form saying all fields are required unless marked) |
+| UI-25 | Desktop container for a medium task: dialog vs side panel vs own page | 🟨 | R179 (one round; five fields) |
+| UI-26 | Keyboard focus indicator: dark outline outside vs brand ring inside vs brand ring with halo | ✅ | R180 (stated: brand color, outside), R183 (shown: brand green outline beat dark) |
 
 ### Mobile App (MOB)
 | ID | Dimension | Status | Rounds |
@@ -259,7 +272,7 @@ Started 2026-10-07. Phase 1 (above) resolved the foundation across 108 dimension
 | WEB-04 | Pricing and comparison tables | ✅ | R110 |
 | WEB-05 | Eyebrow labels above headings | ✅ | R097, R130 (case by case) |
 | WEB-06 | Card accents (stripe, border, fill) | ✅ | R102, R103 |
-| WEB-07 | Business stock photography vs. real vs. none | ⬜ | |
+| WEB-07 | Business stock photography vs. real vs. none | 🟨 | R181 (one round; documentary of the business) |
 | WEB-08 | Hero photo scale when the work is the evidence; how to show a set of equal items | ✅ | R157 (queue 47; the type-led exemption was not re-tested) |
 | WEB-09 | Extra section on a pricing page: functional estimator vs nothing vs decorative mock | 🟨 | R172 (one round) |
 ### Social & Glance Media (SOC)
@@ -298,6 +311,7 @@ Started 2026-10-07. Phase 1 (above) resolved the foundation across 108 dimension
 | PRNT-01 | Large format: hierarchy by viewing distance | ✅ | R138 |
 | PRNT-02 | Packaging and label | ✅ | R139 |
 | PRNT-03 | Stationery and business card | ✅ | R140 |
+| R141 | MEDIA-03 | A 9:16 short video built from one photograph (four crops) with four on-screen lines ending on "Thursdays, 6–7 PM"; only how long each scene holds changes: A even, 3 s each (12 s); B fast, 1.4 s each (5.6 s); C quick build at 1.6 s, then 4 s on the final detail (8.8 s). Built 2026-10-10, answered 2026-11-08 after the standard answer form was added. | **C: quick build, long hold on the key detail** | Even pacing feels slow for a feed and he would scroll past; fast cuts are too quick to read the time and day; holding on the last line lands the point he needs to remember; a varied rhythm feels edited by a person, not a template. |
 
 ### Identity & Marks (IDNT)
 | ID | Dimension | Status | Rounds |
@@ -308,9 +322,9 @@ Started 2026-10-07. Phase 1 (above) resolved the foundation across 108 dimension
 ### Imagery & Media Production (MEDIA)
 | ID | Dimension | Status | Rounds |
 |---|---|---|---|
-| MEDIA-01 | Illustration style (when imagery is not photographic) | ⬜ | |
-| MEDIA-02 | 3D and product render | ⬜ | |
-| MEDIA-03 | Short-form video pacing (9:16) | ⬜ | round 141 built (rounds/141-MEDIA-03.html), awaiting Anthony's pick |
+| MEDIA-01 | Illustration style (when imagery is not photographic) | ✅ | R181 (Depends: brand tone), R182 (brand guidelines first; otherwise hand-drawn line for serious and playful alike, flat vector generic) |
+| MEDIA-02 | 3D and product render | 🟨 | R181 (one round; studio photo for physical goods, 3D for software and abstract ideas) |
+| MEDIA-03 | Short-form video pacing (9:16) | 🟨 | R141 (one round; quick build, long hold on the key detail) |
 | MEDIA-04 | Captions and subtitles | ✅ | R109 (conditional) |
 | MEDIA-05 | End cards and logo animation | ✅ | R122 |
 
@@ -583,6 +597,15 @@ Started 2026-10-10. Phases 1 and 2 recorded what Anthony picks. Phase 3 records 
 | R172 | COLR-11, WEB-09 | Queue 78 and 79 on whole pieces built from one template: a pricing page and an orders dashboard at three color levels (accent only; one hue with tints, a solid key card and hue-colored chart; many hues on cards and tiles), changing only color; and the pricing page's middle section as a team-size estimator, nothing, or a decorative product mock. | **Both color sets: one hue with tints best, many hues worst. Middle: estimator best, decorative mock worst, nothing a fallback.** | 2 strikes the right balance of color; 3 has too many conflicting colors (both pages). The estimator makes a lot of sense and adds value; the mock has nothing to do with pricing; nothing is a nice fallback. Note: the moderate version sat in position 2 both times. |
 | R173 | brief vetoes (trust-critical), goal gradient, placeholder shape | Eval run 4, head-to-head (`evals/log.md`): design-taste v2.11 vs frontend-design, two blind pieces each per brief. Read with runs 1 and 3 for the lender brief. | **frontend-design 4 bests, design-taste 2; worst 3 each. Lender: playful-and-clear beat the skill's sober page (third run running). Habit: a bar-graph tracker "brilliant". Pricing: check marks beat text placeholders.** | Lender: "the right balance between fun/colorful/playful and serious"; the skill's version "ignored the fun/playful aspects of the brief". Habit: "the bar-graph inspired tracker at the top… is brilliant"; the skill's "way too generic". Dashboard: the skill's sections were "just a bunch of content floating", "not containerized enough" (queued for a round, R174). |
 | R174 | UI-18 | One orders dashboard from one template at three containment levels, changing only boxing: open sections on white with hairline rows; sections in panels on a tinted page with hairline rows; everything boxed (each KPI, the chart, the filter bar and every table row as its own card) on a tinted page. | **Everything boxed best; open worst.** | "1 does a great job of grouping things. 3 has everything on a white background, and I struggle with that lack of hierarchy." Follow-up: "I didn't even notice the row by row boxes. I don't like that. It was the separate metric cards and overall grouping." R088 stands. Method note: the winner differed in three ways at once; later rounds change one thing. |
+| R175 | DATA-05, DATA-06, DATA-07 | One Ridgeline Coffee orders dashboard (tinted page, white metric cards and section containers, one brand hue) shown three times per question, changing one thing: (1) four series on a weekly orders line chart, all direct-labeled, as shades of the brand green vs a distinct hue per channel vs gray with the headline's channel in green; (2) a four-part revenue share as a donut with legend vs sorted horizontal bars vs one split bar, same colors and labels; (3) stat cards as label and number vs plus the change since last month vs plus change and a six-month trend line. | **1: distinct hue per series; 2: donut; 3: change plus trend line** | 1: shades of one hue are too hard to tell apart; distinct hues are easiest to follow; graying the others makes them feel unimportant when he needs them too. 2: a donut reads at a glance as parts of a whole and adds a different shape that breaks up a page of rectangles. 3: a number alone does not say whether it is good or bad; the change is what he would act on; the trend line shows whether last month was a blip and makes the cards feel more finished. No flip conditions given. Refines R172: one hue family for the page and one-series charts, distinct hues once a chart has several series to follow. |
+| R176 | UI-19, UI-20, UI-21 | One clickable Ridgeline Coffee orders screen (tinted page, white list container, hairline rows), three versions per question with identical wait times: (1) first load, 2.5 s: a labelled spinner vs skeleton rows vs nothing until real rows arrive in four batches; (2) pressing Refresh on the list on screen, 1.5 s: rows swap to a skeleton vs rows stay with a thin bar along the list top and the button reading Refreshing (both end with one order changing to Shipped and an Updated line); (3) 240 orders: numbered pages vs a Show 25 more button vs loading the next 25 near the end of the scroll, each fetch a quarter second with no loader, same footer links in all. | **1: skeleton; 2: swap to skeleton; 3: numbered pages** | 1: the skeleton shows what is coming so the wait feels shorter, and keeps the layout from jumping. 2: the thin bar is too easy to miss; the skeleton makes it obvious the data is being replaced; old rows could be mistaken for new data. 3: pages let him return to a place and show how much there is. No flip conditions given. Item 2 overturns the untested default of keeping rows on screen during a refresh. |
+| R177 | MATL-09, UI-22, MATL-08 | Ridgeline screens, one change each: (1) a billing screen (plan and payment cards, buttons, inputs, invoice list with badges) with one radius system at slight, medium or soft, nested corners concentric, badges never capsules; (2) an account settings panel with three open groups, the gap between groups at about 1.5x, 3x or 5x the 12 px field gap; (3) project cards on a tinted page with and without a thin green left stripe, fill, outline, radius, padding and content identical (queue 76, isolating R170). | **1: Depends; 2: 3x; 3: no stripe** | 1: corner rounding should follow the product's tone, serious vs playful; no mapping given. 2: at 1.5x the groups run together; at 5x they feel disconnected, like separate pages. 3: the stripe says nothing when every card has it and looks like a generic template detail; in R170 it was the card-to-background contrast he liked, not the stripe; a stripe should mean something, like status or priority. Resolves MATL-08. |
+| R178 | MATL-09 | Queue 84, radius by tone: Northgate, a finance team's invoice approvals screen (neutral sans, deep blue primary), at slight, medium and soft; Sprout, a playful habit-tracker phone app (rounded sans, warm orange and green), at slight, medium, soft, and soft with fully rounded buttons, chips and tick boxes. Each product kept its type, color and content constant; only the radius system changed. | **Serious: slight. Playful: medium.** | Serious: tighter corners feel precise and trustworthy; soft corners feel too casual for money. Playful: rounder corners match the friendly typeface and tight corners fight the tone, but fully rounded buttons feel like a template, and the color and type already carry the playfulness, so corners can stay moderate. Resolves MATL-09. |
+| R179 | UI-23, UI-24, UI-25 | One working "Add a café" form for Ridgeline Coffee wholesale (café name, order email, ZIP code required; phone and weekly kilograms optional; reserved message line under each field), one change per question: (1) a field is first checked on Save vs on leaving it vs as you type, re-checking on every change once an error shows; (2) red asterisks on required fields with a key above vs "(optional)" after optional fields vs both; (3) Add café opens as a centered dialog over a dimmed list vs a side panel from the right with the list visible vs its own page with a back link; saving adds the café with a confirmation in all. | **1: on leaving a field; 2: "optional" on the others; 3: dialog** | 1: being told while still typing feels like nagging; finding out only at Save means fixing everything at the end; checking on leaving catches mistakes while fresh. 2: marking the few optional fields is less noise; the word is clearer than a symbol; marking both is too much. Condition: only with copy above the form saying all fields are required unless marked. 3: a dialog focuses him on the one task; a whole page is too heavy for five fields. All three confirm or extend existing defaults. |
+| R180 | TYPE-14, UI-26, TYPE-13 | One Ridgeline order screen (order 10431: tabs, buttons, address card, a field, a checkbox, a link), one change each: (1) the interface's own words in sentence case vs Title Case; (2) keyboard focus as a dark outline outside the control vs a green ring inside its edge vs a green ring with a soft halo, each cycling through the controls and live under Tab; (3) control text (buttons, tabs, navigation) at regular vs medium weight, confirming R170 on a desktop. | **1: Title Case; 2: Depends (brand color, outside); 3: medium** | 1: Title Case makes buttons and headings look more official and finished, and makes it obvious what is a control or a heading. 2: using the brand green makes focus feel designed; the inside ring is too easy to miss; the halo looks blurry, like a glow. Stated: the primary brand color as an outside outline. 3: medium sets the controls apart from the content and makes the selected tab and section easier to see; same answer as on the phone. Title Case overturns the untested sentence-case default for product screens. |
+| R181 | WEB-07, MEDIA-01, MEDIA-02 | Ridgeline Coffee web sections with generated images (Codex image model; prompts in `rounds/181-IMAGERY-prompts.tsv`), only the image changing: (1) home hero with a generic stock photo of a smiling office team vs a documentary photo of the roaster at work in the roastery vs no photo, type-led with three facts; (2) subscription section illustrated as flat geometric vector vs hand-drawn ink line vs textured gouache, same subject; (3) product page for a coffee bag as a studio photograph vs a glossy 3D render vs an isometric 3D scene. | **1: documentary of the business; 2: Depends (brand tone); 3: studio photograph** | 1: generic stock says nothing about this business; the real place and people build trust; a photo makes the page warmer than type alone. 2: depends on the brand's tone; no mapping given. 3: a photo shows what you will actually get; 3D looks fake for something you can hold; 3D belongs to software and abstract ideas, not physical goods. |
+| R182 | MEDIA-01 | Queue 88, illustration by tone, on website feature sections of R178's two products with generated illustrations (prompts in `rounds/182-ILLUSTRATION-TONE-prompts.tsv`): Northgate (serious finance tool; a stack of approved invoices) and Sprout (playful habit app; a person watering a plant), each as flat geometric vector, hand-drawn ink line and textured gouache, brand type, color and copy constant. | **Serious: hand-drawn line. Playful: hand-drawn line.** | Serious: fine ink line feels considered and trustworthy, like an annual report; painted texture feels too soft or artsy for money; a product screenshot would do more than any illustration. Playful: loose hand-drawn line feels human and encouraging; painted texture feels warm and personal; the style should match the rounded, friendly type. Both: brand guidelines should dictate the style; hand-drawn and gouache both look fine; flat geometric looks a bit too generic but may be an option on occasion. Resolves MEDIA-01. |
+| R183 | DATA-06, UI-20, UI-26 | Follow-ups on Ridgeline screens: (1) queue 80, revenue share with seven channels, two close in size (15% and 13%), as a donut with legend vs sorted bars, distinct hues (R175); (2) queue 82, a live order list refreshing itself about every six seconds: rows swap to a skeleton each time vs rows stay, new orders arrive at the top with a fading tint and the Updated time resets, same data in both; (3) queue 86, keyboard focus as a dark outline vs the brand green outline, both outside the control, cycling and live under Tab. | **1: donut; 2: update in place; 3: brand green outline** | 1: the donut still reads at a glance as parts of a whole and still breaks up a page of rectangles. 2: rows vanishing while he reads make him lose his place; the skeleton flashing every few seconds is distracting; the tint shows exactly what changed. 3: the brand color makes focus feel part of the design. Resolves DATA-06, UI-20 (by who started the refresh) and UI-26. |
 
 ## Validation Log
 

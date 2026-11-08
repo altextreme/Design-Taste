@@ -195,12 +195,14 @@
 - **Because:** it "helps subtly establish hierarchy and also better balances with the icons."
 - **Links:** `principles/typography.md`; queue 9.
 
-## Node: card-stripe-unresolved
-- **Status:** 🔁 (R170 confounded). The stripe version also had a tinted fill, no outline and tighter corners, so the pick cannot be credited to the stripe.
-- **His words:** "I like the contrast between the cards and their background", "more action oriented", "a stronger visual hierarchy"; he expects such cards to be tappable.
-- **Conflicts to settle:** the structural-tell list in `process-and-critique.md` (a rounded card with a colored left stripe) and the R102–R103 web preference for a stronger graphic than a stripe. Do not change either until queue 76 isolates the stripe.
+## Node: card-stripe
+- **Status:** ✅ (R170 confounded; R177 isolated the stripe).
+- **Decision:** no decorative left-edge stripe on cards; use one only when it encodes something that differs between cards (status, priority), with a second cue.
+- **His words:** "the stripe says nothing when every card has it"; it "looks like a generic template detail"; "in R170 it was the contrast with the background I liked, not the stripe"; "a stripe should mean something".
+- **Because:** decoration without meaning reads as a kit; card-to-ground contrast (white card on a tinted page, R174) gives the hierarchy he wanted in R170.
+- **Links:** `principles/material-texture-surface.md`; `process-and-critique.md` structural tells; R102–R103.
 
-
+## Node: hero-image-test
 - **Decision:** for an image-led hero, delete the image mentally; if the first screen still looks complete, the image was too small or too weak and must be enlarged or replaced.
 - **Applies when:** the photograph is meant to lead (full-bleed or half split). Exempt: type-led heroes with an inset photo (R096).
 - **Because:** immersion and first impression; picture superiority (images register faster and are remembered better); an image that can be removed without loss is filler.

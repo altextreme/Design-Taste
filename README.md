@@ -58,8 +58,10 @@ skills/design-taste/
 ├── scripts/lint.mjs               no-model source scan for measurable dealbreakers (zero dependencies; tests alongside)
 └── references/
     ├── index.md                   what to read when
-    ├── principles/<category>.md   validated rules, one file per category (173 rounds, 261 dimensions)
+    ├── principles/<category>.md   validated rules, one file per category (183 rounds, 241 dimensions)
     ├── evidence.md                coverage tracker and round log
+    ├── decision-rationale.md      the reasoning behind key decisions, as cause and condition
+    ├── render-and-review.md       render, measure and review loop before showing work
     ├── process-and-critique.md    ask-vs-decide, direction-first, scored critique, self-review loop
     ├── ui-craft.md                states, accessibility, forms, interface motion, content integrity
     ├── formats.md                 decks, dashboards, landing pages, docs, email, mobile, social, print, diagrams
@@ -68,23 +70,22 @@ skills/design-taste/
     ├── brand-and-registers.md     brand-file (DESIGN.md) ingestion, extra tonal registers, explicit-request styles
     └── validation-queue.md        unvalidated defaults awaiting comparison rounds
 adapters/                          always-on core block, paste-in prompt, single-file edition
-evals/                             protocol and fixed briefs for testing the skill against a baseline (not yet run)
+evals/                             protocol, fixed briefs and a log of four runs testing the skill against baselines
 ```
 
-## What changed in v2.2
+## What changed in v2.13
 
-Phase 2 of the comparison rounds (R088 to R140) tested how the foundation carries into specific channels. The skill now has validated rules, from picks and reasoning, for:
+Ten new comparison rounds (R141, R175 to R183), each run on realistic, working screens. New validated rules:
 
-- **Product UI and dashboards:** row separation, status badges (one hue per status), button hierarchy (including destructive actions), navigation, empty and error states, density, forms, dark grounds, records as table or labeled cards.
-- **Web and landing:** hero composition (full-bleed first), section rhythm, proof, pricing, card graphics, section labels.
-- **Email:** brand header, three-level action hierarchy, content grid.
-- **Decks:** slide copy, title and divider slides, light and dark layouts, data slides.
-- **Documents:** article layout, resumes, tables.
-- **Mobile:** navigation, bottom sheets, touch targets, list density.
-- **Social and video:** story text placement, carousels, feed copy, cover titles, captions, end cards.
-- **Identity and print:** mark and wordmark as a modular system, packaging labels, business cards, poster hierarchy.
+- **Charts and dashboards:** each series on a chart gets its own hue (not shades of one); shares of a whole use a donut with a named legend, held up to seven parts; stat cards carry the figure, its change and a small trend line.
+- **Loading and lists:** a list loads behind skeleton rows; a refresh the person asks for swaps to the skeleton, while an automatic one updates rows in place with a brief tint on what changed; long work lists use numbered pages.
+- **Shape and spacing:** corner radius follows tone (slight for serious products, medium for playful ones, never fully rounded controls); groups sit about three times further apart than the items inside them; no decorative left stripe on cards.
+- **Forms:** check a field when the person leaves it; mark the optional fields in words, with one line above the form saying the rest are required; a medium desktop task opens in a centered dialog.
+- **Interface type and focus:** product screens use Title Case for their own words (sentences stay sentences); controls take medium weight; keyboard focus is a solid outline in the brand's primary color, drawn outside the control.
+- **Imagery:** a documentary photo of the real business over stock; a studio photograph for physical products, not 3D; illustration follows the brand's guidelines, otherwise hand-drawn line.
+- **Video:** short vertical video builds quickly, then holds the one detail to remember.
 
-New dealbreakers include a centered text block over a photo's focal point, top tabs as primary mobile navigation, a "More" menu in primary navigation, a monogram as a logo mark, an email with no brand header, and a solid caption panel on video. Several rules are conditional on the brief; the skill says so rather than picking a house style.
+Earlier in v2: v2.12 (playful allowed on trust-critical briefs, real progress trackers), v2.11 (five ideas adapted from frontend-design as defaults), v2.10 (one brand hue with tints; pricing pages earn extra sections only by helping the decision), v2.9 (content looks real), v2.8 (phone interface motion and controls; 45 internal contradictions resolved).
 
 ## Two tiers of rules
 

@@ -32,12 +32,12 @@ Shared ground: the composition, type, color and motion rules in SKILL.md apply t
 ## Dashboards and data-dense UI
 **Must have**
 - Treat it as reference media: dense by design, organized by the same hierarchy. Region order: KPI row, one primary chart, one secondary chart or table. Each region answers one question. `L1` structure; `L2 (utility)` density · default
-- A KPI tile is a label, one figure and its change against the prior period. Lead with the figure, support with the label (optical-centering rule from `principles/data-information-design.md` applies). `L1` · default
+- A KPI tile is a label, one figure, its change against the prior period (arrow and sign, never color alone), and a small trend line over recent periods. Lead with the figure, support with the label (optical-centering rule from `principles/data-information-design.md` applies). `L1` · R175 (one round)
 - Figures that stack in columns or sit in rows use tabular numerals so values do not jitter. A single number inside a sentence stays proportional. If the face lacks tabular figures, change the face for the numeric tier. `L1` · default
 - Reuse his data rules by reference: conventional axis, light grid, labeled categories, decorate one storytelling point only (`principles/data-information-design.md`). Chart titles state the finding, with a source line beneath. `L1` · default
 - Data slide default: chart beside one to three key numbers that call out the point (storytelling first); a chart alone only when the slide just showcases data with no single point. See `principles/decks-and-presentations.md` (R107).
 - Compute every mark from the data against one shared baseline. Every datum is readable somewhere (axis plus grid satisfies it; do not add per-bar value labels by default). Prefer filled encoding over outline-only marks. In nested shapes, only one short KPI shares the center; other labels go to a legend. `L1` · default
-- Chart selection follows the message: trend = line over time; comparison = bars from a zero baseline; part-to-whole = few segments only; one headline metric = big number. Avoid dense pictograms. `L1` · default
+- Chart selection follows the message: trend = line over time; comparison = bars from a zero baseline; part-to-whole = a donut with a legend naming each part and its percentage, held up to seven parts (R175, R183); one headline metric = big number. Avoid dense pictograms. `L1` · default
 - Filtering: filters show their current state, the result count updates, and view state (filters, tab) lives in the address so a view can be shared. Last good values stay on screen when a fetch fails; sample data is labeled as sample; freshness is shown. `L1` · default
 - Internal tools and dashboards sit outside the funnel: state the job, the decision it supports and how often it is checked, then find the one comparison the user checks the screen for (pace against target, against last period) and build the primary region around it. Chart titles state that finding. `L1` · default
 - Do not fix region heights or scroll inside a card; let content set the height, or show "View all n" so no row is silently cut. A partial current period is never plotted as a full one. `L1` · default
@@ -75,7 +75,7 @@ Shared ground: the composition, type, color and motion rules in SKILL.md apply t
 ## Charts and data graphics
 **Must have**
 - Allocate the page to the plot: a header (headline and one-line deck, at most about a third of the height), the plot taking the rest, the source and sample line at the foot. The poster rules (image first, golden section, image cap) do not apply. `L1` · default
-- Hue belongs to the data. Each series owns a color; the headline, labels and chrome are ink. Never set the headline in a series color, which claims the headline is about that series. `L1` · default
+- Hue belongs to the data. Each series owns a distinct hue, not shades of one (R175); the headline, labels and chrome are ink. Never set the headline in a series color, which claims the headline is about that series. `L1` · default
 - Two or more series are told apart by hue and a second cue (direct end labels preferred; line style or markers when lines cross or the piece may print in grayscale). `L1` · default
 - Conventional axes and a light grid. True minus signs, not hyphens. Extend the value axis one gridline past the data so no mark or label sits on the frame. Bars and filled areas start at zero; ticks use round steps. A zero line is visible when values cross zero. `L1` · default
 - The headline states the finding a reader would act on (against a target, against a baseline), not just any true comparison. Decorate at most one storytelling point. `L1` · default
