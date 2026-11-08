@@ -122,6 +122,8 @@ Motion that is fine at full speed can hide its flaws there. Apply to interface m
 - If the schedule allows, look again after a break or the next day. Imperfections that were invisible while building are obvious to fresh eyes. If not, say the motion was reviewed in the same sitting it was made. `L1` · default
 - The "motion claimed, motion shown" rule still applies: do not report timing or feel you did not observe. `L1` · default
 
+**Finished films: two passes.** Watch once for the message (does the takeaway land by the end?) and once for the joins (the frames just before and after every cut). Mark each requirement pass, fail or not inspected, with its timestamp. `L1` · default (idea prompted by cth9191/motion-design, 2026-11 field review)
+
 ## Hunt list: failures seen in tests
 A headline descender running into a rule · absolutely positioned labels landing on top of lines or numbers · a large figure colliding with a chart · text the same color as its panel (a figure that vanishes) · a page number nobody can see · a placeholder photo box taking half a slide · a lone word or "pm" on its own line · sans type where a display face was needed · invented customer names and statistics. · CSS rules that cancel each other (a type selector such as .section and a component selector such as .cta both setting padding or margin), so spacing between sections silently collapses or doubles: check the computed spacing, not the stylesheet (adapted from anthropics/skills frontend-design)
 

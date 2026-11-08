@@ -58,7 +58,7 @@ skills/design-taste/
 ├── scripts/lint.mjs               no-model source scan for measurable dealbreakers (zero dependencies; tests alongside)
 └── references/
     ├── index.md                   what to read when
-    ├── principles/<category>.md   validated rules, one file per category (183 rounds, 241 dimensions)
+    ├── principles/<category>.md   validated rules, one file per category (191 rounds, 262 dimensions)
     ├── evidence.md                coverage tracker and round log
     ├── decision-rationale.md      the reasoning behind key decisions, as cause and condition
     ├── render-and-review.md       render, measure and review loop before showing work
@@ -73,21 +73,22 @@ adapters/                          always-on core block, paste-in prompt, single
 evals/                             protocol, fixed briefs and a log of four runs testing the skill against baselines
 ```
 
-## What changed in v2.13
+## What changed in v2.14
 
-Ten new comparison rounds (R141, R175 to R183), each run on realistic, working screens. New validated rules:
+Eight comparison rounds (R184 to R191) and a review of six newer open design skills. Every foundation category is now settled by at least two rounds or by a stated condition (134 of 134).
 
-- **Charts and dashboards:** each series on a chart gets its own hue (not shades of one); shares of a whole use a donut with a named legend, held up to seven parts; stat cards carry the figure, its change and a small trend line.
-- **Loading and lists:** a list loads behind skeleton rows; a refresh the person asks for swaps to the skeleton, while an automatic one updates rows in place with a brief tint on what changed; long work lists use numbered pages.
-- **Shape and spacing:** corner radius follows tone (slight for serious products, medium for playful ones, never fully rounded controls); groups sit about three times further apart than the items inside them; no decorative left stripe on cards.
-- **Forms:** check a field when the person leaves it; mark the optional fields in words, with one line above the form saying the rest are required; a medium desktop task opens in a centered dialog.
-- **Interface type and focus:** product screens use Title Case for their own words (sentences stay sentences); controls take medium weight; keyboard focus is a solid outline in the brand's primary color, drawn outside the control.
-- **Imagery:** a documentary photo of the real business over stock; a studio photograph for physical products, not 3D; illustration follows the brand's guidelines, otherwise hand-drawn line.
-- **Video:** short vertical video builds quickly, then holds the one detail to remember.
+- **Rules that now carry a condition:**
+  - **Chart color follows how the chart is read.** Each series gets its own hue when you follow lines across many points. A short chart that names every line at both ends grays the rest and highlights one.
+  - **Case follows length.** Title Case for short interface words. Sentence case for help pages, long labels, and anything that reads as a sentence.
+  - **A desktop task's container follows its length.** A short form opens in a dialog; a long one gets its own page.
+  - **Long lists follow their purpose.** Work lists use numbered pages; lists people browse on a phone use "Show more".
+  - **Business photos follow availability.** Use a real, documentary photo when one exists. Until then, a stock stand-in, flagged for replacement.
+  - **Ranked-list share bars follow width.** Their own column on a desktop, a thin bar along each row on a phone.
+- **Confirmed in a second setting:** row cascades, plain crossfades, color-only press feedback, exits that speed up and match the entrance, a flick that commits with a soft edge, re-triggered motion that turns around, one brand hue with tints, stat-card trend lines, wrapped long names, about three times more space between groups than within them, checking a field on leaving it, placeholder rows on first load, and always marking optional fields.
+- **Words:** no jokes when something is at stake, though warmth is fine. A headline states the finding when a page has one. A soft ask names what you'll see. An AI answer's hedge names its basis.
+- **Dashboards and diagrams:** a filter change shows the placeholder rows until the new data arrives, chart events are labelled on the point, and new defaults cover changes colored by meaning, partial periods, missing data and date ranges. These come from the field review; see NOTICE.md.
 
-v2.13.1 is a fix: the R141 round-log row had landed inside a tracker table in `evidence.md`; it now sits in the round log.
-
-Earlier in v2: v2.12 (playful allowed on trust-critical briefs, real progress trackers), v2.11 (five ideas adapted from frontend-design as defaults), v2.10 (one brand hue with tints; pricing pages earn extra sections only by helping the decision), v2.9 (content looks real), v2.8 (phone interface motion and controls; 45 internal contradictions resolved).
+Earlier in v2: v2.13 (charts, loading and lists, shape and spacing, forms, imagery, video pacing), v2.12 (playful allowed on trust-critical briefs, real progress trackers), v2.11 (five ideas adapted from frontend-design), v2.10 (one brand hue with tints; pricing pages earn extra sections only by helping the decision), v2.9 (content looks real), v2.8 (phone interface motion and controls; 45 internal contradictions resolved).
 
 ## Two tiers of rules
 

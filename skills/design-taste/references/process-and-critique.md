@@ -223,6 +223,9 @@ Use when asked to "add motion", "make it feel alive" or "what could animate here
 - A calm product earns fewer and subtler proposals than a playful one. Read the product's character and its existing motion vocabulary first and extend it; never add a second, parallel one. `L1` · default
 - Where feel cannot be judged without seeing it move, say so and mark which proposals depend on that, rather than guessing. `L1` · default
 
+- **Name what would break the direction.** After choosing a register, write two or three things whose presence would mean it did not hold (for a quiet register: a saturated badge, a bouncing entrance, a third typeface), then check the render for them. Never carry another project's literal values into this list. `L1` · default (adapted from Ilm-Alan/frontend-design, 2026-11 field review)
+- **The motion pass also lists what stays still on purpose**, beside the rejected candidates (R164), so the restraint is visible. `L1` · default (adapted from iart-ai/motion-design-skills, 2026-11 field review)
+
 ## 13. Exploring options (variants worth flipping between)
 > Adopted from field review (emilkowalski/skills, prototype). Applies when the user asked for options; otherwise section 1 stands and the style choice is never handed back.
 
