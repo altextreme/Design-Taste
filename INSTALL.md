@@ -36,7 +36,7 @@ Verified against each harness's published docs on 2026-10-04. Paths and commands
 | **Paperclip** | Not a file install. Paperclip is a control plane that hands skills to the agents it runs. Import `altextreme/Design-Taste` from the company Skills page (pin a tag), then add `design-taste` to each design-capable agent's skills | n/a | The agent's skill list shows it; the underlying runtime (Claude, Codex, Gemini, OpenCode, Hermes) does the loading |
 
 ### Make it always-on (optional)
-Skills load when a task matches their description. In harnesses where that triggering is weaker, add the short core block (tenets, non-negotiables, dealbreakers, about 4 KB) to the global instruction file. `./install.sh --agents-md` does this idempotently between `<!-- design-taste:start -->` and `<!-- design-taste:end -->` markers in `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md` and `~/.gemini/GEMINI.md`. Hermes loads only one project context file (`.hermes.md` > `AGENTS.md` > `CLAUDE.md`), so append the block there by hand if you want it.
+Skills load when a task matches their description. In harnesses where that triggering is weaker, add the short core block (tenets, non-negotiables, dealbreakers, about 6 KB) to the global instruction file. `./install.sh --agents-md` does this idempotently between `<!-- design-taste:start -->` and `<!-- design-taste:end -->` markers in `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md` and `~/.gemini/GEMINI.md`. Hermes loads only one project context file (`.hermes.md` > `AGENTS.md` > `CLAUDE.md`), so append the block there by hand if you want it.
 
 ### Cursor, Copilot, Windsurf, Cline, Zed, Aider, Kiro and other tools
 Verified against each tool's current docs on 2026-10-07. Most of these now read the open Agent Skills layout themselves, so the skill folder is the right thing to install. The canonical `~/.agents/skills/design-taste` that `install.sh` creates is read natively by **Cursor, VS Code / GitHub Copilot, JetBrains Junie, Roo Code, Codex, Gemini CLI and OpenCode** (project scope: `.agents/skills/`). Goose reads `.agents/skills/` per project.
@@ -57,7 +57,7 @@ Verified against each tool's current docs on 2026-10-07. Most of these now read 
 
 ### Any other agent or model
 - **Can read files:** point it at `skills/design-taste/SKILL.md` and say "read references/index.md and the matching reference file before you design."
-- **Cannot read files / no skill support:** paste `adapters/paste-in-prompt.md` into the system prompt (≈40 KB). Attach `adapters/design-taste.full.md` (≈430 KB) if the model has a large context or you use retrieval.
+- **Cannot read files / no skill support:** paste `adapters/paste-in-prompt.md` into the system prompt (≈42 KB). Attach `adapters/design-taste.full.md` (≈500 KB) if the model has a large context or you use retrieval.
 
 ## Claude Code plugin route (optional)
 This repo also carries `.claude-plugin/plugin.json` and `marketplace.json`, so `/plugin marketplace add altextreme/Design-Taste` followed by `/plugin install design-taste@design-taste` works. Tested on 2026-10-07 with Claude Code 2.1.285: the marketplace added, the plugin installed (then v2.0.0, user scope, enabled) and the skill landed in the plugin cache. The CLI equivalents are `claude plugin marketplace add altextreme/Design-Taste` and `claude plugin install design-taste@design-taste`. The plain folder copy above also works. A `gemini-extension.json` at the repo root lets `gemini extensions install https://github.com/altextreme/Design-Taste` pick up the same `skills/` folder.

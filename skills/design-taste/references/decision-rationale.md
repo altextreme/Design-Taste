@@ -1,7 +1,39 @@
 # Decision Rationale (the why behind stated preferences)
-> **Status: Anthony's stated reasons, collected by direct question, not yet from comparison rounds.** Each entry is a node: a decision, the conditions it applies under, the reasons he picked from a list of candidate reasons, what he said overrides it, and its links to other rules. Use it to reason about situations the rule does not literally cover: ask which of the reasons is in play, and let that decide.
-> **Read when:** a stated preference in `ui-craft.md` or `formats.md` does not obviously fit the case in front of you, two rules seem to pull apart, or you are asked to explain a decision.
-> Reasons are what he selected; an unselected reason was offered and not chosen, so do not assume it. Where a field says "none stated", he was not asked or named none.
+> **Read when** a choice is hard to explain, two treatments could work, or the nearest example differs from your brief. Search by the decision at stake. The comparisons below are teaching examples (`default`). The cited rounds support the underlying choices. The situations, checks and suggested wording are applications.
+
+## How to use a reason
+
+Find what changes the answer. A different medium may leave the reason intact. A change of purpose on the same screen may reverse it. If both alternatives clear the functional requirements, judge which one better expresses this particular subject. Call out a taste judgment honestly. You do not need to invent a usability advantage to defend it.
+
+### Expression — where to put attention (R020, R070, R157)
+
+A dance company has a photograph of a leap with a second dancer reaching to catch the first. For a season about trust, the space between the hands carries the suspense. A close portrait gives a stronger face but loses the relationship. Keep both hands and the gap clear of the title. If the phone crop loses the catcher, change the composition or the shot. Shrinking the type cannot recover the story.
+
+For a profile about the dancer’s concentration, that same face may carry the whole idea. **Check** the image without the headline at the smallest intended size. Can you still see the gesture or expression you meant to feature? This tests what is visible. It cannot prove how viewers will feel.
+
+### Type — what the words promise (R004, R027, R153)
+
+“Free admission after six” changes meaning if a fast reader sees only “Free admission.” Keep “after six” together, close and strong enough to travel with the offer. Try a single weight first. If the new hours are the news, give the time phrase the extra weight. **Check** both line breaks and emphasis after reflow. Read just the loudest words. Would they make a promise the full sentence withdraws?
+
+### Space — what belongs together (R088, R159, R173, R174, R177)
+
+On an orders dashboard, the filter controls the table and leaves the revenue chart unchanged. Put it inside the table section. A shared boundary tells people which records will change. Hairlines keep the rows comparable without turning each one into a separate destination. If the filter controls the whole dashboard, move it above the affected sections. **Check** whether its scope is apparent before a click, then operate it. A beautiful grouping that predicts the wrong behavior is a defect.
+
+### Color — what the reader needs to follow (R154, R175, R184)
+
+A planner needs to trace every route across twelve weeks. Keep each line identifiable through crossings with distinct hues, end labels and another cue such as markers. For a two-date slide about one route’s reversal, label both ends of every line and let the other routes recede into readable gray. The labels now do the identification work. **Check** by tracing a secondary route. If that route matters equally or its identity gets lost, the highlight no longer earns the trade.
+
+### Time — who initiated the change (R164, R165, R176, R183, R184)
+
+A person asks for new results. Leaving old figures visible beneath a new filter risks a false reading. Show the choice immediately and reserve the results area with skeletons. A background update during reading has a different cost. Blanking the list interrupts comparison, so preserve the rows and indicate what changed. **Check** with a refresh mid-read and two quick filter changes that finish out of order. The last selection must still describe the records on screen.
+
+### When the reason is uncertain
+
+“Too quiet” can mean the next action is hard to find, or the piece lacks the energy the brief asked for. Locate the failure before adding color. If the action already stands out, try a more active image or a more decisive shift in scale while keeping the action fixed. Compare at the delivery size. Report what changed in the composition. Leave claims about conversion or preference to actual evidence.
+
+## Decision records
+
+These combine direct answers, later comparisons and attributed field notes. Prefer the applicable round over an earlier stated preference. A reason offered but left unticked is not Anthony’s rationale. A missing exception means the boundary is unknown. Keep new inferences separate from his words.
 
 ## Node: custom-controls
 - **Decision:** form controls and other controls are custom-drawn from the page's tokens, with native-equivalent behavior.
@@ -128,6 +160,7 @@
 - **Because (R162):** an end cut hides what tells the files apart; a middle cut keeps version and type visible. His note: there was clearly room to widen the table, and he prefers wrapping for file names like these.
 - **Not chosen as reasons:** never cut at all; wrapping makes rows uneven; a middle cut looks odd; one line per row is calmer.
 - **Tension:** the tooltip is a hover reveal; it fits R156 only because the visible middle cut already tells rows apart, so the full name is a backup, and it must also show on focus and tap.
+- **Phone (R189):** wrap the full name so the part that distinguishes it stays visible without hover.
 - **Links:** R154 (do not truncate the identifying field); `hover-never-gates`; `tooltip-warm-up`.
 
 ## Node: interruptible-motion
@@ -229,7 +262,7 @@
 - **Decision:** separate groups, sections and cards with space first, a surface change second, a hairline last. Rows of records keep hairlines (R088).
 - **Because:** proximity does the grouping; less clutter; boxing everything erases the signal of a deliberate group.
 - **Not chosen as a reason:** restraint over effect was offered and not selected for this rule.
-- **Boundary:** applies to groups, sections and cards, not to record rows.
+- **Boundary:** R173 and R174 narrow this for dashboards. Contain the major sections and use space within them. Keep hairlines between record rows.
 - **Links:** R088; R104 (alternating section ground); psychology: proximity, common region.
 - **Confirmed R159 (comparison round):** space-first beat nested boxes for a form. Ticked: boxes inside boxes add visual noise; space groups without extra lines; fewer borders mean a calmer screen. Not ticked: a box makes grouping explicit and easier to scan. No flip condition given.
 

@@ -6,6 +6,12 @@ Install it once and your agent applies it whenever it builds or reviews somethin
 
 It follows the open [Agent Skills](https://agentskills.io) layout: a folder with `SKILL.md` plus `references/`.
 
+## How a decision changes
+
+A studio has six photographs. On an exhibition page, one photograph may need half the screen to show light coming through a translucent glaze. On a buyer’s sheet, enlarging that cup would imply a recommendation. An even grid lets buyers compare silhouettes. The brand can stay constant while the hierarchy changes.
+
+The skill asks what the audience needs to see, what a competing treatment would cost and how to check the choice at delivery size. Its worked examples are applications of the recorded comparisons. Only Anthony’s own choices count as evidence of his preferences.
+
 ## Install
 
 Pick the route for your tool.
@@ -32,7 +38,7 @@ It puts one copy in `~/.agents/skills/design-taste` (read natively by Codex, Gem
 | Flag | Effect |
 |---|---|
 | `--project [DIR]` | Install into a project instead of your home folder |
-| `--agents-md` | Also add the short always-on core (about 4 KB) to your global instructions, or with `--project` to `AGENTS.md` (plus `CONVENTIONS.md` for Aider and `.rules` for Zed if the project has them) |
+| `--agents-md` | Also add the short always-on core (about 6 KB) to your global instructions, or with `--project` to `AGENTS.md` (plus `CONVENTIONS.md` for Aider and `.rules` for Zed if the project has them) |
 | `--copy` | Copy instead of symlink |
 | `--only LIST` | Limit to `claude,codex,gemini,opencode,hermes,kiro,windsurf` |
 | `--uninstall` | Remove everything the installer placed |
@@ -70,8 +76,12 @@ skills/design-taste/
     ├── brand-and-registers.md     brand-file (DESIGN.md) ingestion, extra tonal registers, explicit-request styles
     └── validation-queue.md        unvalidated defaults awaiting comparison rounds
 adapters/                          always-on core block, paste-in prompt, single-file edition
-evals/                             protocol, fixed briefs and a log of four runs testing the skill against baselines
+evals/                             fixed briefs, decision tests and a log of four runs against baselines
 ```
+
+## What changed in v2.15
+
+The skill now compares plausible treatments and explains what would change the decision. Worked examples cover photography, type, grouping, chart color and live updates. The single-file edition includes the decision rationale and render review. [Four short tests](evals/decisions.md) check how models apply the reasoning to new briefs.
 
 ## What changed in v2.14
 

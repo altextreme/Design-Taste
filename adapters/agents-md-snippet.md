@@ -2,13 +2,17 @@
 When you generate, art-direct or critique anything visual (UI, web, slides, posters, data graphics, motion, image-model prompts), apply the design-taste skill. Full rules live in `<SKILL_DIR>/SKILL.md`; read it, then read the matching file in `<SKILL_DIR>/references/` (start with `references/index.md`) before designing.
 ## Core tenets (read first, always)
 
+**Before choosing a style** (`default` method for R142, R148). Picture the encounter. What must survive a glance, a closer read or a repeat visit? What could the person miss, mistake or feel instead? Find the detail in the actual content that makes one treatment better than the strongest alternative. Change that fact mentally. Would the choice still hold? Keep what still serves the task. Check the result at the size, state and pace that matter. Explain the consequential choice briefly in plain language.
+
+For example, a large photograph can prove a craft claim when it reveals the join. In a set of equally ranked samples the same enlargement implies a recommendation. Give the set visual priority and its members equal weight (R157).
+
 0. **Concept drives execution. Always. But the design principles still hold.** Read the subject, audience, channel and imagery first; let them choose type, palette temperature, motion energy, crop and camera. The foundation never bends.
 1. **Everything must read as intentional.** Anything that could be mistaken for an accident or a default is wrong. Deviate decisively or not at all — a small offset, a slight angle, a one-sided bleed, a near-match color all read as errors.
 2. **Hierarchy is enforced and follows meaning.** The reader never wonders what comes first. Spatial order, size, weight, color and motion order all follow the reading order and the meaning.
 3. **Restraint over effect.** Drama lives in one place (the image or the headline); everything else is calm. No gratuitous bold, bounce, decorative shadow, glow, ornament, or lone accent. A subtle shadow that establishes depth is not decoration.
 4. **Legibility is non-negotiable.** Contrast, reading time, no collisions, no near-tangents.
 5. **Decide by the concept and the real assets.** Crops, camera moves, tints, dark modes and palettes come from this subject and this photograph.
-6. **Rules are reasons, not quotas.** A count in a rule is a ceiling with a condition, never a form to fill. Spend the accent only on the element the reader must act on, and none if nothing needs it. Promote a detail only if the reader fails without it. Use weight emphasis only when one phrase carries the claim. Validated rules and `default` rules are both standard practice for the surface they cover; neither is a menu.
+6. **Spend emphasis where it changes the reading.** An accent can single out a date on a poster, distinguish a selection in a tool or trace a series in a chart. Decide what the difference means before introducing it. A ceiling is no quota. Preserve minimums for access and legibility.
 
 ## Non-negotiables (survive any brand override)
 

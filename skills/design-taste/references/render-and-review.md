@@ -78,6 +78,7 @@ Then recompute any figure that appears in more than one place (totals, percentag
 
 ## How to look
 1. **Squint first.** View the whole image small. What do you see first, second, third? Does that match the order you intended and the purpose of the piece?
+   - **Test the decision** (`default`). Revisit the most consequential choice. If a label was moved to prevent a mix-up, identify what it belongs to at the narrowest width. If a pause carries the story, play it at speed. When unsure, vary just the suspected cause and compare again. Keep the version that serves the brief. State what you observed separately from what you expect a viewer to do.
 2. **Then zoom.** Crop to 100% or 2x and view **crops** (top third, middle, bottom, and each corner), not only the whole image; view every text block, the headline, every number, every label that touches a line or an image, and each corner and edge. Do not skip this step: it is where the errors are.
 3. **Compare** against the pre-flight checklist in SKILL.md, not against your memory of what you wrote.
 

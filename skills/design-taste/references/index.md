@@ -1,12 +1,12 @@
 # Design Taste: Reference Index
 
-Load only what the task needs. Every file is one level below `SKILL.md`; none requires another to be read first.
+Load only what the task needs. For non-trivial work, start with `principles/reasoning-and-psychology.md`. When the answer depends on context, use the worked comparisons in `decision-rationale.md`. For mixed work, select by the job of each part.
 
 ## Provenance: two tiers of rules
 
 | Tier | Where | Authority |
 |---|---|---|
-| **Validated** | `principles/*.md`, SKILL.md, R150 workflow in `render-and-review.md` | Distilled from 191 side-by-side rounds of Anthony's own picks. Each rule cites its rounds (`R001`…). These win every conflict. |
+| **Validated** | `principles/*.md`, SKILL.md, R150 workflow in `render-and-review.md` | Distilled from 191 side-by-side rounds of Anthony's own picks. Read each finding within its tested scope. Later, narrower findings qualify broad summaries. Explicit defaults in these files remain defaults. |
 | **Default (`default`)** | the other details in "Workflow and default references" below | Unvalidated defaults for surfaces the rounds never covered, filtered through the validated rules. Tag: `default`. Never overrides a validated rule, dealbreaker or non-negotiable, and cannot by itself justify a BLOCK in a critique. |
 
 ## Validated principles (read the categories the task touches)
@@ -66,4 +66,4 @@ Load only what the task needs. Every file is one level below `SKILL.md`; none re
 | `validation-queue.md` | You are planning the next quiz round, or want to promote a `default` rule to validated |
 
 ## Precedence in one line
-Explicit user instruction > brand locks (L3) > validated rules for the chosen register (L2) > validated foundation (L1) > unvalidated `default` rules. The non-negotiables in SKILL.md sit above all of it, except that a brand conflict is resolved by changing the minimum and flagging it.
+Protect the non-negotiables. Honor the brief and brand locks, flagging the smallest necessary departure. Apply the foundation within scope. Tone shapes what remains open. Use defaults only for gaps. See the specific conflicts in SKILL.md.

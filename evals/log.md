@@ -125,3 +125,14 @@ Void of color; wireframe; boilerplate; lacking finesse, nuance and personality; 
 
 - Put the three conflicts to Anthony; two touch rules he stated or validated.
 - Write the shaped-placeholder fix (both skills still showed placeholders on pricing).
+
+## 2026-12-14 — decision tests, local draft after v2.14.0
+
+Short text recommendations using the local skill folder. These were development checks during editing, separate from the blind render runs above. The first request went to separate sessions before and after the core revision. Only the revised skill saw the other three. Two sessions each handled two revised requests. The rubric in [decisions.md](decisions.md) was assembled during testing. No model win rate, visual comparison or new validation round is implied.
+
+| Request | Observed answer | Limit |
+|---|---|---|
+| Ceramics | Both versions led with the rim on the exhibition and gave all cups equal weight on the sheet. The revision kept some darker cup wall to show the glow and suggested checking the phone crop without the headline. | The baseline already handled the main distinction. The revised answer omitted dimensions and capacity that the baseline proposed. |
+| Museum | Kept the qualifier visible throughout, preserved the gaze and suggested walk-bys at different loop entry times. | The photograph and actual viewing distance were unavailable. |
+| Library | Moved search inside the results area, then above both sections when its scope expanded. Explained why a brighter control would amplify the misleading cue. | No interaction or comprehension test. |
+| Motion | Used the same responsive entrance for both triggered surfaces and a gentler entrance for the welcome graphic. | No timing or playback test. |

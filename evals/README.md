@@ -1,6 +1,6 @@
 # Evals: does the skill actually improve the work?
 
-Design Taste validates its rules by Anthony's side-by-side picks. That says each rule is his, not that the skill, as a whole, improves what an agent produces. This folder is the harness for that second question. It is a protocol plus fixed briefs; it has not been run yet.
+Design Taste validates its rules by Anthony's side-by-side picks. That says each rule is his, not that the skill, as a whole, improves what an agent produces. This folder is the harness for that second question. See [the run log](log.md) for four previous runs and their deviations from this protocol. For a shorter check of whether a model adapts a choice when the brief changes, use [the decision tests](decisions.md).
 
 ## What is compared
 
