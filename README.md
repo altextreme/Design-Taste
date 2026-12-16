@@ -79,6 +79,10 @@ adapters/                          always-on core block, paste-in prompt, single
 evals/                             fixed briefs, decision tests and a log of four runs against baselines
 ```
 
+## What changed in v2.16
+
+The source scanner (`scripts/lint.mjs`) now checks 14 more dealbreakers in code: straight quotes, hyphens used as dashes, faux bold and italic, faked outlines, stretched type, all-caps body text, cramped leading, full-grid tables and four or more typefaces block the scan; centered running text, instant hovers, near-duplicate hues and overshoot easing raise warnings. A check in code catches every case, so the model can spend its review on judgment. The written rules stay in place because the scanner only reads web source.
+
 ## What changed in v2.15
 
 The skill now compares plausible treatments and explains what would change the decision. Worked examples cover photography, type, grouping, chart color and live updates. The single-file edition includes the decision rationale and render review. [Four short tests](evals/decisions.md) check how models apply the reasoning to new briefs.
