@@ -12,6 +12,8 @@ test('holds give first, middle and last frames; long holds add a frame every 2 s
   const f = holdFrames(5, 30, [1.5, 3]);
   assert.deepEqual(f.filter((x) => x.hold === 1).map((x) => x.role), ['first', 'middle', 'last']);
   assert.equal(f[0].seconds, 0);
+  const withText = holdFrames(14, 30, [], [[5, 8]]);
+  assert.ok(withText.some((x) => x.seconds === 5) && withText.some((x) => x.seconds === 6.5), 'text window adds its own first and middle frames');
   const long = holdFrames(9, 30, []);
   assert.ok(long.some((x) => x.role === 'during'));
 });
@@ -110,6 +112,14 @@ test('a bright shape behind a few letters fails even when most of the box is dar
   assert.ok(hit && hit.at >= 0.9, 'fails once the block arrives');
   assert.ok(r.text[0].best > 10, 'navy alone passes');
   assert.ok(r.text[0].belowFloorSeconds >= 0.8 && r.text[0].belowFloorSeconds <= 1.2);
+});
+
+test('a one-frame blip behind the letters does not fail (WCAG AA, sustained 0.2 s)', opts, () => {
+  const strokes = [0, 1, 2, 3].map((k) => `drawbox=x=${60 + k * 70}:y=240:w=24:h=80:color=0xEDEAE3:t=fill`).join(',');
+  const f = make('blip.mp4', ['-f', 'lavfi', '-i', 'color=c=0x101A33:s=640x360:d=2:r=30',
+    '-vf', `drawbox=x=262:y=220:w=56:h=120:color=0xFF5B2E:t=fill:enable='between(n,30,31)',${strokes}`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p']);
+  const r = reviewVideo(f, { text: [parseText('0.05,0.55,0.75,0.4:#EDEAE3')] });
+  assert.ok(!rules(r).includes('text-contrast'));
 });
 
 test.after(() => { if (dir) rmSync(dir, { recursive: true, force: true }); });

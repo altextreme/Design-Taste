@@ -17,7 +17,8 @@
 //   --audio required|none     whether an audio track should exist
 //   --text x,y,w,h:#hex[:large][@start-end]
 //                             a text region as fractions of the frame, the text color,
-//                             optional large-text threshold (3:1 instead of 4.5:1) and the
+//                             optional :large (WCAG AA large text, 3:1 instead of 4.5:1: about
+//                             24 px regular or 19 px bold at the size people see it) and the
 //                             seconds the text is on screen. Repeat for each text element.
 //   --frames DIR              write review frames, index.json and contact-sheet.jpg to a new DIR
 import { spawnSync } from 'node:child_process';
@@ -32,8 +33,8 @@ const RULES = {
   'duration-mismatch': { severity: 'blocker', source: 'media-prompts.md export checks (duration)', message: 'Duration differs from the timeline by more than one frame.' },
   'audio-missing': { severity: 'blocker', source: 'media-prompts.md export checks (audio present or intentionally absent)', message: 'Audio was required but the file has no audio track.' },
   'dip-to-black': { severity: 'blocker', source: 'SKILL.md dealbreakers (dipping to black between every transition)', message: 'The cut dips to black at most transitions. Hand off with motion instead.' },
-  'flash-rate': { severity: 'a11y-floor', source: 'SKILL.md interface floor (no more than three flashes in any second)', message: 'More than three flashes in one second (full-frame luminance; an approximation of WCAG 2.3.1). Slow or soften the changes.' },
-  'text-contrast': { severity: 'a11y-floor', source: 'SKILL.md non-negotiables (readable text); media-prompts.md (contrast against the rendered background)', message: 'Text contrast falls below the floor on at least one frame behind it. Add a scrim, move the text, or change the frame.' },
+  'flash-rate': { severity: 'a11y-floor', source: 'WCAG 2.x 2.3.1, Level A (no more than three flashes in any second)', message: 'More than three flashes in one second (full-frame luminance; an approximation of WCAG 2.3.1). Slow or soften the changes.' },
+  'text-contrast': { severity: 'a11y-floor', source: 'WCAG 2.x AA 1.4.3 (4.5:1, or 3:1 for large text); SKILL.md non-negotiables', message: 'Text contrast stays below the WCAG AA floor for at least 0.2 s of its hold. Add a scrim, move the text, or change the frame.' },
   'black-frames': { severity: 'warn', source: 'media-prompts.md export checks (black flashes)', message: 'Black frames inside the film. Confirm each one is intended.' },
   'audio-near-clipping': { severity: 'warn', source: 'media-prompts.md export checks', message: 'Audio sample peak above -1 dBFS. Leave headroom (true peak not measured).' },
   'audio-unexpected': { severity: 'warn', source: 'media-prompts.md export checks (audio intentionally absent)', message: 'The film was meant to be silent but carries an audio track.' },
@@ -116,7 +117,7 @@ export function parseText(spec) {
 
 // Per frame: mark pixels close to the text color (contrast under 2:1) as glyph. Skip the
 // antialiased edge (the first couple of pixels out from each stroke) and read the band just
-// beyond it: the background the letters actually touch. Report a low percentile of that band,
+// beyond it: the background the letters actually touch. Report the 5th percentile of that band,
 // so a bright shape passing behind a few letters counts even when most of the box is dark.
 const dilate = (mask, w, h, r) => {
   const out = new Uint8Array(w * h);
@@ -151,7 +152,7 @@ export function regionContrast(buf, w, h, textRgb, edge = 2, band = 6) {
       (zone[i] ? ring : rest).push(cs[i]);
     }
     const pick = (arr, q) => arr.sort((a, b) => a - b)[Math.floor(arr.length * q)];
-    if (ring.length >= w * h * 0.02) out.push(pick(ring, 0.02));
+    if (ring.length >= w * h * 0.02) out.push(pick(ring, 0.05));
     else if (rest.length >= w * h * 0.05) out.push(pick(rest, 0.1)); // no glyphs found: read the box
     else out.push(pick([...cs], 0.5)); // the text sits on its own color
   }
@@ -176,32 +177,40 @@ function textCheck(file, info, t) {
   scores.forEach((s, k) => { if (s > scores[j]) j = k; });
   const floor = t.large ? 3 : 4.5;
   const below = scores.filter((s) => s < floor).length;
+  // Fail only when the text stays under the floor for two samples running (0.2 s): a single
+  // sampled frame is usually a compression artifact or a shape passing faster than anyone reads.
+  const sustained = scores.some((s, k) => s < floor && k + 1 < scores.length && scores[k + 1] < floor);
   return { worst: +scores[i].toFixed(2), worstAt: +(start + i / FPS).toFixed(2), best: +scores[j].toFixed(2), floor,
-    belowFloorSeconds: +(below / FPS).toFixed(1), sampledSeconds: +(scores.length / FPS).toFixed(1) };
+    belowFloorSeconds: +(below / FPS).toFixed(1), sampledSeconds: +(scores.length / FPS).toFixed(1), sustained };
 }
 
 // Holds are the spans between cuts. For each, take its first frame, middle and last frame
 // (media-prompts.md: inspect the first frame of each hold, mid-hold and the frame before each exit).
+// Hold numbers count cut-bounded spans first, then text windows.
 // Long holds get an extra frame every 2 seconds so slow builds are not missed.
-export function holdFrames(duration, fps, cuts) {
+// Films that hand off with motion have no hard cuts, so each --text window also counts as a hold.
+export function holdFrames(duration, fps, cuts, windows = []) {
   const step = 1 / fps;
   const bounds = [0, ...cuts.filter((c) => c > step && c < duration - step), duration];
+  const spans = bounds.slice(0, -1).map((a, k) => [a, bounds[k + 1]]);
+  for (const [a, b] of windows) if (b - a > step) spans.push([Math.max(0, a), Math.min(duration, b)]);
   const out = [];
-  for (let k = 0; k < bounds.length - 1; k++) {
-    const a = bounds[k], b = bounds[k + 1];
+  for (let k = 0; k < spans.length; k++) {
+    const [a, b] = spans[k];
     const last = Math.max(a, b - step * 1.5);
     out.push({ seconds: a, hold: k, role: 'first' });
     for (let t = a + 2; t < last - 1; t += 2) out.push({ seconds: t, hold: k, role: 'during' });
     if (b - a > step * 3) out.push({ seconds: (a + b) / 2, hold: k, role: 'middle' });
     if (last > a) out.push({ seconds: last, hold: k, role: 'last' });
   }
-  return out.map((f) => ({ ...f, seconds: +f.seconds.toFixed(3) })).sort((x, y) => x.seconds - y.seconds).slice(0, 72);
+  const sorted = out.map((f) => ({ ...f, seconds: +f.seconds.toFixed(3) })).sort((x, y) => x.seconds - y.seconds);
+  return sorted.filter((f, i) => i === 0 || f.seconds - sorted[i - 1].seconds >= step * 0.9).slice(0, 72);
 }
 
-function exportFrames(file, info, cuts, dir) {
+function exportFrames(file, info, cuts, dir, windows = []) {
   if (existsSync(dir)) throw new Error(`--frames directory must be new: ${dir}`);
   mkdirSync(dir, { recursive: true });
-  const list = holdFrames(info.duration, info.fps, cuts);
+  const list = holdFrames(info.duration, info.fps, cuts, windows);
   const index = [];
   for (const f of list) {
     const name = `frame-${String(index.length).padStart(3, '0')}.jpg`;
@@ -260,10 +269,11 @@ export function reviewVideo(file, opts = {}) {
     const c = textCheck(file, info, t);
     if (!c) continue;
     text.push({ region: t.spec, ...c });
-    if (c.worst < c.floor) add('text-contrast', `${t.spec}: worst ${c.worst}:1 at ${c.worstAt} s, below ${c.floor}:1 for ${c.belowFloorSeconds} of ${c.sampledSeconds} s (best ${c.best}:1)`, c.worstAt);
+    if (c.sustained) add('text-contrast', `${t.spec}: worst ${c.worst}:1 at ${c.worstAt} s, below ${c.floor}:1 for ${c.belowFloorSeconds} of ${c.sampledSeconds} s (best ${c.best}:1)`, c.worstAt);
   }
 
-  const review = opts.frames ? exportFrames(file, info, cuts, resolve(opts.frames)) : null;
+  const windows = (opts.text ?? []).map((t) => [t.start ?? 0, t.end ?? info.duration]);
+  const review = opts.frames ? exportFrames(file, info, cuts, resolve(opts.frames), windows) : null;
   return { file, info, cuts, black, flashes: flash, audio, text, frames: review, findings,
     limits: 'Measures only. Watch at playback speed and step through each cut: pacing, story, collisions, near-tangents and whether a hold is long enough to read stay judgment calls.' };
 }

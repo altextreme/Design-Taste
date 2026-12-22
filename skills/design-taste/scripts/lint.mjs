@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const EXT = new Set(['.html', '.htm', '.css', '.jsx', '.tsx', '.vue', '.svelte']);
 const SKIP = new Set(['node_modules', '.git', 'dist', 'build']);
 
-// severity: blocker = a dealbreaker; a11y-floor = an accessibility floor (both
+// severity: blocker = a dealbreaker; a11y-floor = a WCAG 2.x Level A or AA failure (both
 //           fail the scan; neither is a critique BLOCK by itself); warn = a default
 // source:   where the rule lives in the skill
 const RULES = {
@@ -20,10 +20,10 @@ const RULES = {
   'tracked-lowercase': { severity: 'blocker', source: 'SKILL.md dealbreakers', message: 'Letterspaced lowercase. Tracking belongs to small all-caps metadata only.' },
   'focus-outline-removed': { severity: 'a11y-floor', source: 'SKILL.md interface floor and non-negotiable 1 (focus-ring contrast)', message: 'Focus outline removed with no replacement. Keyboard focus must stay visible.' },
   'img-missing-alt': { severity: 'a11y-floor', source: 'SKILL.md interface floor; ui-craft.md accessibility baseline', message: 'Image has no alt attribute. Use descriptive alt, or alt="" if decorative.' },
-  'positive-tabindex': { severity: 'a11y-floor', source: 'SKILL.md interface floor (reading order equals DOM order)', message: 'Positive tabindex reorders keyboard focus. Match DOM order to reading order.' },
+  'positive-tabindex': { severity: 'warn', source: 'SKILL.md interface floor (reading order equals DOM order); WCAG 2.4.3 fails only if the order stops making sense', message: 'Positive tabindex reorders keyboard focus. Check the tab order still follows the reading order.' },
   'placeholder-content': { severity: 'blocker', source: 'SKILL.md content looks real (R171)', message: 'Generic filler (lorem ipsum, a stock person name, Acme). Use specific, realistic content and list invented claims in the delivery note.' },
   'transition-all': { severity: 'warn', source: 'process-and-critique.md review passes', message: '`transition: all` animates properties nobody chose. Name the properties.' },
-  'no-reduced-motion': { severity: 'warn', source: 'ui-craft.md accessibility baseline', message: 'Animation or transition with no prefers-reduced-motion variant.' },
+  'no-reduced-motion': { severity: 'warn', source: 'ui-craft.md accessibility baseline (WCAG 2.3.3 is AAA, beyond AA)', message: 'Animation or transition with no prefers-reduced-motion variant. Not required for WCAG AA; a house default.' },
   'glass-blur': { severity: 'warn', source: 'SKILL.md explicit-request list', message: 'backdrop-filter (glassmorphism) is explicit-request only. If requested, ship an opaque fallback and check contrast.' },
   'gradient-text': { severity: 'warn', source: 'SKILL.md explicit-request list', message: 'Gradient headline text is explicit-request only.' },
   'glow-shadow': { severity: 'warn', source: 'principles/material-texture-surface.md', message: 'Zero-offset glow. Shadows should establish depth: subtle, neutral, offset.' },
