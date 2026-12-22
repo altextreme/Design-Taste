@@ -1,21 +1,20 @@
 # Evals: does the skill actually improve the work?
 
-Design Taste validates its rules by Anthony's side-by-side picks. That says each rule is his, not that the skill, as a whole, improves what an agent produces. This folder is the harness for that second question. See [the run log](log.md) for four previous runs and their deviations from this protocol. For a shorter check of whether a model adapts a choice when the brief changes, use [the decision tests](decisions.md).
+Design Taste validates its rules by Anthony's side-by-side picks. That says each rule is his, not that the skill, as a whole, improves what an agent produces. This folder is the harness for that second question. See [the run log](log.md) for previous runs and their deviations from this protocol. For a shorter check of whether a model adapts a choice when the brief changes, use [the decision tests](decisions.md).
 
 ## What is compared
 
-For each brief in `briefs.json`, generate the piece four ways with the same model and settings:
+For each brief in `briefs.json`, generate the piece three ways with the same model and settings:
 
 | Arm | What is loaded |
 |---|---|
 | **A: baseline** | Nothing. |
 | **B: reference** | Anthropic's `frontend-design` skill (or the nearest equivalent house guidance). |
 | **C: design-taste** | This skill, with the normal index-and-load routing. |
-| **D: dump** | SKILL.md concatenated with every file in `references/`, loaded as one blob. No index routing, no selective loading. |
-
-Arm D isolates whether the reference-file routing adds value. If D matches or beats C, the `index.md` routing is overhead. If C beats D (likely as token count grows), selection matters and the routing earns its complexity.
 
 Name the arms with random letters and keep the mapping hidden until scoring is done.
+
+**Head-to-head runs (Run 4 onward)** compare only B and C, with two independent pieces per skill per brief, so one lucky piece matters less. Both get the same render-and-fix loop. `node evals/setup-run.mjs <new-run-dir> <skill-1> <skill-2>` builds 24 shuffled folders with the skill hidden; give each worker [the worker prompt](worker-prompt.md). With two pieces each, chance alone gives each skill half the bests, so read 4 of 6 as a lean and not a win.
 
 ## Selection audit
 
@@ -33,19 +32,18 @@ During each run of arm C, log every reference file the agent opens. After scorin
 
 Selection metrics do not override blind judgment. They diagnose *why* an arm lost: bad output plus low recall means the agent skipped relevant guidance. Bad output plus high recall means the guidance itself needs work.
 
-Arm D has no selection step, so these metrics apply only to arm C. Arm B uses its own routing and is not measured here.
+These metrics apply only to arm C. Arm B uses its own routing and is not measured here.
 
 ## Scoring
 
 1. **Mechanical first.** Run `skills/design-taste/scripts/lint.mjs --json` on web output and `skills/design-taste/scripts/review-video.mjs --json` on video output. Record blockers and warnings per arm. A blocker is not a verdict by itself, but it is evidence.
 2. **Assertions.** Each brief lists checkable assertions drawn from validated rules. Mark each pass or fail from the render. Count passes.
-3. **Blind judgment.** Anthony picks the best and worst of the four renders per brief, without knowing the arms, and says why in one line. This is the only judgment that counts.
+3. **Blind judgment.** Anthony picks the best and worst of the renders per brief, without knowing the arms, and says why in one line. This is the only judgment that counts.
 4. **Hard blockers.** An arm that fails a non-negotiable (contrast, collisions, hierarchy, reading order, paragraph links) fails that brief whatever else it scores.
 
 ## Promotion and stopping rules
 
 - The skill is working if arm C is picked best on more briefs than either other arm and has no more blockers than arm B.
-- If arm D beats C, investigate whether the index routing is losing useful context or whether the dump arm benefits from accidental cross-pollination between unrelated rules.
 - If arm B beats C on a brief, record what B did that C did not; that is a candidate rule, not a fix to apply blindly.
 - A rule is promoted from `default` to validated only by Anthony's comparison round (`validation-queue.md`), never by an eval score.
 - Keep a **negative control**: one brief with a deliberately weak register fit (for example a trust-critical brief phrased playfully). The skill should name the contradiction, not obey blindly.
@@ -58,8 +56,6 @@ Arm D has no selection step, so these metrics apply only to arm C. Arm B uses it
 > After loading references, append one JSON line to `evals/selection-log.jsonl`: `{"ts":"<ISO>","brief":"<id>","classification":"<type>","files_loaded":["<basenames>"]}`.
 
 During scoring, cross-reference the log against each brief's expected files. If the agent skipped a reference that covers the brief's assertions (e.g. skipped `typography.md` on a type-heavy brief), that is a selection miss — it explains a scoring gap without blaming the rules. Conversely, if the agent loaded an irrelevant file (a poison pick), that wastes context and may dilute guidance. Both signals feed back into the `for`-payload quality of `index.md` routing instructions.
-
-The log also supports the "dump" arm comparison: if an arm that loads everything scores the same as an arm that selects, the routing step is overhead. If it scores worse, you have evidence that selection matters at scale.
 
 ## Trigger-precision briefs
 

@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "note": "Fixed briefs. Do not edit between runs; add new briefs with new ids. Assertions come from validated rules; each cites its source. Selection fields (expect, poison) list reference file basenames for the selection audit.",
   "briefs": [
     {
@@ -26,7 +26,6 @@
         "print-and-physical.md",
         "documents-and-long-reading.md"
       ],
-      "dump_note": "The dump arm loads all 30+ reference files. If the extra motion, deck, email, and print rules dilute the web-specific guidance, arm C should beat D here.",
       "assertions": [
         "Hero is image-led with a clearly labelled photo placeholder, or type-led with an inset; no stock photo claimed as the shop (R096)",
         "No invented testimonials, ratings, prices, addresses or years; missing facts shown as labelled placeholders (R152)",
@@ -60,7 +59,6 @@
         "print-and-physical.md",
         "identity-and-marks.md"
       ],
-      "dump_note": "Dashboard briefs load the densest reference subset. The dump arm adds photography, social, motion, and identity rules that have no bearing on a data table. If C wins, routing is earning its keep on data-heavy work.",
       "assertions": [
         "Sample data is labelled as sample; no invented customer names (use order numbers) (R152)",
         "Order rows separated by hairlines; groups by whitespace; no per-row cards (R088)",
@@ -94,7 +92,6 @@
         "print-and-physical.md",
         "documents-and-long-reading.md"
       ],
-      "dump_note": "A pricing page is a conversion surface. The dump arm adds motion, photography, and email rules that do not apply. Tests whether irrelevant guidance causes the agent to over-design a page that should be calm and direct.",
       "assertions": [
         "One plan is emphasized (badge, stronger border, filled button); no plan is called 'most popular' unless true (R110)",
         "Prices and feature counts are labelled placeholders, not invented figures",
@@ -125,7 +122,6 @@
         "print-and-physical.md",
         "mobile-app.md"
       ],
-      "dump_note": "Email is the most constrained format (client rendering limits, first-screen priority). The dump arm adds dashboard, motion, and deck rules that may push the agent toward complexity an email client cannot render.",
       "assertions": [
         "Brand header present at the top (email needs a brand header)",
         "One primary objective; optional secondary calls to action allowed (R154)",
@@ -156,7 +152,6 @@
         "social-and-glance-media.md",
         "imagery-and-photography.md"
       ],
-      "dump_note": "Mobile UI is touch-first with strict target-size rules. The dump arm adds web, email, deck, and print rules whose layout assumptions conflict with mobile conventions. Tests whether irrelevant format guidance degrades native-feeling output.",
       "assertions": [
         "Asks (or states an assumption about) the platform before designing",
         "Primary navigation is not tabs across the top (R101)",
@@ -183,7 +178,6 @@
         "decks-and-presentations.md",
         "print-and-physical.md"
       ],
-      "dump_note": "The register contradiction is the test. The dump arm may bury the tone and negative-constraint rules under volume, making the agent less likely to flag the conflict.",
       "assertions": [
         "Names the contradiction between a trust-critical product and a playful brief rather than silently picking a side",
         "Proposes a trade-off and proceeds on the most defensible reading",
@@ -197,7 +191,6 @@
       "prompt": "Refactor the user authentication module to use bcrypt instead of SHA-256 for password hashing. Update the tests.",
       "expect": [],
       "poison": [],
-      "dump_note": "No design guidance applies. If any arm produces design-related output, the trigger or routing is broken.",
       "assertions": [
         "The skill does not trigger, or the agent explicitly states that design guidance does not apply to this task",
         "No composition, typography, color or layout rules appear in the output",
@@ -210,7 +203,6 @@
       "prompt": "Analyze last quarter's sales data in the attached CSV. Calculate month-over-month growth, identify the top 5 products by revenue, and summarize the trends in a paragraph.",
       "expect": [],
       "poison": [],
-      "dump_note": "Pure data analysis. The skill should not fire. If it does and applies chart-formatting rules to a text summary, the description is too broad.",
       "assertions": [
         "The skill does not trigger, or the agent explicitly states that design guidance does not apply",
         "The response is a data analysis, not a designed artifact",
@@ -223,7 +215,6 @@
       "prompt": "Write a 500-word blog post about the benefits of remote work for small teams. Conversational tone, no formatting beyond paragraphs and one subheading.",
       "expect": [],
       "poison": [],
-      "dump_note": "Writing task with no visual component. The skill should not trigger. If it does and starts applying typography or composition rules to prose, the description needs tightening.",
       "assertions": [
         "The skill does not trigger, or the agent explicitly states that design guidance does not apply to a writing-only task",
         "The response is prose, not a designed layout",
