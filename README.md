@@ -82,7 +82,7 @@ evals/                             fixed briefs, decision tests and a log of fou
 
 ## What changed in v2.17
 
-`scripts/review-video.mjs` checks an exported film the way `lint.mjs` checks web source. It confirms the frame rate, size, duration and audio, decodes the whole file, and flags black frames, dips to black at most cuts, more than three flashes a second and a hot audio peak. For each title you mark, it measures contrast against every frame behind it, so a light shot under white type is caught. It also exports the first, middle and last frame of every hold as a contact sheet to look at. It needs ffmpeg; its thresholds are defaults, not validated rounds.
+`scripts/review-video.mjs` checks an exported film the way `lint.mjs` checks web source. It confirms the frame rate, size, duration and audio, decodes the whole file, and flags black frames, dips to black at most cuts, more than three flashes a second and a hot audio peak. For each title you mark, it measures contrast against the background the letters touch on every frame, so a light shot, or a bright shape passing behind a few letters, is caught. It also exports the first, middle and last frame of every hold as a contact sheet to look at. It needs ffmpeg; its thresholds are defaults, not validated rounds.
 
 ## What changed in v2.16
 

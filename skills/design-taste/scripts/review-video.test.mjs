@@ -100,4 +100,16 @@ test('text contrast fails on the frame where the background turns light, and fra
   assert.ok(!rules(early).includes('text-contrast'));
 });
 
+test('a bright shape behind a few letters fails even when most of the box is dark', opts, () => {
+  // Four light "strokes" on navy; a vermilion block sits behind part of one stroke for the second half.
+  const strokes = [0, 1, 2, 3].map((k) => `drawbox=x=${60 + k * 70}:y=240:w=24:h=80:color=0xEDEAE3:t=fill`).join(',');
+  const f = make('behind.mp4', ['-f', 'lavfi', '-i', 'color=c=0x101A33:s=640x360:d=2:r=30',
+    '-vf', `drawbox=x=262:y=220:w=56:h=120:color=0xFF5B2E:t=fill:enable='gte(t,1)',${strokes}`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p']);
+  const r = reviewVideo(f, { text: [parseText('0.05,0.55,0.75,0.4:#EDEAE3')] });
+  const hit = r.findings.find((x) => x.rule === 'text-contrast');
+  assert.ok(hit && hit.at >= 0.9, 'fails once the block arrives');
+  assert.ok(r.text[0].best > 10, 'navy alone passes');
+  assert.ok(r.text[0].belowFloorSeconds >= 0.8 && r.text[0].belowFloorSeconds <= 1.2);
+});
+
 test.after(() => { if (dir) rmSync(dir, { recursive: true, force: true }); });

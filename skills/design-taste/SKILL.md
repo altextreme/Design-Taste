@@ -4,7 +4,7 @@ description: "Apply Anthony Tackett’s design judgment when creating, art-direc
 license: MIT. See LICENSE; third-party credits in NOTICE.md.
 metadata:
   author: Anthony Tackett
-  version: "2.17.0"
+  version: "2.17.1"
 ---
 
 # Design Taste — Anthony's Prescription

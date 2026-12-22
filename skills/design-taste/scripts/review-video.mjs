@@ -114,24 +114,55 @@ export function parseText(spec) {
   return { spec, x, y, w, h, color: [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)), large: !!m[6], start: m[7] ? +m[7] : null, end: m[8] ? +m[8] : null };
 }
 
-// Per frame, drop pixels close to the text color (glyphs and their antialiasing), then take
-// the 10th-percentile contrast of what remains: the worst plausible background behind the text.
-export function regionContrast(buf, w, h, textRgb) {
+// Per frame: mark pixels close to the text color (contrast under 2:1) as glyph. Skip the
+// antialiased edge (the first couple of pixels out from each stroke) and read the band just
+// beyond it: the background the letters actually touch. Report a low percentile of that band,
+// so a bright shape passing behind a few letters counts even when most of the box is dark.
+const dilate = (mask, w, h, r) => {
+  const out = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (!mask[y * w + x]) continue;
+    for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      const yy = y + dy, xx = x + dx;
+      if (yy >= 0 && yy < h && xx >= 0 && xx < w) out[yy * w + xx] = 1;
+    }
+  }
+  return out;
+};
+
+export function regionContrast(buf, w, h, textRgb, edge = 2, band = 6) {
   const tl = lum(...textRgb);
   const size = w * h * 3;
   const out = [];
   for (let off = 0; off + size <= buf.length; off += size) {
-    const cs = [];
-    for (let p = off; p < off + size; p += 3) cs.push(contrast(lum(buf[p], buf[p + 1], buf[p + 2]), tl));
-    const bg = cs.filter((c) => c >= 2).sort((a, b) => a - b);
-    // If almost nothing differs from the text color, the text sits on its own color.
-    out.push(bg.length < cs.length * 0.1 ? cs.sort((a, b) => a - b)[Math.floor(cs.length / 2)] : bg[Math.floor(bg.length * 0.1)]);
+    const cs = new Float64Array(w * h);
+    const glyph = new Uint8Array(w * h);
+    for (let i = 0; i < w * h; i++) {
+      const p = off + i * 3;
+      cs[i] = contrast(lum(buf[p], buf[p + 1], buf[p + 2]), tl);
+      glyph[i] = cs[i] < 2 ? 1 : 0;
+    }
+    const near = dilate(glyph, w, h, edge);
+    const zone = dilate(glyph, w, h, band);
+    const ring = [];
+    const rest = [];
+    for (let i = 0; i < w * h; i++) {
+      if (near[i]) continue;
+      (zone[i] ? ring : rest).push(cs[i]);
+    }
+    const pick = (arr, q) => arr.sort((a, b) => a - b)[Math.floor(arr.length * q)];
+    if (ring.length >= w * h * 0.02) out.push(pick(ring, 0.02));
+    else if (rest.length >= w * h * 0.05) out.push(pick(rest, 0.1)); // no glyphs found: read the box
+    else out.push(pick([...cs], 0.5)); // the text sits on its own color
   }
   return out;
 }
 
 function textCheck(file, info, t) {
-  const W = 64, H = 32, FPS = 10;
+  const FPS = 10;
+  // Sample the region at 320 px wide (keeping its shape) so glyph edges stay a pixel or two wide.
+  const W = 320;
+  const H = Math.max(8, Math.round(W * (info.height * t.h) / (info.width * t.w)));
   const start = t.start ?? 0;
   const len = (t.end ?? info.duration) - start;
   const crop = `crop=trunc(iw*${t.w}):trunc(ih*${t.h}):trunc(iw*${t.x}):trunc(ih*${t.y})`;
@@ -143,7 +174,10 @@ function textCheck(file, info, t) {
   scores.forEach((s, k) => { if (s < scores[i]) i = k; });
   let j = 0;
   scores.forEach((s, k) => { if (s > scores[j]) j = k; });
-  return { worst: +scores[i].toFixed(2), worstAt: +(start + i / FPS).toFixed(2), best: +scores[j].toFixed(2), floor: t.large ? 3 : 4.5 };
+  const floor = t.large ? 3 : 4.5;
+  const below = scores.filter((s) => s < floor).length;
+  return { worst: +scores[i].toFixed(2), worstAt: +(start + i / FPS).toFixed(2), best: +scores[j].toFixed(2), floor,
+    belowFloorSeconds: +(below / FPS).toFixed(1), sampledSeconds: +(scores.length / FPS).toFixed(1) };
 }
 
 // Holds are the spans between cuts. For each, take its first frame, middle and last frame
@@ -226,7 +260,7 @@ export function reviewVideo(file, opts = {}) {
     const c = textCheck(file, info, t);
     if (!c) continue;
     text.push({ region: t.spec, ...c });
-    if (c.worst < c.floor) add('text-contrast', `${t.spec}: worst ${c.worst}:1 at ${c.worstAt} s (floor ${c.floor}:1; best ${c.best}:1)`, c.worstAt);
+    if (c.worst < c.floor) add('text-contrast', `${t.spec}: worst ${c.worst}:1 at ${c.worstAt} s, below ${c.floor}:1 for ${c.belowFloorSeconds} of ${c.sampledSeconds} s (best ${c.best}:1)`, c.worstAt);
   }
 
   const review = opts.frames ? exportFrames(file, info, cuts, resolve(opts.frames)) : null;
