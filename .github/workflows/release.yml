@@ -1,5 +1,5 @@
 # Publish a release from main: run the tests, tag the version, build the two zips,
-# publish the release with its notes, and optionally delete every branch but main.
+# publish the release with its notes, and optionally delete merged branches.
 # Run it from the Actions tab (Run workflow) after the version is merged to main.
 name: release
 
@@ -10,7 +10,7 @@ on:
         description: "Version to release, without the v (must match SKILL.md)"
         required: true
       prune_branches:
-        description: "Delete every branch except main afterwards"
+        description: "Delete branches already merged into main afterwards"
         type: boolean
         default: true
 
@@ -27,8 +27,10 @@ jobs:
           fetch-depth: 0
 
       - name: Check the version matches the skill
+        env:
+          v: ${{ inputs.version }}
         run: |
-          v="${{ inputs.version }}"
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Version must look like 2.17.3"; exit 1; }
           grep -q "version: \"$v\"" skills/design-taste/SKILL.md || { echo "SKILL.md is not at $v"; exit 1; }
           grep -q "\"version\": \"$v\"" .claude-plugin/plugin.json || { echo "plugin.json is not at $v"; exit 1; }
           test -f ".github/release-notes/v$v.md" || { echo "Missing .github/release-notes/v$v.md"; exit 1; }
@@ -41,7 +43,8 @@ jobs:
       - name: Run the tests
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
-          node --test skills/design-taste/scripts/lint.test.mjs skills/design-taste/scripts/review-video.test.mjs
+          node --test skills/design-taste/scripts/*.test.mjs scripts/*.test.mjs
+          node scripts/build-adapters.mjs --check
 
       - name: Build the zips
         run: |
@@ -52,16 +55,17 @@ jobs:
       - name: Tag and publish
         env:
           GH_TOKEN: ${{ github.token }}
+          v: ${{ inputs.version }}
         run: |
-          v="${{ inputs.version }}"
           git tag "v$v" HEAD
           git push origin "v$v"
           gh release create "v$v" dist/design-taste-skill.zip dist/design-taste-universal.zip \
             --title "design-taste v$v" --notes-file ".github/release-notes/v$v.md" --verify-tag
 
-      - name: Delete every branch except main
+      - name: Delete branches merged into main
         if: ${{ inputs.prune_branches }}
         run: |
-          for b in $(git ls-remote --heads origin | sed 's#.*refs/heads/##' | grep -vx main); do
+          # Only branches whose every commit is already in main. Unmerged work (and squash-merged branches) stays.
+          git for-each-ref --merged origin/main --format='%(refname:lstrip=3)' refs/remotes/origin | { grep -vxE 'main|HEAD' || true; } | while read -r b; do
             git push origin --delete "$b"
           done

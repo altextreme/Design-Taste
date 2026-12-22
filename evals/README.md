@@ -53,7 +53,9 @@ Arm D has no selection step, so these metrics apply only to arm C. Arm B uses it
 
 ## Selection tape
 
-`selection-log.jsonl` captures which reference files the agent loaded for each eval task (see `selection-log-format.md` for the schema). The agent writes one JSON line per task during eval runs only (workflow step 0b); the log is append-only and is not cleared between runs.
+`selection-log.jsonl` captures which reference files the agent loaded for each eval task (see `selection-log-format.md` for the schema). The log is append-only and is not cleared between runs. The skill itself does not mention the log, so normal design work never pays for it. Add this line to the worker prompt for arm C:
+
+> After loading references, append one JSON line to `evals/selection-log.jsonl`: `{"ts":"<ISO>","brief":"<id>","classification":"<type>","files_loaded":["<basenames>"]}`.
 
 During scoring, cross-reference the log against each brief's expected files. If the agent skipped a reference that covers the brief's assertions (e.g. skipped `typography.md` on a type-heavy brief), that is a selection miss — it explains a scoring gap without blaming the rules. Conversely, if the agent loaded an irrelevant file (a poison pick), that wastes context and may dilute guidance. Both signals feed back into the `for`-payload quality of `index.md` routing instructions.
 

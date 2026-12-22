@@ -15,7 +15,16 @@ $targets = @(
 if (-not $Project -and (Test-Path (Join-Path $env:USERPROFILE ".hermes"))) { $targets += (Join-Path $env:USERPROFILE ".hermes\skills\$name") }
 foreach ($t in $targets) {
   if ($Uninstall) { if (Test-Path $t) { Write-Host "remove $t"; if (-not $DryRun) { Remove-Item -Recurse -Force $t } }; continue }
-  if (Test-Path $t) { $b = "$t.bak-$(Get-Date -Format yyyyMMddHHmmss)"; Write-Host "backup $t -> $b"; if (-not $DryRun) { Move-Item $t $b } }
+  # Backups go beside the skills folder: inside it, a harness would load them as a second design-taste.
+  # The .bak-* matches are backups that versions up to 2.17.2 left inside it.
+  $root = Join-Path (Split-Path (Split-Path $t)) "$name-backups"
+  $old = @(Get-Item -Path $t, "$t.bak-*" -ErrorAction SilentlyContinue)
+  foreach ($o in $old) {
+    $b = Join-Path $root (Get-Date -Format yyyyMMddHHmmss); $n = 1
+    $stem = $b; while (Test-Path $b) { $b = "${stem}_$n"; $n++ }
+    Write-Host "backup $($o.FullName) -> $b"
+    if (-not $DryRun) { New-Item -ItemType Directory -Force -Path $root | Out-Null; Move-Item $o.FullName $b }
+  }
   Write-Host "install $t"
   if (-not $DryRun) { New-Item -ItemType Directory -Force -Path (Split-Path $t) | Out-Null; Copy-Item -Recurse $src $t }
 }

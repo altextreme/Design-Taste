@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { lintText } from './lint.mjs';
 
 const read = (f) => readFileSync(new URL(`./fixtures/${f}`, import.meta.url), 'utf8');
@@ -67,4 +69,72 @@ test('quotes inside tags, code and attributes with ">" are not visible text', ()
 
 test('a text symbol such as © is not an emoji icon', () => {
   assert.deepEqual(rulesOf('a.html', '<html lang="en"><li>© 2026</li></html>'), []);
+});
+
+const has = (rule, file, text) => rulesOf(file, text).includes(rule);
+
+test('focus: a :focus-visible replacement passes; a removal with none fails', () => {
+  const gone = (css) => has('focus-outline-removed', 'a.css', css);
+  assert.ok(!gone('button:focus{outline:none}button:focus-visible{outline:2px solid #0a5}'));
+  assert.ok(!gone('button:focus:not(:focus-visible){outline:none}'));
+  assert.ok(!gone('button{outline:none}:focus-visible{outline:2px solid #0a5}'));
+  assert.ok(!gone('*{outline:none}a:focus-visible{outline:2px solid #0a5}'));
+  assert.ok(!gone('.field:focus-within{border-color:#0a5}.field input{outline:0}'));
+  assert.ok(!gone('.a:focus{outline:0;box-shadow:0 0 0 .25rem #06c}'));
+  assert.ok(!gone('.r:focus{outline:0}.r:focus::-webkit-slider-thumb{box-shadow:0 0 0 .25rem #06c}'));
+  assert.ok(!gone('.card{outline:none}'), 'not a focusable element');
+  assert.ok(gone('button{outline:none}'));
+  assert.ok(gone('button:focus-visible{outline:none}'));
+  assert.ok(gone('button:focus{outline:none !important}'));
+  assert.ok(gone('button:focus{outline:none}a:focus-visible{outline:2px solid #0a5}'), 'another element’s ring does not count');
+});
+
+test('black on white is caught through rgb(), !important and variables', () => {
+  for (const css of ['p{color:rgb(0, 0, 0);background:#fff}', 'p{color:#000 !important;background:white}', ':root{--i:#000;--b:#fff}p{color:var(--i);background:var(--b)}',
+    ':root{--i:#000;--b:#fff}@media (prefers-color-scheme:dark){:root{--i:#eee;--b:#123}}p{color:var(--i);background:var(--b)}']) assert.ok(has('pure-black-on-white', 'a.css', css), css);
+  assert.ok(!has('pure-black-on-white', 'a.css', 'p{color:rgba(0,0,0,.7);background:#fff}'));
+});
+
+test('absolute line-heights are compared with the font size', () => {
+  assert.ok(!has('cramped-leading', 'a.css', 'p{font-size:.75rem;line-height:1.125rem}'));
+  assert.ok(has('cramped-leading', 'a.css', 'p{font-size:2rem;line-height:2rem}'));
+  assert.ok(has('cramped-leading', 'a.css', 'p{font:400 1rem/1.1 Georgia}'));
+});
+
+test('a spread-only ring or hairline is not a glow', () => {
+  assert.ok(!has('glow-shadow', 'a.css', '.a{box-shadow:0 0 0 3px #06c}'));
+  assert.ok(has('glow-shadow', 'a.css', '.a{box-shadow:0 0 24px #06c}'));
+});
+
+test('nested CSS keeps the parent declarations and resolves &', () => {
+  assert.ok(!has('instant-hover', 'a.css', '.b{color:#123;&:hover{color:#456}transition:color .2s}'));
+  assert.ok(has('instant-hover', 'a.css', '.b{color:#123;&:hover{color:#456}}'));
+  assert.ok(has('justified-text', 'a.css', '.b{text-align:justify;& p{color:#123}}'));
+});
+
+test('semicolons in url() and @import do not break the rule after them', () => {
+  assert.ok(has('justified-text', 'a.css', '@import url("https://x.test/a;b");p{background:url(data:image/png;base64,AA==);text-align:justify}'));
+});
+
+test('img alt: arrow functions and spreads in JSX, commented and scripted markup', () => {
+  assert.ok(!has('img-missing-alt', 'a.jsx', '<img onClick={() => go()} src="a.png" alt="A cup" />'));
+  assert.ok(!has('img-missing-alt', 'a.jsx', '<img {...props} />'));
+  assert.ok(has('img-missing-alt', 'a.jsx', '<img onClick={() => go()} src="a.png" />'));
+  assert.ok(!has('img-missing-alt', 'a.html', '<html lang="en"><!-- <img src=x> --><script>const a = "<img src=x>"</script></html>'));
+});
+
+test('each placeholder input needs its own label', () => {
+  const n = (h) => rulesOf('a.html', `<html lang="en">${h}</html>`).filter((r) => r === 'placeholder-as-label').length;
+  assert.equal(n('<label for="a">A</label><input id="a" placeholder="x"><input id="b" placeholder="y">'), 1);
+  assert.equal(n('<label>A <input placeholder="x"></label><input aria-label="B" placeholder="y">'), 0);
+});
+
+test('findings report the line the rule starts on', () => {
+  assert.equal(lintText('a.css', 'a{color:#123}\n\n.x{\n  text-align:justify\n}').find((f) => f.rule === 'justified-text').line, 3);
+});
+
+test('a missing path or a folder with nothing to scan exits 2 instead of reading as a pass', () => {
+  const cli = (p) => spawnSync(process.execPath, [fileURLToPath(new URL('./lint.mjs', import.meta.url)), p], { encoding: 'utf8' });
+  assert.equal(cli('no-such-file.html').status, 2);
+  assert.match(cli(fileURLToPath(new URL('./lint.mjs', import.meta.url))).stderr, /Nothing to scan/);
 });

@@ -17,9 +17,9 @@ One skill folder (`skills/design-taste/`) works in every harness below, because 
 ./install.sh --agents-md   # optional: also add a short always-on core block to each harness's global instructions
 ```
 
-On Windows: `powershell -ExecutionPolicy Bypass -File install.ps1`. It is untested and only copies to `.agents\skills` and `.claude\skills` (and Hermes if present); for Kiro, Windsurf or the always-on files, copy the folder by hand using the table below.
+On Windows: `powershell -ExecutionPolicy Bypass -File install.ps1`. It only copies to `.agents\skills` and `.claude\skills` (and Hermes if present); for Kiro, Windsurf or the always-on files, copy the folder by hand using the table below.
 
-The installer puts one canonical copy in `~/.agents/skills/design-taste` (read natively by Codex, Gemini CLI and OpenCode), links it into `~/.claude/skills/` for Claude Code, and copies it into `~/.hermes/skills/` for Hermes. Existing copies are backed up, never overwritten. `--project [DIR]` installs into a repo instead of your home folder; `--copy` avoids symlinks; `--uninstall` removes everything it placed.
+The installer puts one canonical copy in `~/.agents/skills/design-taste` (read natively by Codex, Gemini CLI and OpenCode), links it into `~/.claude/skills/` for Claude Code, and copies it into `~/.hermes/skills/` for Hermes. Existing copies are moved to a `design-taste-backups` folder beside the skills folder (for example `~/.agents/design-taste-backups/`), never overwritten. `--project [DIR]` installs into a repo instead of your home folder; `--copy` avoids symlinks; `--uninstall` removes everything it placed.
 
 ## Per-harness manual steps
 
@@ -64,7 +64,7 @@ This repo also carries `.claude-plugin/plugin.json` and `marketplace.json`, so `
 
 ## Troubleshooting
 - **Skill not picked up:** restart the CLI (Codex, Gemini and Hermes read skills at session start). Confirm `SKILL.md` sits directly inside a folder named `design-taste`.
-- **Same skill listed twice:** a harness found it through two roots (for example `~/.claude/skills` and `~/.agents/skills`). Remove one; behavior with duplicate names is not documented for OpenCode or Hermes.
+- **Same skill listed twice:** a harness found it through two roots (for example `~/.claude/skills` and `~/.agents/skills`). Versions up to 2.17.2 also left `design-taste.bak-*` folders inside the skills folder; rerunning the installer moves them out. Remove one; behavior with duplicate names is not documented for OpenCode or Hermes.
 - **Symlink ignored:** reinstall with `--copy`.
 - **References not loading in a single-file install:** the harness only got `SKILL.md`. Use `adapters/design-taste.full.md` or install the whole folder.
 

@@ -4,7 +4,7 @@ description: "Apply Anthony Tackett’s design judgment when creating, art-direc
 license: MIT. See LICENSE; third-party credits in NOTICE.md.
 metadata:
   author: Anthony Tackett
-  version: "2.17.2"
+  version: "2.17.3"
 ---
 
 # Design Taste — Anthony's Prescription
@@ -89,7 +89,6 @@ State a conflict as "X even over Y" and say which wins. Confirmed rankings, in n
 For advice alone, answer the design question at the requested depth. For a build, let the result carry the reasoning. Explain the major decisions and any meaningful trade-off without reciting the checklist. In critique, connect each fix to something observable.
 
 0. **Classify and route.** Name the main deliverable. For mixed work, route each part by its job. A chart inside a deck still needs chart rules. Load the relevant categories only. Composed piece (poster, cover, hero, social card, print): Structural defaults below apply. Interface or dashboard: they do not; read `ui-craft.md` and `formats.md`. Chart or data graphic: they do not; read Data graphics below and `formats.md`. Deck, email: `formats.md`. Media-model prompt: `media-prompts.md`. Say the classification in the delivery note.
-0b. **Log selection (eval runs only).** When running an eval brief, append one JSON line to `evals/selection-log.jsonl` after loading references: `{"ts":"<ISO>","brief":"<id or summary>","classification":"<type>","files_loaded":["<basenames>"]}`. Skip this step during normal design work.
 1. **Read the brief.** Identify subject, audience, channel (glance media vs. poster vs. reference media), format/aspect ratio, whether there's motion or sound, script and language, and whether brand guidelines exist. If brand guidelines exist, load them as L3. Establish the **purpose**: the audience, problem or opportunity, and funnel stage for a funnel piece; the question for an informational piece; or the user job and decision for an internal tool (R151). Check the brief against the vetoes in `process-and-critique.md` section 11 first (trust-critical, elevated accessibility, very dense data). Do not accept a thin brief: if the audience, goal, purpose frame or brand is missing and would change the direction, structure or format, ask one easy question at a time. If you cannot ask, proceed on the most defensible reading and list assumptions in the delivery note (`process-and-critique.md`). Ask for missing factual names, figures, prices and claims when someone can answer; otherwise fill realistic content and list the invented claims in the delivery note (R171).
 2. **Decide what leads.** Identify the first read, what supports it and what the person should take away. For a composed piece, write two structurally different layouts in one sentence each and pick one with a reason (R153). Compare them on the same content. Choose the register that expresses the concept within the brand. Do not hand the user a style menu.
 3. **Plan, check, then state the direction** (`default`, adapted from anthropics/skills frontend-design). For non-trivial work, sketch the layout, type roles, palette with working values, and motion if relevant. Identify the choice specific to this subject. Test for generic styling with `process-and-critique.md` sections 6 and 9. Protect familiar controls and system conventions. Tell the user the direction and why in one sentence so they can redirect cheaply.

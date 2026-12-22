@@ -33,7 +33,7 @@ cd Design-Taste
 ./install.sh              # install for your user, for every tool it detects
 ```
 
-It puts one copy in `~/.agents/skills/design-taste` (read natively by Codex, Gemini CLI, OpenCode, Cursor, VS Code / Copilot, Roo Code and Junie), links it for Claude Code, and installs into Kiro, Windsurf and Hermes if you use them. Existing copies are backed up, never overwritten.
+It puts one copy in `~/.agents/skills/design-taste` (read natively by Codex, Gemini CLI, OpenCode, Cursor, VS Code / Copilot, Roo Code and Junie), links it for Claude Code, and installs into Kiro, Windsurf and Hermes if you use them. Existing copies are moved to a `design-taste-backups` folder beside the skills folder, never overwritten.
 
 | Flag | Effect |
 |---|---|
@@ -43,7 +43,7 @@ It puts one copy in `~/.agents/skills/design-taste` (read natively by Codex, Gem
 | `--only LIST` | Limit to `claude,codex,gemini,opencode,hermes,kiro,windsurf` |
 | `--uninstall` | Remove everything the installer placed |
 
-**Windows:** `powershell -ExecutionPolicy Bypass -File install.ps1`. It copies the skill to `.agents\skills` and `.claude\skills` (and Hermes if present). It is untested and does not cover Kiro, Windsurf or the always-on files; for those, copy the folder by hand using [INSTALL.md](INSTALL.md).
+**Windows:** `powershell -ExecutionPolicy Bypass -File install.ps1`. It copies the skill to `.agents\skills` and `.claude\skills` (and Hermes if present). It does not cover Kiro, Windsurf or the always-on files; for those, copy the folder by hand using [INSTALL.md](INSTALL.md).
 
 Per-tool folder paths, always-on options, Paperclip import and troubleshooting are in [INSTALL.md](INSTALL.md).
 
@@ -53,7 +53,7 @@ Restart your agent, then ask: "what design skills do you have?" or give it a des
 
 ## What's tested
 
-The Claude Code plugin install and the macOS/Linux installer (install, rerun, uninstall) were run end to end. Folder paths for the other tools were checked against their published docs on 2026-10-07 but not run inside each tool. If one fails for you, check that tool's skills page and open an issue.
+Every push runs the script tests, the macOS/Linux installer (install, upgrade, rerun, uninstall) and a Windows install in [CI](.github/workflows/ci.yml). The Claude Code plugin install was run end to end by hand. Folder paths for the other tools were checked against their published docs on 2026-10-07 but not run inside each tool. If one fails for you, check that tool's skills page and open an issue.
 
 ## What's inside
 
@@ -76,9 +76,25 @@ skills/design-taste/
     ├── scripts-and-direction.md   RTL, CJK, Arabic/Persian/Urdu, mixed scripts, localization
     ├── brand-and-registers.md     brand-file (DESIGN.md) ingestion, extra tonal registers, explicit-request styles
     └── validation-queue.md        unvalidated defaults awaiting comparison rounds
-adapters/                          always-on core block, paste-in prompt, single-file edition
+adapters/                          always-on core block, paste-in prompt, single-file edition (built from the skill)
+scripts/                           adapter builder and repository checks
 evals/                             fixed briefs, decision tests and a log of four runs against baselines
 ```
+
+## Changing the skill
+
+Edit `skills/design-taste/`, never `adapters/`. Then:
+
+```bash
+node scripts/build-adapters.mjs                                        # rebuild adapters/
+node --test skills/design-taste/scripts/*.test.mjs scripts/*.test.mjs  # needs ffmpeg for the video tests
+```
+
+CI fails if the adapters are stale, the version numbers disagree, or a file cites a round or reference that does not exist.
+
+## What changed in v2.17.3
+
+Fixes only; no design rule changed. Uninstalling no longer risks your own text in `AGENTS.md`, a project uninstall leaves your global setup alone, and an upgrade no longer leaves a second copy of the skill where agents load it. The source scanner stops failing the standard `:focus-visible` pattern, reads nested CSS, `rgb()` and variables, and reports the right line. Details are in the [release notes](.github/release-notes/v2.17.3.md).
 
 ## What changed in v2.17
 
