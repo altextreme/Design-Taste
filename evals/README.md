@@ -37,7 +37,7 @@ Arm D has no selection step, so these metrics apply only to arm C. Arm B uses it
 
 ## Scoring
 
-1. **Mechanical first.** Run `skills/design-taste/scripts/lint.mjs --json` on web output. Record blockers and warnings per arm. A blocker is not a verdict by itself, but it is evidence.
+1. **Mechanical first.** Run `skills/design-taste/scripts/lint.mjs --json` on web output and `skills/design-taste/scripts/review-video.mjs --json` on video output. Record blockers and warnings per arm. A blocker is not a verdict by itself, but it is evidence.
 2. **Assertions.** Each brief lists checkable assertions drawn from validated rules. Mark each pass or fail from the render. Count passes.
 3. **Blind judgment.** Anthony picks the best and worst of the four renders per brief, without knowing the arms, and says why in one line. This is the only judgment that counts.
 4. **Hard blockers.** An arm that fails a non-negotiable (contrast, collisions, hierarchy, reading order, paragraph links) fails that brief whatever else it scores.

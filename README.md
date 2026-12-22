@@ -62,6 +62,7 @@ skills/design-taste/
 ├── SKILL.md                       tenets, non-negotiables, workflow, defaults, presets, dealbreakers, checklist
 ├── agents/openai.yaml             Codex display metadata (ignored elsewhere)
 ├── scripts/lint.mjs               no-model source scan for measurable dealbreakers (zero dependencies; tests alongside)
+├── scripts/review-video.mjs       no-model check of an exported video: spec, flashes, dips to black, audio peak, text contrast, hold frames (needs ffmpeg)
 └── references/
     ├── index.md                   what to read when
     ├── principles/<category>.md   validated rules, one file per category (191 rounds, 262 dimensions)
@@ -78,6 +79,10 @@ skills/design-taste/
 adapters/                          always-on core block, paste-in prompt, single-file edition
 evals/                             fixed briefs, decision tests and a log of four runs against baselines
 ```
+
+## What changed in v2.17
+
+`scripts/review-video.mjs` checks an exported film the way `lint.mjs` checks web source. It confirms the frame rate, size, duration and audio, decodes the whole file, and flags black frames, dips to black at most cuts, more than three flashes a second and a hot audio peak. For each title you mark, it measures contrast against every frame behind it, so a light shot under white type is caught. It also exports the first, middle and last frame of every hold as a contact sheet to look at. It needs ffmpeg; its thresholds are defaults, not validated rounds.
 
 ## What changed in v2.16
 

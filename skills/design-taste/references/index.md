@@ -54,7 +54,7 @@ Load only what the task needs. For non-trivial work, start with `principles/reas
 
 | File | Read when |
 |---|---|
-| `../scripts/lint.mjs`, `../../../evals/` | Web output: run the no-model source scan before looking (`render-and-review.md`). Evals: a protocol and fixed briefs for testing whether the skill improves output; not loaded during design work |
+| `../scripts/lint.mjs`, `../scripts/review-video.mjs`, `../../../evals/` | Web output: run the no-model source scan before looking (`render-and-review.md`). Exported video: run the file check and look at its hold frames (`media-prompts.md`). Evals: a protocol and fixed briefs for testing whether the skill improves output; not loaded during design work |
 | `render-and-review.md` | Before every final pass on any visual: the R150-validated render loop, measurement, typography checks and “Looked at” note; its tool example and unasked format details remain defaults; the motion review (slow it down, step it, test touch on a device) |
 | `process-and-critique.md` | Starting any non-trivial task (ask vs decide, state the direction); the user asks for a critique, review or audit; before handing off finished work (scored review, self-review loop, review passes, system derivation); asked to add motion or to produce variants (sections 12 and 13) |
 | `ui-craft.md` | Any interactive UI: states (loading, empty, error, edge), worst-case content stress tests, focus and keyboard, targets, forms, control and card geometry, hover and touch behavior, drag and gesture feel, web on phones, accent and dark surfaces, multi-page consistency, UI motion and dropped frames, sample content and copy, laws of UX |
