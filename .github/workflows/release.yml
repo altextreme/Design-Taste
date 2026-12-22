@@ -1,0 +1,67 @@
+# Publish a release from main: run the tests, tag the version, build the two zips,
+# publish the release with its notes, and optionally delete every branch but main.
+# Run it from the Actions tab (Run workflow) after the version is merged to main.
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, without the v (must match SKILL.md)"
+        required: true
+      prune_branches:
+        description: "Delete every branch except main afterwards"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Check the version matches the skill
+        run: |
+          v="${{ inputs.version }}"
+          grep -q "version: \"$v\"" skills/design-taste/SKILL.md || { echo "SKILL.md is not at $v"; exit 1; }
+          grep -q "\"version\": \"$v\"" .claude-plugin/plugin.json || { echo "plugin.json is not at $v"; exit 1; }
+          test -f ".github/release-notes/v$v.md" || { echo "Missing .github/release-notes/v$v.md"; exit 1; }
+          if git rev-parse "v$v" >/dev/null 2>&1; then echo "Tag v$v already exists"; exit 1; fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run the tests
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          node --test skills/design-taste/scripts/lint.test.mjs skills/design-taste/scripts/review-video.test.mjs
+
+      - name: Build the zips
+        run: |
+          mkdir -p dist
+          git archive --format=zip --prefix=design-taste/ -o dist/design-taste-universal.zip HEAD -- . ':(exclude).github'
+          git archive --format=zip --prefix=design-taste/ -o dist/design-taste-skill.zip HEAD:skills/design-taste
+
+      - name: Tag and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ inputs.version }}"
+          git tag "v$v" HEAD
+          git push origin "v$v"
+          gh release create "v$v" dist/design-taste-skill.zip dist/design-taste-universal.zip \
+            --title "design-taste v$v" --notes-file ".github/release-notes/v$v.md" --verify-tag
+
+      - name: Delete every branch except main
+        if: ${{ inputs.prune_branches }}
+        run: |
+          for b in $(git ls-remote --heads origin | sed 's#.*refs/heads/##' | grep -vx main); do
+            git push origin --delete "$b"
+          done
