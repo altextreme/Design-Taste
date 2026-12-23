@@ -159,15 +159,16 @@ Short text recommendations using the local skill folder. These were development 
 
 - **Picked twice.** The first page showed four versions at once and stored one best and one worst; Anthony judged 1 against 2, then 3 against 4, and the second pair overwrote the first. The second page showed one at a time in a new order and required all four to be opened. He had therefore seen the pieces before. In the five briefs where both sets can be compared, they agree on 3 against 4.
 - **Partly unblinded operator.** The mapping was opened after the first set, before the second page was built. The new order was random, balanced by position, and Anthony was not told the result.
-- **No reasons were given.** Everything below is the operator's reading of the renders.
+- **One reason was given, afterwards.** On the bike shop, once the result was known: "It was close but I thought the hours on the wheel was a nice taste." He gave no reason for the worst pick or for the other five briefs; the reading below is the operator's.
 
 ### Reading (hypotheses to put to Anthony)
 
 1. **Interfaces:** frontend-design turned its tools into illustrations (a jigsaw revenue chart, knitted habit rows). Both dashboard and habit-tracker bests were conventional layouts with strong color and a clear chart, which fits R142 and precedence 4 (convention even over novelty). The three rules changed after Run 4 cover the briefs that flipped.
-2. **Bike shop:** the two design-taste pages came out nearly the same: yellow field, cropped wheel at right, three even service tiles, a row of day boxes. The winner had a larger display headline, one continuous illustrated scene and more color range. The skill may converge on one safe landing page.
+2. **Bike shop:** the two design-taste pages came out nearly the same: yellow field, cropped wheel at right, three even service tiles, a row of day boxes. The winner had a larger display headline, one continuous illustrated scene and more color range. The skill may converge on one safe landing page. **His reason was none of these:** he liked that the winner drew the opening hours on the wheel (the tire covers 9am to 6pm). Both design-taste pages used the wheel as a picture and put the hours in a separate row of day boxes. One reason on a close call is not enough for a rule, so it goes to the validation queue.
 
 ### What design-taste loaded
 
-- 10 to 18 reference files per piece, 194 to 490 KB including SKILL.md; frontend-design is one 9 KB file. In the five briefs it won, the better design-taste piece loaded more than its twin twice and less three times, so size does not predict the pick.
+- `files-read.txt` lists the files a worker opened, not how much of each it read, so the sizes here are upper limits.
+- 10 to 18 reference files per piece, up to 194 to 490 KB including SKILL.md; frontend-design is one 9 KB file. In the five briefs it won, the better design-taste piece loaded more than its twin twice and less three times, so size does not predict the pick.
 - Against the briefs' `expect` lists: precision 0.40, recall 0.71; `poison` hit only by `motion.md` on the lender brief. No worker opened `contrast-and-hierarchy.md`, which every brief expects.
-- Three of 12 opened the whole 131 KB `evidence.md`, which the index says to read only to settle ambiguity or quote him.
+- Three of 12 opened the 131 KB `evidence.md`, which the index says to read only to settle ambiguity or quote him.
