@@ -136,3 +136,38 @@ Short text recommendations using the local skill folder. These were development 
 | Museum | Kept the qualifier visible throughout, preserved the gaze and suggested walk-bys at different loop entry times. | The photograph and actual viewing distance were unavailable. |
 | Library | Moved search inside the results area, then above both sections when its scope expanded. Explained why a brighter control would amplify the misleading cue. | No interaction or comprehension test. |
 | Motion | Used the same responsive entrance for both triggered surfaces and a gentler entrance for the welcome graphic. | No timing or playback test. |
+
+## Run 5 — 2026-12-22/23 (head-to-head rerun: design-taste v2.17.3 vs frontend-design)
+
+- **Skill commits:** design-taste v2.17.3 on `claude/elegant-johnson-l498ch` (d69aa13); frontend-design at anthropics/skills 719bc4d. Two pieces per skill per brief (24), same model, prompt and render-and-fix loop. Prompt, setup and render tool are now in this folder.
+- **Pieces:** `runs/run-5-sealed.tgz` (now unsealed).
+
+| Brief | Best | Worst |
+|---|---|---|
+| landing-bike-shop | frontend-design (1) | design-taste (3) |
+| dashboard-ops | design-taste (3) | frontend-design (2) |
+| pricing-saas | design-taste (1) | frontend-design (2) |
+| email-launch | design-taste (4) | frontend-design (2) |
+| mobile-habit | design-taste (3) | frontend-design (2) |
+| negative-control-trust | design-taste (3) | frontend-design (2) |
+
+**Best:** design-taste 5 · frontend-design 1. **Worst:** design-taste 1 · frontend-design 5. If the skills were equal, one of them picked at random would reach 5 or more bests about 1 time in 9, so this is a strong lean and not proof. Run 4 (v2.11.0) went 4 to 2 the other way.
+
+**Scanner:** the 12 design-taste pieces had 2 blockers, both in one lender piece that was not picked; the 12 frontend-design pieces had 8 across 7 pieces. The scanner encodes this skill's rules, so it favors this skill.
+
+### Deviations
+
+- **Picked twice.** The first page showed four versions at once and stored one best and one worst; Anthony judged 1 against 2, then 3 against 4, and the second pair overwrote the first. The second page showed one at a time in a new order and required all four to be opened. He had therefore seen the pieces before. In the five briefs where both sets can be compared, they agree on 3 against 4.
+- **Partly unblinded operator.** The mapping was opened after the first set, before the second page was built. The new order was random, balanced by position, and Anthony was not told the result.
+- **No reasons were given.** Everything below is the operator's reading of the renders.
+
+### Reading (hypotheses to put to Anthony)
+
+1. **Interfaces:** frontend-design turned its tools into illustrations (a jigsaw revenue chart, knitted habit rows). Both dashboard and habit-tracker bests were conventional layouts with strong color and a clear chart, which fits R142 and precedence 4 (convention even over novelty). The three rules changed after Run 4 cover the briefs that flipped.
+2. **Bike shop:** the two design-taste pages came out nearly the same: yellow field, cropped wheel at right, three even service tiles, a row of day boxes. The winner had a larger display headline, one continuous illustrated scene and more color range. The skill may converge on one safe landing page.
+
+### What design-taste loaded
+
+- 10 to 18 reference files per piece, 194 to 490 KB including SKILL.md; frontend-design is one 9 KB file. In the five briefs it won, the better design-taste piece loaded more than its twin twice and less three times, so size does not predict the pick.
+- Against the briefs' `expect` lists: precision 0.40, recall 0.71; `poison` hit only by `motion.md` on the lender brief. No worker opened `contrast-and-hierarchy.md`, which every brief expects.
+- Three of 12 opened the whole 131 KB `evidence.md`, which the index says to read only to settle ambiguity or quote him.

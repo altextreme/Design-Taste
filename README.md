@@ -78,7 +78,7 @@ skills/design-taste/
     └── validation-queue.md        unvalidated defaults awaiting comparison rounds
 adapters/                          always-on core block, paste-in prompt, single-file edition (built from the skill)
 scripts/                           adapter builder and repository checks
-evals/                             fixed briefs, decision tests and a log of four runs against baselines
+evals/                             fixed briefs, decision tests and a log of five runs against baselines
 ```
 
 ## Changing the skill
