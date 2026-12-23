@@ -48,7 +48,7 @@ Load only what the task needs. For non-trivial work, start with `principles/reas
 | `principles/reasoning-and-psychology.md` | Reasoning and Psychology |
 <!-- principles:end -->
 
-`evidence.md` holds the coverage tracker and round log (his picks and reasoning, in his words). Read it only to resolve ambiguity or to quote him.
+`evidence.md` holds the coverage tracker and round log (his picks and reasoning), about 130 KB. Never load it whole: search it for the round ids a rule cites (each round is one line), and only to resolve ambiguity or quote him.
 
 ## Workflow and default references (read when the trigger matches)
 

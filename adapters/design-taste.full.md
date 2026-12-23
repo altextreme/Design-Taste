@@ -21,7 +21,7 @@ For a visual deliverable read this file fully, then open `references/index.md` a
 - `references/principles/<category>.md` — **validated rules**, one file per category (composition, typography, color, motion, …), each tagged with its layer and the rounds that produced it. Read the categories relevant to the task before designing.
 - `references/principles/reasoning-and-psychology.md` — **why he decides what he decides** (his reasons, process, and what wins when two reasons collide). Read it on every non-trivial task, and whenever a situation is not covered by a specific rule: reason from the why, not from the nearest style.
 - `references/decision-rationale.md` — when two treatments are plausible, a familiar rule fits poorly, or you need to defend a choice. Start with the worked comparisons, then find the relevant decision.
-- `references/evidence.md` — the coverage tracker and round log (his picks and reasoning). For resolving ambiguity and quoting him.
+- `references/evidence.md` — the coverage tracker and round log (his picks and reasoning), about 130 KB. Never load it whole. The rules already carry its conclusions. To settle an ambiguity or quote him, look up only the rounds a rule cites; each is one line: `grep -E '^\| (R113|R157) ' references/evidence.md`.
 - `references/render-and-review.md` — **validated R150 workflow**; read before every final pass. Its exact code example and untested format-specific details are still defaults.
 - Default references (rules tagged `default`; defaults where no validated rule exists): `process-and-critique.md`, `ui-craft.md`, `formats.md`, `media-prompts.md`, `scripts-and-direction.md`, `brand-and-registers.md`, `validation-queue.md`. `index.md` says when to read each.
 
@@ -220,7 +220,7 @@ A brand file may *mandate* a style-level trait from these lists (for example a c
 - [ ] Words: the headline says what the reader gets; buttons name the specific action; errors say how to fix; tone follows the brand voice and what is at stake for the reader; clarity first.
 - [ ] Content looks real: missing facts were asked for where someone could answer; nothing reads as a placeholder; every invented claim that would mislead if shipped is listed under "Invented, confirm before shipping".
 
-When a situation isn't covered, reason from the core tenets, then check `references/index.md` for the nearest category, and cite the rounds in `references/evidence.md` if you need his exact words.
+When a situation isn't covered, reason from the core tenets, then check `references/index.md` for the nearest category, and look up single rounds in `references/evidence.md` if you need his reasoning.
 
 
 ---
@@ -276,7 +276,7 @@ Load only what the task needs. For non-trivial work, start with `principles/reas
 | `principles/reasoning-and-psychology.md` | Reasoning and Psychology |
 <!-- principles:end -->
 
-`evidence.md` holds the coverage tracker and round log (his picks and reasoning, in his words). Read it only to resolve ambiguity or to quote him.
+`evidence.md` holds the coverage tracker and round log (his picks and reasoning), about 130 KB. Never load it whole: search it for the round ids a rule cites (each round is one line), and only to resolve ambiguity or quote him.
 
 ## Workflow and default references (read when the trigger matches)
 
@@ -2975,3 +2975,4 @@ R150 (24, 36, 37, 43), R151 (25–27), R152 (29, 33, 34, 42, 44), and R153 (28, 
 97. **Pacing arc set to music.** R052 keeps tempo steady unless cut to music. On a 15 to 20 second piece cut to a track: equal shot lengths vs shots shortening toward one peak, then a long hold. Footage, copy and music fixed. Informs STY-01. Dimension: `pacing-arc`. (Prompted by iart-ai/motion-design-skills.)
 98. *(Resolved R185: specific soft ask.)* **The soft ask on an awareness piece.** The funnel profile allows a soft "Learn more"; UX-writing practice says never use it alone. Same awareness ad: "Learn more" vs a specific soft ask ("See the roast schedule"). Dimension: `soft-ask`. (Prompted by alexconner-79/ill-communication.)
 99. **Video check thresholds.** Do the review-video defaults match how he would flag a film: full-frame flash counting, dips to black at half the transitions or more, the 5th-percentile contrast of the background the letters touch, failing only when it stays under the WCAG AA floor for 0.2 s, and -1 dBFS sample peak? Run it on real exports before trusting the set. Dimension: `video-check-fit`.
+100. **A main illustration that carries a fact.** Same landing page and same illustration style: the subject drawn as a picture with the fact set separately vs the fact drawn into it (a bike shop's opening hours shown as the part of the wheel the tire covers). Prompted by eval Run 5, where he chose the second on a close call and named the hours on the wheel. It also needs a limit: in the same run, two dashboards whose revenue charts were drawn as illustrations were not picked. Affects: `principles/web-and-landing.md`. Dimension: `illustration-carries-fact`.

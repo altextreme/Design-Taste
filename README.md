@@ -92,6 +92,10 @@ node --test skills/design-taste/scripts/*.test.mjs scripts/*.test.mjs  # needs f
 
 CI fails if the adapters are stale, the version numbers disagree, or a file cites a round or reference that does not exist.
 
+## What changed in v2.17.4
+
+Agents are told to look up single rounds in the 130 KB evidence log and never load it whole. No design rule changed.
+
 ## What changed in v2.17.3
 
 Fixes only; no design rule changed. Uninstalling no longer risks your own text in `AGENTS.md`, a project uninstall leaves your global setup alone, and an upgrade no longer leaves a second copy of the skill where agents load it. The source scanner stops failing the standard `:focus-visible` pattern, reads nested CSS, `rgb()` and variables, and reports the right line. Details are in the [release notes](.github/release-notes/v2.17.3.md).

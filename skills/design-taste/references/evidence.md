@@ -1,6 +1,6 @@
 # Design Taste: Evidence
 
-Each principle in principles/*.md cites rounds (R001–R191). This file holds the coverage tracker and the round log those citations point to. Read it only to resolve ambiguity or to quote his reasoning.
+Each principle in principles/*.md cites rounds (R001–R191). This file holds the coverage tracker and the round log those citations point to. Do not read it whole: search for a round id (each round is one line), and only to resolve ambiguity or to quote his reasoning.
 
 ## Coverage Tracker
 
