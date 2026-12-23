@@ -12,6 +12,8 @@ For each brief in `briefs.json`, generate the piece three ways with the same mod
 | **B: reference** | Anthropic's `frontend-design` skill (or the nearest equivalent house guidance). |
 | **C: design-taste** | This skill, with the normal index-and-load routing. |
 
+Show one version at a time and require all of them to be opened before a pick (Run 5's first page showed four at once, and every pick landed on the last two). Balance each skill across positions.
+
 Name the arms with random letters and keep the mapping hidden until scoring is done.
 
 **Head-to-head runs (Run 4 onward)** compare only B and C, with two independent pieces per skill per brief, so one lucky piece matters less. Both get the same render-and-fix loop. `node evals/setup-run.mjs <new-run-dir> <skill-1> <skill-2>` builds 24 shuffled folders with the skill hidden; give each worker [the worker prompt](worker-prompt.md). With two pieces each, chance alone gives each skill half the bests, so read 4 of 6 as a lean and not a win.
