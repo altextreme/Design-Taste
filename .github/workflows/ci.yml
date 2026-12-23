@@ -1,4 +1,4 @@
-# Tests on every push and pull request.
+# Tests on every push and pull request. macOS has its own workflow, macos.yml.
 name: ci
 
 on:
@@ -10,12 +10,7 @@ permissions:
 
 jobs:
   test:
-    strategy:
-      fail-fast: false
-      matrix:
-        # Intel macOS: macos-latest (arm64) often has no free runner, and GitHub fails the run after 15 minutes.
-        os: [ubuntu-latest, macos-15-intel]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,12 +21,10 @@ jobs:
       - name: Adapters match the skill
         run: node scripts/build-adapters.mjs --check
       - name: Video tests
-        if: runner.os == 'Linux'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           node --test skills/design-taste/scripts/review-video.test.mjs
       - name: Shell lint
-        if: runner.os == 'Linux'
         run: shellcheck -S warning install.sh
 
   windows-installer:

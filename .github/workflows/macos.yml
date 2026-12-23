@@ -1,0 +1,32 @@
+# The installer and script tests on macOS. Separate from ci.yml because GitHub often has no free
+# macOS runner and fails the run after 15 minutes. Runs when the code it tests changes, or by hand.
+name: macos
+
+on:
+  push:
+    paths:
+      - install.sh
+      - scripts/**
+      - skills/design-taste/scripts/**
+  pull_request:
+    paths:
+      - install.sh
+      - scripts/**
+      - skills/design-taste/scripts/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Repository and scanner tests
+        run: node --test skills/design-taste/scripts/lint.test.mjs scripts/*.test.mjs
+      - name: Adapters match the skill
+        run: node scripts/build-adapters.mjs --check
