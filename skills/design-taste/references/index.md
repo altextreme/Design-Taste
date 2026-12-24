@@ -64,7 +64,7 @@ A lookup, not a reading list. Start from the table under "What to read" in SKILL
 | `decision-rationale.md` | The user asks why, or two rules you read disagree. Search it by the decision |
 | `evidence.md` | Never open it (about 130 KB). When the user asks for his words or a round, search it as SKILL.md shows |
 | `validation-queue.md` | You are planning the next quiz round, or want to promote a `default` rule |
-| `../scripts/lint.mjs`, `../scripts/review-video.mjs` | Run, do not read. Web source: `render-and-review.md`. Exported video: `principles/motion.md` |
+| `../scripts/lint.mjs`, `../scripts/review-page.mjs`, `../scripts/review-video.mjs` | Run, do not read. Web source and rendered pages: `render-and-review.md`. Exported video: `principles/motion.md` |
 | `../../../evals/` | Never during design work. It tests whether the skill improves output |
 
 ## Precedence in one line

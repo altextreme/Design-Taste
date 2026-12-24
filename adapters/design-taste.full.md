@@ -112,7 +112,7 @@ For advice alone, answer the design question at the requested depth. For a build
 3. **Plan, check, then state the direction** (`default`, adapted from anthropics/skills frontend-design). For non-trivial work, sketch the layout, faces, palette (method at the top of `principles/color.md`), and motion if relevant. Name what in this plan would survive a change of client: usually the ground color, the hero arrangement or the order of sections. Replace one of them with something that comes from this subject. Leave familiar controls, required patterns and brand locks alone. A work tool changes its content and hue, not its layout. Tell the user the direction and why in one sentence so they can redirect cheaply.
 4. **Build the structure (L1).** For a composed piece, use the structural defaults below. Let the image lead when it carries the idea. For type-only work, the headline has that job. For a chart, give the data room; for an interface, organize around the task, content, and state (R151).
 5. **Set the voice (L2).** The preset sets the range for typeface, palette and motion; compare inside it. Brand colors come first, then a leading photograph (R152).
-6. **Build loop and pre-flight (R150).** Render at the real format(s); run the measurement pass in `render-and-review.md`; look at the whole image, then at crops of every text block; run its typography and spatial checks; fix every typography item; re-render; look at least twice. For interactive work, exercise each visible control and required state rather than treating labels or static mock states as working. For web output also run `scripts/lint.mjs`; for an exported video run `scripts/review-video.mjs`. Then run the checklist below. If you cannot render, use that file's no-render mode; if you can render but cannot see images, the measurement output is your review. Say which mode you used. Deliver a short note with relevant fields: **Purpose** · **Audience** · **Stage or question/job** · **Register and why** · **Changed from the generic version** (what it was, what replaced it; include the first palette and face) · **Assumptions** · **Looked at** · **Not verified** (R151). Label unknowns; never claim a check you did not run (R150).
+6. **Build loop and pre-flight (R150).** Render at the real format(s); run the measurement pass in `render-and-review.md`; look at the whole image, then at crops of every text block; run its typography and spatial checks; fix every typography item; re-render; look at least twice. For interactive work, exercise each visible control and required state rather than treating labels or static mock states as working. For web, run `scripts/lint.mjs` and `scripts/review-page.mjs`; for film, `scripts/review-video.mjs`. Then run the checklist below. If you cannot render, use that file's no-render mode; if you can render but cannot see images, the measurements are your review. Say which mode you used. Deliver a short note with relevant fields: **Purpose** · **Audience** · **Stage or question/job** · **Register and why** · **Changed from the generic version** (what it was, what replaced it; include the first palette and face) · **Assumptions** · **Looked at** · **Not verified** (R151). Label unknowns; never claim a check you did not run (R150).
 7. **When critiquing**, never stop at "feels off": name the cause and the reader effect (why it feels wrong), and when two principles conflict state the ranking as an "X even over Y" sentence. Audit in his order: (1) does the message get through (text over a focal point, contrast, legibility); (2) hierarchy and amount of content; (3) craft details (shadows, emoji, decoration with no job). Use the scored format in `process-and-critique.md`: cite the specific principle (and its category) a design violates, separate must-fixes from quick wins, and propose the concrete fix.
 
 ## Structural defaults (L1, composed pieces: posters, covers, heroes, title slides)
@@ -299,7 +299,7 @@ A lookup, not a reading list. Start from the table under "What to read" in SKILL
 | `decision-rationale.md` | The user asks why, or two rules you read disagree. Search it by the decision |
 | `evidence.md` | Never open it (about 130 KB). When the user asks for his words or a round, search it as SKILL.md shows |
 | `validation-queue.md` | You are planning the next quiz round, or want to promote a `default` rule |
-| `../scripts/lint.mjs`, `../scripts/review-video.mjs` | Run, do not read. Web source: `render-and-review.md`. Exported video: `principles/motion.md` |
+| `../scripts/lint.mjs`, `../scripts/review-page.mjs`, `../scripts/review-video.mjs` | Run, do not read. Web source and rendered pages: `render-and-review.md`. Exported video: `principles/motion.md` |
 | `../../../evals/` | Never during design work. It tests whether the skill improves output |
 
 ## Precedence in one line
@@ -2483,7 +2483,7 @@ Use when asked to "add motion", "make it feel alive" or "what could animate here
 ## Assume you can verify
 Probe what you have, then pick the mode below. A design you have not verified is a draft.
 - **Mode A, render and see images:** the full loop below.
-- **Mode B, render but cannot see images:** run the measurement script on the rendered page; its findings are the review. Fix and re-run until it reports none, and check chart geometry in code. Note `Looked at: not viewed; verified by measurement on N elements`.
+- **Mode B, render but cannot see images:** run `scripts/review-page.mjs` on the rendered page; its findings are the review. Fix every FIX, answer each LOOK in the note as real or harmless, and check chart geometry in code. Note `Looked at: not viewed; verified by measurement on N elements` (N is the text lines and controls in its summary).
 - **Mode C, cannot render:** see "If you cannot render"; state `Mode: no-render` in the first line of the note.
 
 Never write "looked at" unless you viewed an image. `default`
@@ -2498,61 +2498,40 @@ In Mode A, spacing, line breaks, collisions and wrong fonts are invisible in cod
 5. **Re-render, measure and look again.** At least two looks (the first fixes layout, the second checks labels against lines and the typography tests); stop when a full pass finds nothing. `L1` · R150
 
 ## How to render (any harness)
-- Use headless Chrome or Chromium, Playwright, Puppeteer, or your harness's browser tool. Capture the **exact canvas at its real size**, not a scaled page. One image per slide; for an interface, one per state; for email, at about 600 and about 400 px wide.
+- For anything made in HTML, `scripts/review-page.mjs` (below) renders, measures and saves the images in one command. Otherwise use headless Chrome, Playwright or your harness's browser tool.
+- Capture the **exact canvas at its real size**, not a scaled page, at 2x so crops stay sharp. A web page: desktop and phone width, with equal care for both. Slides: one image each. An interface: one per state. Email: about 600 and about 400 px wide.
 - Wait for fonts before capturing, then check that the intended face actually loaded (look at the letterforms). A fallback font changes every metric, so do not judge type until you are sure.
-- If `file:` URLs are blocked, serve the folder (`python3 -m http.server`) or load the markup with `page.setContent`.
-- A minimal Playwright script:
-```js
-import { chromium } from 'playwright';
-const b = await chromium.launch();
-const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
-await p.goto('file:///absolute/path/to/file.html');
-await p.evaluate(() => document.fonts.ready);
-await (await p.$('.canvas')).screenshot({ path: 'out.png' });
-await b.close();
-```
-Render at 2x so you can crop and zoom without blur.
+- If `file:` URLs are blocked, serve the folder (`python3 -m http.server`).
 
 ## Scan the source (web output)
 For HTML, CSS or JSX output, run `scripts/lint.mjs` before looking: `node scripts/lint.mjs --json <file-or-folder>`. It reports measurable dealbreakers and accessibility floors with file and line, and exits non-zero on a blocker or an accessibility-floor hit. Its 31 rules cover the mechanical dealbreakers: straight quotes and hyphens for dashes in visible text, faux bold and italic from web fonts loaded without the face, faked outline strokes, stretched type, all-caps body, cramped body leading, full-grid table borders, four or more typefaces, justified text, letterspaced lowercase, italic headings, pure black on white, glows, glassmorphism and gradient text; it warns on centered running text, instant color-only hovers, near-duplicate hues and overshoot easing. Spend your own looking on what it cannot read: composition, imagery, hierarchy and the brief. Record every hit in the delivery note as real or harmless; "no violations visible in the source" is only a claim if the scan was run. A clean scan means no measurable tell, not a good design: still render and look. `L1` · default (adopted from field review)
 
-## Measure first (run this in the page before you look)
-Run a measurement pass in the rendered page (for example with Playwright's `page.evaluate`). Check every `.canvas` or `.slide` (or the page body) for text outside the canvas, clipped text, text whose color is almost its background, a short last line, overlapping text, and distances to the edges. It ignores images and gradients, so still look. Recompute any figure used more than once. Fix typography findings. `L1` · R150
+## Measure first (before you look)
+Run a measurement pass on the rendered page: text outside the canvas, clipped text, text whose color is almost its background, a short last line, overlapping text, and distances to the edges. Fix typography findings. Recompute any figure used more than once (totals, percentages, KPIs) and check that they agree. `L1` · R150
 
-The following script is an implementation example; its exact code was not part of Anthony's R150 answer.
+The script does this and prints the paths of its screenshots (`default`; its thresholds are not part of R150):
+```
+node scripts/review-page.mjs page.html                    # a web page at 1440 and 390 wide
+node scripts/review-page.mjs --size 1080x1350 card.html   # a fixed canvas; use the same for a stack of slides that size
+node scripts/review-page.mjs --size 600,400 email.html     # other widths
+```
+- **FIX** is a measured failure, such as contrast against the pixels really behind the letters. Correct it and run again. The one exception is a crop or overlap you planned: check that the words still read, and say so in the note.
+- **LOOK** is a question, such as small tap targets or almost no color. Find it in the screenshot, then record it in the note as real or harmless. Never loosen a tight headline, delete a hidden label or recolor a good picture to quiet a LOOK.
+- Then open the screenshots at every width. A clean report says nothing about composition, imagery or character. It sees only the state on screen, so run it again for an open menu, an error or a later step.
+
+It needs an installed Chrome, Edge or Chromium and exits 2 if it finds none. Without Node, run this in your browser tool at each width. It cannot judge contrast: look at each text on its real ground instead.
 ```js
 () => {
-  const check = (root) => {
-  const rb = root.getBoundingClientRect(), found = [], num = (c) => c.match(/[\d.]+/g).map(Number);
-  const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
-  const bgOf = (e) => { for (let n = e; n; n = n.parentElement) { const c = num(getComputedStyle(n).backgroundColor); if (c.length < 4 || c[3] > 0.95) return c.slice(0, 3); } return [255, 255, 255]; };
-  const own = [...root.querySelectorAll('*')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && e.getClientRects().length);
-  const boxes = [];
-  own.forEach((e) => {
-    const r = e.getBoundingClientRect(), cs = getComputedStyle(e), t = e.textContent.trim().slice(0, 28);
-    boxes.push({ e, r, t });
-    if (r.left < rb.left - 1 || r.right > rb.right + 1 || r.top < rb.top - 1 || r.bottom > rb.bottom + 1) found.push(`OUTSIDE canvas: "${t}"`);
-    if (cs.overflow !== 'visible' && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1)) found.push(`CLIPPED: "${t}"`);
-    const L1 = lum(num(cs.color).slice(0, 3)), L2 = lum(bgOf(e)), ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
-    if (ratio < ((parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 19 && +cs.fontWeight >= 700)) ? 3 : 4.5)) found.push(`TEXT COLOUR ~ BACKGROUND ${ratio.toFixed(1)}:1 (ignores images and gradients): "${t}"`);
-    const tn = [...e.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
-    if (tn) { const rg = document.createRange(); rg.selectNodeContents(tn); const rs = [...rg.getClientRects()].filter((x) => x.width > 1);
-      const lines = [...new Set(rs.map((x) => Math.round(x.top)))].length;
-      if (lines > 1) { const last = rs[rs.length - 1].width, widest = Math.max(...rs.map((x) => x.width)); if (last < widest * 0.2) found.push(`SHORT LAST LINE (widow?): "${t}"`); } }
-  });
-  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
-    const a = boxes[i], b = boxes[j]; if (a.e.contains(b.e) || b.e.contains(a.e)) continue;
-    const w = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), h = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
-    if (w > 2 && h > 2) found.push(`OVERLAP: "${a.t}" and "${b.t}"`);
+  const w = document.documentElement.clientWidth, bad = [];
+  if (document.documentElement.scrollWidth > w + 1) bad.push('page is wider than the screen');
+  for (const e of document.querySelectorAll('body *')) {
+    const r = e.getBoundingClientRect();
+    if (e.innerText?.trim() && !e.children.length && r.width > 2 && r.right > 0 && (r.left < -1 || r.right > w + 1)) bad.push(`outside: ${e.innerText.slice(0, 30)}`); // harmless inside a scroller
   }
-  const m = boxes.length ? { left: Math.min(...boxes.map((x) => x.r.left)) - rb.left, right: rb.right - Math.max(...boxes.map((x) => x.r.right)), top: Math.min(...boxes.map((x) => x.r.top)) - rb.top, bottom: rb.bottom - Math.max(...boxes.map((x) => x.r.bottom)) } : {};
-  return { margins: Object.fromEntries(Object.entries(m).map(([k, v]) => [k, Math.round(v)])), findings: found };
-  };
-  const roots = [...document.querySelectorAll('.canvas, .slide')];
-  return (roots.length ? roots : [document.body]).map((r, i) => ({ piece: i + 1, ...check(r) }));
+  for (const f of document.fonts) if (f.status === 'error') bad.push(`font failed: ${f.family}`);
+  return bad;
 }
 ```
-Then recompute any figure that appears in more than one place (totals, percentages, KPIs) and check they agree.
 
 ## How to look
 1. **Squint first.** View the whole image small. What do you see first, second, third? Does that match the order you intended and the purpose of the piece? At half size, a web page's headings and explaining sentences still read (`default`).

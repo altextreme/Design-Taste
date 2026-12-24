@@ -24,6 +24,8 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           node --test skills/design-taste/scripts/review-video.test.mjs
+      - name: Rendered-page tests (the runner has Chrome)
+        run: node --test skills/design-taste/scripts/review-page.test.mjs
       - name: Shell lint
         run: shellcheck -S warning install.sh
 
