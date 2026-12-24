@@ -62,6 +62,7 @@ skills/design-taste/
 ├── SKILL.md                       tenets, non-negotiables, workflow, defaults, presets, dealbreakers, checklist
 ├── agents/openai.yaml             Codex display metadata (ignored elsewhere)
 ├── scripts/lint.mjs               no-model source scan for measurable dealbreakers (zero dependencies; tests alongside)
+├── scripts/review-page.mjs       no-model check of a rendered page: contrast on real pixels, overlap, clipping, tap targets, focus, fonts (needs Chrome, Edge or Chromium)
 ├── scripts/review-video.mjs       no-model check of an exported video: spec, flashes, dips to black, audio peak, text contrast, hold frames (needs ffmpeg)
 └── references/
     ├── index.md                   lookup: every file and its trigger (the reading table is in SKILL.md)
@@ -91,6 +92,14 @@ node --test skills/design-taste/scripts/*.test.mjs scripts/*.test.mjs  # needs f
 ```
 
 CI fails if the adapters are stale, the version numbers disagree, or a file cites a round or reference that does not exist.
+
+## What changed in v2.18
+
+- `SKILL.md` names a short, exact reading list for each kind of deliverable, so an agent reads far less before it starts.
+- `scripts/review-page.mjs` measures a rendered page: contrast against the real pixels, overlaps, clipping, overflow, tap targets, focus and fonts. It needs Node and an installed Chrome, Edge or Chromium.
+- New `default` methods for palette and typeface choice, tools and apps, charts and carousels, web pages without photographs, and brand identity. No validated rule changed.
+
+These came from eleven AI-run rounds, which are not evidence of Anthony's taste; see the [eval log](evals/log.md).
 
 ## What changed in v2.17.4
 

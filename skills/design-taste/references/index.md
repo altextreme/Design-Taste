@@ -30,7 +30,7 @@ A lookup, not a reading list. Start from the table under "What to read" in SKILL
 | `principles/brand-flexibility.md` | Brand Flexibility | A supplied brand rule conflicts with a rule here |
 | `principles/text-image-relationship.md` | Text / Image Relationship | Carried (Imagery section). Open when more than a headline or a small label must sit on a photograph |
 | `principles/data-information-design.md` | Data / Information Design | Table: dashboard, chart, and a deck or document with charts |
-| `principles/interaction-and-affordance.md` | Interaction & Affordance | Table: web page with a form, calculator or other control |
+| `principles/interaction-and-affordance.md` | Interaction & Affordance | Table: dashboard, tool, phone app, and a web page with a form, calculator or other control |
 | `principles/sound-motion-sync.md` | Sound / Motion Sync | Carried (Motion defaults). Open when a film has music or a voiceover to cut to |
 | `principles/density-and-information-load.md` | Density & Information Load | The copy supplied is too long for the format |
 | `principles/consistency-across-a-series.md` | Consistency Across a Series | The deliverable is a series, not one piece |
@@ -44,7 +44,7 @@ A lookup, not a reading list. Start from the table under "What to read" in SKILL
 | `principles/email.md` | Email | Table: email |
 | `principles/mobile-app.md` | Mobile App | Table: phone app screen |
 | `principles/documents-and-long-reading.md` | Documents & Long Reading | Table: document, report, resume |
-| `principles/imagery-and-media-production.md` | Imagery & Media Production | Table: video, image prompts. For a web page, `web-and-landing.md` already covers illustration |
+| `principles/imagery-and-media-production.md` | Imagery & Media Production | Table: video, image prompts. For a web page, `web-and-landing.md` carries the rules it needs |
 | `principles/identity-and-marks.md` | Identity & Marks | Table: logo, identity |
 | `principles/print-and-physical.md` | Print & Physical | Table: a poster, label or card that will be printed; an identity shown on printed or packaged items |
 | `principles/reasoning-and-psychology.md` | Reasoning and Psychology | No rule you read covers the case |

@@ -172,3 +172,33 @@ Short text recommendations using the local skill folder. These were development 
 - 10 to 18 reference files per piece, up to 194 to 490 KB including SKILL.md; frontend-design is one 9 KB file. In the five briefs it won, the better design-taste piece loaded more than its twin twice and less three times, so size does not predict the pick.
 - Against the briefs' `expect` lists: precision 0.40, recall 0.71; `poison` hit only by `motion.md` on the lender brief. No worker opened `contrast-and-hierarchy.md`, which every brief expects.
 - Three of 12 opened the 131 KB `evidence.md`, which the index says to read only to settle ambiguity or quote him.
+
+## Improvement rounds — 2026-12-24 (AI-run, v2.17.4 to v2.18.0)
+
+Eleven rounds run by agents, not by Anthony. Nothing here is a validated round or evidence of his taste. In each round a gap analyst found weaknesses, an AI creative director chose what to fix, an editor changed the skill, an auditor checked the change against the evidence log, and four builders made two new briefs with the old and the new version. The director then picked blind. A change that lost both briefs was reverted automatically.
+
+**How far to trust the AI director.** Before the rounds, it ranked Run 5's 24 pieces from a brief made of Anthony's comments in Runs 1 to 4. It put his best above his worst in 5 of 6 briefs, twice; the same model without that brief managed 1 of 6, twice. Between his best and the other piece from the same skill, which is what a round compares, it was right 3 and 2 times out of 6, no better than chance. The person who wrote the brief had read the Run 5 results, so the 5 of 6 may flatter it.
+
+| Round | Theme | New version won | Result |
+|---|---|---|---|
+| 1 | Short reading list per deliverable | 1 of 2 | Kept |
+| 2 | Finding an idea that belongs to the subject | 0 of 2 | Reverted |
+| 3 | Color and type with character | 2 of 2 | Kept |
+| 4 | Rendered-page checker | 0 of 2 | Kept by the operator, see below |
+| 5 | Print without photographs | 0 of 2 | Reverted |
+| 6 | Decks and documents | 0 of 2 | Reverted |
+| 7 | Apps and work tools | 2 of 2 | Kept |
+| 8 | Charts and social carousels | 2 of 2 | Kept |
+| 9 | Critique and refinement | 0 of 2 | Reverted |
+| 10 | Compression of SKILL.md to 28 KB | 0 of 2 | Reverted |
+| 11 | One recognizable subject carried down the page; identity | 1 of 2 | Kept |
+
+The new version won 8 of 22 comparisons, so **these rounds give no evidence that finished work looks better**. Rounds 4 to 9 ran in parallel and did not learn from one another.
+
+**What was measured instead**
+
+- **Context.** On the two round 1 briefs a worker opened 7 and 5 files (126 and 99 KB) where the old version opened 21 and 15 (326 and 312 KB).
+- **Page checker.** On two pages with planted flaws, `review-page.mjs` caught unreadable text on gradients and dim small print that `lint.mjs` missed. On 15 finished pieces it raised one FIX, a real stranded word, so it adds little to work that has already been looked at carefully. The blind picks in round 4 were about page design, which the script does not touch, so the operator kept it. That is a departure from the rule set beforehand.
+- **Critique.** On two fresh pages with 14 planted flaws each, the old and new critique texts both found all 14. The new one put serious flaws in 20 of 20 top-five places against 17 of 20. That was too small a gain to override the revert.
+
+**Repeated complaints from the AI director, on both versions** (hypotheses): abstract shapes where the subject should be shown, sections that fall back to icon cards below a strong hero, small secondary text, no primary action at top right. Round 11 addresses them; queue items 101 to 105 put the new defaults to Anthony.

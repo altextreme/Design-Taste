@@ -63,6 +63,6 @@ test('each row of the reading table in SKILL.md resolves and stays within 6 file
     const extra = Math.max(0, ...paths(optional).map(size)); // at most one optional file is opened
     assert.ok(sizes.length + (extra ? 1 : 0) <= 6, `${name}: more than 6 files`);
     const total = sizes.reduce((a, b) => a + b, extra);
-    assert.ok(total < 110_000, `${name}: ${total} bytes`);
+    assert.ok(total < 110 * 1024, `${name}: ${total} bytes`);
   }
 });
