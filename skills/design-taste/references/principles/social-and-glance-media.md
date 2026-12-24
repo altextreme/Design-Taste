@@ -15,16 +15,25 @@
 - **Carousel slides default to full-bleed photography with legible text over a scrim.** It keeps the immersive quality and feels the most polished. `L2 (social, carousel)` · R124
 - **Use the photo-above, text-below slide when the photograph is too busy for text to read over it.** Acceptable, but plainer. `L2 (social, carousel)` · R124
 - **A type-only slide is fine inside a carousel, but the first frame carries a photograph.** The opening frame is what draws the swipe. `L2 (social, carousel)` · R124
+- **When no photograph exists and none can be made, draw the subject.** A photograph still comes first (R124). Do not imitate one in code, and do not open a carousel on type alone. Draw the subject big enough to recognize as a thumbnail; let the drawing show what the words say. Keep one drawing style: the brand's, or hand-drawn line when there is none (R182). Tell the user where a photograph should replace it. `L1` · default
 - **Find the true focal point before placing text; it may not be the most obvious feature.** In a sunlit room the focal point was the light beam through the window, not the doorway. The text goes below it, in the lower third. `L1` · R134
 - **Keep the text block compact in height.** A short, wide block in the lower third works; a tall narrow column eats the frame and looks forced. `L2 (social)` · R134
 - **Don't contort the text around the image.** Hugging the layout to the picture's shapes tries too hard, and it can make the wrong feature the focal point. A clean horizontal block is more artful. `L1` · R134
+
+## A sequence of cards (`default`)
+
+- **Write one line per card, then sketch the picture beside each line.** Read the lines in order and cut any card you would not miss. Then look at the pictures alone: if two could be swapped, change one. Planning the words alone leaves the pictures as decoration.
+- **First card: the one thing this reader most wants to know, in their words, with the subject large.** That may be a question, a result, an offer or a date. It must be useful to someone who never swipes, so do not spend it on a bare topic title. Keep the cover-title length (R121).
+- **Between cards, hold the type, margins and color jobs; change the view.** Change the distance, the angle or the moment, enough to look intended; a slight shift looks like a mistake. When two cards are compared, match their layouts so only the difference moves.
+- **Last card: finish the point, then at most one action.** Make it complete enough to save by itself. A card that only asks for a follow gives the reader nothing for reaching the end.
 
 ## Format defaults (`default`)
 
 These fill gaps the rounds did not test. Any validated rule above wins.
 
-- Judge at thumbnail size and at half scale: the main message must survive both. The cover carries the whole click decision. `L1` · default
+- The main message must survive thumbnail size and half scale. `L1` · default
+- **Work out the smallest text first.** Canvas width divided by displayed width is the shrink factor. Multiply the smallest size you would accept on a phone by it; no text goes below that, source line and card number included. Text that looks fine on the canvas can be unreadable in the hand. Export at phone width and read every word at 100%. If one fails, cut words before you shrink anything (R114, R121). `L1` · default
 - Re-compose for each channel and size: reset hierarchy, line breaks and crop, never scale. Keep essentials inside the central safe area and clear of the channel's own interface overlays. Variants differ in composition or message, not color alone. `L1` · default
-- Keep his image-first chain and golden proportions; only the safe-area and thumbnail tests are added. One verb-led action at most, and text share stays modest on paid placements. `L1` · default
+- Keep his image-first chain and golden proportions. One verb-led action at most, and text share stays modest on paid placements. `L1` · default
 
-**Check:** message legible as a thumbnail? Each size re-laid out? Nothing under platform overlays?
+**Check:** message legible as a thumbnail? Every word readable at phone width? Each size re-laid out? Nothing under platform overlays? Each card in a set shows something new?

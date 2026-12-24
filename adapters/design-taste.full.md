@@ -185,11 +185,11 @@ Image-first, the golden section and the image-height cap are for composed pieces
 
 ## Data graphics (R154 chart principles plus defaults)
 
-For any chart, `principles/data-information-design.md` holds the full rules. The minimum:
+Full rules: `principles/data-information-design.md`. The minimum:
 
 - The plot gets most of the page (R154): compact header, source and sample line at the foot, x-axis labels aligned with their bars.
-- Derive every mark, tick, gridline and label from the same plot scales in code, including the zero line. Bars and filled areas start at zero. `default`
-- Hue belongs to the data: each series owns a distinct hue, not shades of one, and the headline and chrome stay ink; do not gray the other series on a chart read across many points (R175); a short chart with every series named at both ends that makes one point grays the rest and highlights one (R184). Tell series apart by more than hue (R154).
+- Compute every mark, tick, gridline, label and zero line from one set of scales. Bars and filled areas start at zero. `default`
+- Hue belongs to the data: each series owns a distinct hue, not shades of one, and the headline and chrome stay ink; do not gray the other series on a chart read across many points (R175); a short chart with every series named at both ends that makes one point grays the rest and highlights one (R184). A subject among long series leads by weight (`default`). Tell series apart by more than hue (R154).
 - A partial current period is never plotted as a full one, and a figure that appears twice matches everywhere (R154).
 - State a single supported finding in the headline and update it with the data. For several equally important findings, name the subject and put each claim by its evidence (R154, R185).
 - Never describe a source or method you were not given: write "sample" or "source not given". `default`
@@ -519,6 +519,7 @@ These recur across many rounds and override stylistic defaults:
 - **Decorate only to tell the story, and only once.** If one data point matters to the narrative, such as a record year, treat that single mark differently: a highlight color, an icon or a direct label. Decorating every mark makes nothing important, the same hierarchy logic as everywhere else. `L1` · R074
 - **Figures that stack use tabular numerals.** Currency and other numbers in a table or column use tabular figures, or a well-made monospace for the numeric tier, so every digit takes the same width and the eye can scan down the column. A lone number in a sentence stays proportional. *His words:* tabular or monospace figures "are always superior for currency when presented in a table." `L1` · R170 (queue 11)
 - **Series color follows how the chart is read.** When a reader follows several series across many points (a weekly line chart on a working dashboard), each series gets its own distinct hue that clears contrast against the ground, with direct end labels; shades of one brand hue are too hard to tell apart, and graying the others makes them feel unimportant (R175). When each series is short and named at both ends (a slopegraph, a before-and-after) and the chart makes one point, draw the others in gray and the one the headline is about in the accent; six hues on two points look busy, and the highlight makes the point at a glance (R184). *Condition that separates them:* whether the reader must follow every line to use the chart, or the labels already identify each one and the chart has one thing to say. The page around the chart still keeps to one hue family (R172). `L1` · R175, R184
+- **When a public graphic has several long series and one is the subject, rank them; do not gray the others.** All keep a readable hue and an end label; the subject gets a heavier line and the strongest color. Not yet tested. `L1` · default
 - **Shares of a whole with few parts read best as a donut.** With about four parts, a donut with a legend that carries each name and percentage reads at a glance as parts of a whole, and its round form breaks up a dashboard of rectangles. One short total may sit in the center. Sorted bars and a single split bar were less preferred. *Why:* the donut "reads at a glance as parts of a whole" and "adds a different shape". Held at seven parts with two close in size (R183): the donut still reads at a glance as parts of a whole and still breaks up a page of rectangles; the legend carries each name and percentage, so close parts are compared there. `L1` · R175, R183
 - **A stat card carries the figure, its change, and a small trend line.** Label, the figure, the change against the prior period with an arrow and a sign (color is never the only cue), and a short trend line over recent periods. *Why:* a number alone does not say whether it is good or bad; the change is what he would act on; the trend line shows whether last month was a blip, and makes the cards feel more finished. Held on a phone at half the width (R189): the trend shows whether last month was a blip, and the cards feel more finished. `L1` · R175, R189
 - **A ranked list's share bars go where the width allows: their own column on a desktop, a thin bar along each row on a phone.** On a desktop, rank, name, a bar column, the value and the share, with hairline rows; not a tint behind the row, which reads as a selected row (R184). At phone width a bar column squeezes the names, so the bar runs thin along the bottom of each row and the names keep their room (R190). *Why:* a separate column is the clearest to compare when there is room; on a narrow screen the names matter more. `L1` · R184, R190
@@ -528,18 +529,18 @@ These recur across many rounds and override stylistic defaults:
 
 These fill gaps the rounds did not test. Any validated rule above wins.
 
-- Allocate the page to the plot: a header (headline and one-line deck, at most about a third of the height), the plot taking the rest, the source and sample line at the foot. The poster rules (image first, golden section, image cap) do not apply. `L1` · default
-- The headline, labels and chrome are ink. Never set the headline in a series color, which claims the headline is about that series, and never reuse a series hue for other non-data text. `L1` · default
-- Two or more series are told apart by hue and a second cue (direct end labels preferred; line style or markers when lines cross or the piece may print in grayscale). `L1` · default
-- Conventional axes and a light grid. True minus signs, not hyphens. Extend the value axis one gridline past the data so no mark or label sits on the frame. Bars and filled areas start at zero; ticks use round steps. A zero line is visible when values cross zero. `L1` · default
-- When one finding drives the decision, state it in the headline and update it with the data. For several equally important findings, name the subject and state each result beside its evidence (R185). Decorate at most one storytelling point. `L1` · default
-- Honesty: label sample data as sample; never describe a source or method you were not given ("source not given"); a partial period is never plotted as a full one; a figure that appears in two places matches in both. `L1` · default
-- Offer a text summary of the finding and a way to view the numbers as a table, in addition to direct labels. `L1` · default
-- Compute label and annotation positions from the data in code: write one `scaleY(v)` (and one `scaleX`) and call it for every mark, gridline, tick and label, including the zero line. A label that looks nearby but sits at another coordinate misleads the reader. Check each against the series at the x-positions it spans, so no label lands on a line. `L1` · default
-- Compute every mark from the data against one shared baseline. Every datum is readable somewhere (axis plus grid satisfies it; do not add per-bar value labels by default). Prefer filled encoding over outline-only marks. In nested shapes, only one short KPI shares the center; other labels go to a legend. `L1` · default
+- **Find the claim, then make the plot prove it.** List what the numbers offer: the biggest change, the turn, the crossing, the gap, the exception. Pick the one a reader would tell someone else. Make it the headline, with a figure or date, and update it with the data. For several equally important findings, name the subject and state each result beside its evidence (R185). `L1` · default
+- **Use one measure for headline and axis.** Actual values answer "how much"; change from a shared start answers "which moved most". Name the units and any adjustment (inflation, population, season); if you do not know, say so. Then cover the headline: if the eye lands elsewhere in the plot, change the plot or the claim. `L1` · default
+- **A note says what the shape cannot:** the cause, the comparison or the consequence, where it happens (R186). Keep one highlighted mark (R074); one or two quiet text notes at other turns may move the headline's story on. Never invent a cause; if none is given, describe the turn and tell the user. `L1` · default
+- Keep the header under about a third of the height. On a public graphic, choose the headline face, ground and line weights for the subject; chart-library defaults look the same whatever the story. `L1` · default
+- Hue belongs to the data (R175 and R184 above decide which hues). The headline, labels and chrome are ink. Never set the headline in a series color, which claims the headline is about that series, and never reuse a series hue for other non-data text. `L1` · default
+- Compare amounts with filled bars, not outlines. Bars and filled areas start at zero. A line may start elsewhere if the axis is plainly labeled and the slope does not oversell the claim. Use round ticks and true minus signs, run the axis one gridline past the data, and show the zero line when values cross it. `L1` · default
 - **Set bar width from the number of points.** With few, keep the bars narrow. On a dashboard, narrow the plot or put something useful beside it; a chart that stands alone keeps its roomy plot (R154). *Why:* in a wide block the eye reads area, and only the height means anything. A comparison mark (a target, last year) must not cut through the bar people read first; draw it beside or behind the bar. Bars suit comparing separate amounts, including days or months; a line suits following a trend. `L1` · default (bar width: eval run 3)
+- Label sample data as sample, and do not word it as reported fact in the headline. `L1` · default
+- On a page with controls, add a text summary and table view. For a static image, write alt text with the finding and key figures. `L1` · default
+- Compute every position with one `scaleY(v)` and one `scaleX`, gridlines, labels and zero line included. A label placed by eye can sit at the wrong value and mislead. `L1` · default
 
-**Look at least twice:** the first look fixes layout; the second checks every label against the lines it sits near. **Check:** headline states a finding? Plot dominates the page? No label on a line? Series distinguishable in grayscale? Axis, units, source and sample label present?
+**Check:** headline states a finding, and the eye lands on its proof? Notes add to the plot? Plot dominates? No label on a line? Series distinguishable in grayscale (if not, add line styles)? Axis, units, source and sample label present? On a phone, is a page chart laid out again (fewer ticks, shorter labels, notes moved), and does a static image's smallest text, source line included, still read after the canvas shrinks to phone width?
 
 
 ---
@@ -1329,19 +1330,28 @@ When two rules clash, state the ranking in this form. Each was confirmed as writ
 - **Carousel slides default to full-bleed photography with legible text over a scrim.** It keeps the immersive quality and feels the most polished. `L2 (social, carousel)` · R124
 - **Use the photo-above, text-below slide when the photograph is too busy for text to read over it.** Acceptable, but plainer. `L2 (social, carousel)` · R124
 - **A type-only slide is fine inside a carousel, but the first frame carries a photograph.** The opening frame is what draws the swipe. `L2 (social, carousel)` · R124
+- **When no photograph exists and none can be made, draw the subject.** A photograph still comes first (R124). Do not imitate one in code, and do not open a carousel on type alone. Draw the subject big enough to recognize as a thumbnail; let the drawing show what the words say. Keep one drawing style: the brand's, or hand-drawn line when there is none (R182). Tell the user where a photograph should replace it. `L1` · default
 - **Find the true focal point before placing text; it may not be the most obvious feature.** In a sunlit room the focal point was the light beam through the window, not the doorway. The text goes below it, in the lower third. `L1` · R134
 - **Keep the text block compact in height.** A short, wide block in the lower third works; a tall narrow column eats the frame and looks forced. `L2 (social)` · R134
 - **Don't contort the text around the image.** Hugging the layout to the picture's shapes tries too hard, and it can make the wrong feature the focal point. A clean horizontal block is more artful. `L1` · R134
+
+## A sequence of cards (`default`)
+
+- **Write one line per card, then sketch the picture beside each line.** Read the lines in order and cut any card you would not miss. Then look at the pictures alone: if two could be swapped, change one. Planning the words alone leaves the pictures as decoration.
+- **First card: the one thing this reader most wants to know, in their words, with the subject large.** That may be a question, a result, an offer or a date. It must be useful to someone who never swipes, so do not spend it on a bare topic title. Keep the cover-title length (R121).
+- **Between cards, hold the type, margins and color jobs; change the view.** Change the distance, the angle or the moment, enough to look intended; a slight shift looks like a mistake. When two cards are compared, match their layouts so only the difference moves.
+- **Last card: finish the point, then at most one action.** Make it complete enough to save by itself. A card that only asks for a follow gives the reader nothing for reaching the end.
 
 ## Format defaults (`default`)
 
 These fill gaps the rounds did not test. Any validated rule above wins.
 
-- Judge at thumbnail size and at half scale: the main message must survive both. The cover carries the whole click decision. `L1` · default
+- The main message must survive thumbnail size and half scale. `L1` · default
+- **Work out the smallest text first.** Canvas width divided by displayed width is the shrink factor. Multiply the smallest size you would accept on a phone by it; no text goes below that, source line and card number included. Text that looks fine on the canvas can be unreadable in the hand. Export at phone width and read every word at 100%. If one fails, cut words before you shrink anything (R114, R121). `L1` · default
 - Re-compose for each channel and size: reset hierarchy, line breaks and crop, never scale. Keep essentials inside the central safe area and clear of the channel's own interface overlays. Variants differ in composition or message, not color alone. `L1` · default
-- Keep his image-first chain and golden proportions; only the safe-area and thumbnail tests are added. One verb-led action at most, and text share stays modest on paid placements. `L1` · default
+- Keep his image-first chain and golden proportions. One verb-led action at most, and text share stays modest on paid placements. `L1` · default
 
-**Check:** message legible as a thumbnail? Each size re-laid out? Nothing under platform overlays?
+**Check:** message legible as a thumbnail? Every word readable at phone width? Each size re-laid out? Nothing under platform overlays? Each card in a set shows something new?
 
 
 ---

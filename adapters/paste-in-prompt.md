@@ -184,11 +184,11 @@ Image-first, the golden section and the image-height cap are for composed pieces
 
 ## Data graphics (R154 chart principles plus defaults)
 
-For any chart, `principles/data-information-design.md` holds the full rules. The minimum:
+Full rules: `principles/data-information-design.md`. The minimum:
 
 - The plot gets most of the page (R154): compact header, source and sample line at the foot, x-axis labels aligned with their bars.
-- Derive every mark, tick, gridline and label from the same plot scales in code, including the zero line. Bars and filled areas start at zero. `default`
-- Hue belongs to the data: each series owns a distinct hue, not shades of one, and the headline and chrome stay ink; do not gray the other series on a chart read across many points (R175); a short chart with every series named at both ends that makes one point grays the rest and highlights one (R184). Tell series apart by more than hue (R154).
+- Compute every mark, tick, gridline, label and zero line from one set of scales. Bars and filled areas start at zero. `default`
+- Hue belongs to the data: each series owns a distinct hue, not shades of one, and the headline and chrome stay ink; do not gray the other series on a chart read across many points (R175); a short chart with every series named at both ends that makes one point grays the rest and highlights one (R184). A subject among long series leads by weight (`default`). Tell series apart by more than hue (R154).
 - A partial current period is never plotted as a full one, and a figure that appears twice matches everywhere (R154).
 - State a single supported finding in the headline and update it with the data. For several equally important findings, name the subject and put each claim by its evidence (R154, R185).
 - Never describe a source or method you were not given: write "sample" or "source not given". `default`
