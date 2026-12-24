@@ -111,8 +111,10 @@ The line-break and spacing tests in this section were confirmed in R150. `L1` ·
 - Footers and page numbers do not overlap content, and are visible.
 - The thing the brief calls primary is the largest or loudest thing.
 - The screenshot is the size the brief asked for.
-- **Interfaces:** no dead band above a footer or between regions; badges, buttons and chips share one size per kind; figures in a column share precision and align on the right; the identifying field of a row (a name, an order number) is never truncated; the first screen looks finished.
-- **Interactive interfaces:** activate every visible control and capture each required state separately. Confirm that only the intended state is shown, the recovery action works, and a refresh error leaves existing data visible. If the artifact is a static mock, label controls and states as proposed rather than claiming they work.
+- **Interfaces:** no dead band above a footer or between regions; figures in a column align right at one precision; the field that identifies a row is never truncated. Then run the look test (`default`): a screen can pass every check in the Interface floor and still look like a wireframe.
+  - *Small.* Blur or shrink the first screen. You should see, on a dashboard, the page ground apart from its panels (R174); on any screen, one block or chart that leads, section titles clearly larger or heavier than their rows, and one filled action (R090). If one is missing, fix size, weight or surface first and color last. If all is one weight, quiet the supporting parts before making the lead louder.
+  - *Close.* Crop the control row, one full list row, the lead element and the last panel. Badges, buttons and chips share one size per kind; icons are where people expect them; marks, labels and edges do not collide; selected and pressed states are obvious; no panel has an empty stretch.
+- **Interactive interfaces:** activate every visible control and capture each required state. Only the intended state shows, the recovery action works, and a refresh error leaves existing data visible. In a static mock, label controls and states as proposed.
 - **Email:** the first screen (about 600 by 800) looks finished; at most one stand-in image, under about a third of it, listed in the delivery note as to be replaced; the primary action is inside the first screen.
 
 ## Motion review (defaults; adopted from field review, emilkowalski/skills)
