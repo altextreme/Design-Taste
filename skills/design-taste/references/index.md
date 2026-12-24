@@ -44,9 +44,9 @@ A lookup, not a reading list. Start from the table under "What to read" in SKILL
 | `principles/email.md` | Email | Table: email |
 | `principles/mobile-app.md` | Mobile App | Table: phone app screen |
 | `principles/documents-and-long-reading.md` | Documents & Long Reading | Table: document, report, resume |
-| `principles/imagery-and-media-production.md` | Imagery & Media Production | Table: video, image prompts. Also when a page needs illustration |
+| `principles/imagery-and-media-production.md` | Imagery & Media Production | Table: video, image prompts. For a web page, `web-and-landing.md` already covers illustration |
 | `principles/identity-and-marks.md` | Identity & Marks | Table: logo, identity |
-| `principles/print-and-physical.md` | Print & Physical | Table: a poster, label or card that will be printed; packaging or stationery |
+| `principles/print-and-physical.md` | Print & Physical | Table: a poster, label or card that will be printed; an identity shown on printed or packaged items |
 | `principles/reasoning-and-psychology.md` | Reasoning and Psychology | No rule you read covers the case |
 <!-- principles:end -->
 

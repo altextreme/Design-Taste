@@ -56,9 +56,10 @@ It needs an installed Chrome, Edge or Chromium and exits 2 if it finds none. Wit
 ```
 
 ## How to look
-1. **Squint first.** View the whole image small. What do you see first, second, third? Does that match the order you intended and the purpose of the piece? At half size, a web page's headings and explaining sentences still read (`default`).
+1. **Squint first.** View the whole image small. What do you see first, second, third? Does that match the order you intended and the purpose of the piece?
    - **Test the decision** (`default`). Revisit the most consequential choice. If a label was moved to prevent a mix-up, identify what it belongs to at the narrowest width. If a pause carries the story, play it at speed. When unsure, vary just the suspected cause and compare again. Keep the version that serves the brief. State what you observed separately from what you expect a viewer to do.
 2. **Then zoom.** Crop to 100% or 2x and view **crops** (top third, middle, bottom, and each corner), not only the whole image; view every text block, the headline, every number, every label that touches a line or an image, and each corner and edge. Do not skip this step: it is where the errors are.
+   - **Crop every drawing on its own** (`default`). Look at hands, faces, joints, overlaps, cut-offs and anything pressing on text or a button. If a part still looks wrong after a second pass, simplify it, crop past it or choose another view. A plain shape drawn well beats a detailed one drawn badly.
 3. **Compare** against the pre-flight checklist in SKILL.md, not against your memory of what you wrote.
 
 ## Typography check (the errors weaker models miss most)
@@ -67,6 +68,7 @@ It needs an installed Chrome, Edge or Chromium and exits 2 if it finds none. Wit
 - **Descender clearance.** Descenders hang about a quarter to a third of the font size below the baseline. A "g", "y" or "Q" must not touch a rule, a line below, or an image edge.
 - **Leading.** Lines read as one thought and nothing collides.
 - **Size relationships.** A dramatic jump from headline to the rest, moderate steps below. The smallest text is readable at the real viewing size (a thumbnail, a room, a phone).
+- **Explaining text at half size** (`default`). View the piece at half size. If a sentence that explains the offer, or a card's description, fades, enlarge it or cut words. Never make such text both small and dim.
 - **Optical alignment.** Edges of different sizes line up by eye; a big figure and its label are centered on the figure's height, not its baseline.
 - **Measure.** No line over about 75 characters.
 - **Tracking.** Tracked caps for small metadata; display type close.

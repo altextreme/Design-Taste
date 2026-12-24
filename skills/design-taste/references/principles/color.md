@@ -28,6 +28,7 @@ Voice and signal may be one color on a page or tool. On any one ground, the acti
 | Marketing page, email | A tint or deep shade that clearly reads as a color, or a full-bleed photograph | One or two full blocks; headline in ink, white or a deep shade of the hue, not the accent (R158) | The action and selection |
 | Work tool | Pale tint behind near-white panels | One solid key card, or a few tinted metric cards in one hue | Action, selection; extra hues only for status and series (R089, R128, R175) |
 | Poster, cover, slide | Paper or a deep field | Headline | Promoted detail (R037), or a planned multi-hue set (R033) |
+| Identity board | One brand color over most of the board | The mark | As many hues as have a named job |
 
 **Limit on pages, email and tools:** one hue family with tints; many hues conflict (R172). Take one contrasting signal only when the brand, picture or content supplies it (`default`; R172 did not test it).
 
