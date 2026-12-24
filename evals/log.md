@@ -197,8 +197,15 @@ The new version won 8 of 22 comparisons, so **these rounds give no evidence that
 
 **What was measured instead**
 
-- **Context.** On the two round 1 briefs a worker opened 7 and 5 files (126 and 99 KB) where the old version opened 21 and 15 (326 and 312 KB).
+- **Context.** On the two round 1 briefs a worker opened 7 and 5 files (126 and 99 KB) where the old version opened 21 and 15 (326 and 312 KB). On the eight Run 6 briefs the average fell from 16 files and 341 KB to 5.6 files and 95 KB.
 - **Page checker.** On two pages with planted flaws, `review-page.mjs` caught unreadable text on gradients and dim small print that `lint.mjs` missed. On 15 finished pieces it raised one FIX, a real stranded word, so it adds little to work that has already been looked at carefully. The blind picks in round 4 were about page design, which the script does not touch, so the operator kept it. That is a departure from the rule set beforehand.
 - **Critique.** On two fresh pages with 14 planted flaws each, the old and new critique texts both found all 14. The new one put serious flaws in 20 of 20 top-five places against 17 of 20. That was too small a gain to override the revert.
 
 **Repeated complaints from the AI director, on both versions** (hypotheses): abstract shapes where the subject should be shown, sections that fall back to icon cards below a strong hero, small secondary text, no primary action at top right. Round 11 addresses them; queue items 101 to 105 put the new defaults to Anthony.
+
+## Run 6 — 2026-12-24 (v2.17.4 against the v2.18.0 draft): waiting for Anthony's picks
+
+- **Pieces:** one per version on eight briefs (the six fixed ones, a poster and a chart), in `runs/run-6-sealed.tgz`. Do not open `mapping.json` before the picks are in.
+- **Draft tested:** cde7f2d. v2.18.0 adds the rule-preservation fixes made after these pieces were started.
+- **Page:** one version at a time, each version first on four briefs, both opened before a pick unlocks, "too close to call" allowed.
+- **How to read it:** with one piece each, equal versions would give 6 or more of 8 to one of them about 3 times in 10. Seven or more is a strong lean.
