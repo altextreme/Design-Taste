@@ -97,9 +97,9 @@ CI fails if the adapters are stale, the version numbers disagree, or a file cite
 
 - `SKILL.md` names a short, exact reading list for each kind of deliverable, so an agent reads far less before it starts.
 - `scripts/review-page.mjs` measures a rendered page: contrast against the real pixels, overlaps, clipping, overflow, tap targets, focus and fonts. It needs Node and an installed Chrome, Edge or Chromium.
-- New `default` methods for palette and typeface choice, tools and apps, charts and carousels, web pages without photographs, and brand identity. No validated rule changed.
+- New `default` methods for palette and typeface choice, charts and carousels, web pages without photographs, and brand identity. No validated rule changed.
 
-These came from eleven AI-run rounds, which are not evidence of Anthony's taste; see the [eval log](evals/log.md).
+Anthony compared a draft with v2.17.4 blind on eight briefs and split 4 to 4, so expect similar quality for less reading, not better-looking work. See the [eval log](evals/log.md).
 
 ## What changed in v2.17.4
 

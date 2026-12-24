@@ -203,9 +203,32 @@ The new version won 8 of 22 comparisons, so **these rounds give no evidence that
 
 **Repeated complaints from the AI director, on both versions** (hypotheses): abstract shapes where the subject should be shown, sections that fall back to icon cards below a strong hero, small secondary text, no primary action at top right. Round 11 addresses them; queue items 101 to 105 put the new defaults to Anthony.
 
-## Run 6 — 2026-12-24 (v2.17.4 against the v2.18.0 draft): waiting for Anthony's picks
+## Run 6 — 2026-12-24 (v2.17.4 against the v2.18.0 draft)
 
-- **Pieces:** one per version on eight briefs (the six fixed ones, a poster and a chart), in `runs/run-6-sealed.tgz`. Do not open `mapping.json` before the picks are in.
+- **Pieces:** one per version on eight briefs (the six fixed ones, a poster and a chart), in `runs/run-6-sealed.tgz`.
 - **Draft tested:** cde7f2d. v2.18.0 adds the rule-preservation fixes made after these pieces were started.
 - **Page:** one version at a time, each version first on four briefs, both opened before a pick unlocks, "too close to call" allowed.
 - **How to read it:** with one piece each, equal versions would give 6 or more of 8 to one of them about 3 times in 10. Seven or more is a strong lean.
+
+**Result: 4 to 4.** The draft is not shown to be better or worse than v2.17.4.
+
+| Brief | His pick | His reason, shortened |
+|---|---|---|
+| landing-bike-shop | v2.17.4 | Color scheme, simpler copy, the content below the hero. He liked the draft's hero artwork better |
+| dashboard-ops | v2.17.4 | Organized, strong hierarchy; the draft is "very busy" with "a pretty high cognitive load" |
+| pricing-saas | Draft | "Much more polished"; hierarchy and clarity |
+| email-launch | v2.17.4 | "Hands down": more interesting, clear structure, not too much content |
+| mobile-habit | v2.17.4 | "Clear winner": keeps trusted patterns; the draft is "overcomplicating such a simple app" |
+| negative-control-trust | Draft | Variety between sections, clearer organization |
+| poster | Draft | "Fairly close"; the other is "perhaps too busy" and its illustration distracts from the message |
+| chart | Draft | "Thoughtfully designed"; the other "looks unfinished and lacks character" |
+
+**What he rewards on both sides:** clear hierarchy, simple copy, fewer things at once, familiar patterns in tools.
+
+**What changed because of it**
+
+- Round 7's method for tools and apps is removed. Both app screens lost, and his reasons describe what it asked for: work placed beside the answer, and a picture of the answer. The product and phone guidance is back to the v2.17.4 wording.
+- His reasons are added as `default` notes for dashboards, phone apps, web pages and email. One comparison each, so none is a validated rule.
+- Rounds 3, 8 and 11 stay. Their briefs split, or the draft won (chart), and nothing he said points at them clearly.
+
+**On the AI director:** it had scored round 7 two to nothing in favor, on two other briefs. That is one more case of it disagreeing with him, and of a win on two briefs meaning little. The combination released as v2.18.0 has not been compared as a whole.
