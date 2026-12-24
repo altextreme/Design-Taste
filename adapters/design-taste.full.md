@@ -10,20 +10,43 @@ Design for the person who will use or experience the work. Start with what they 
 
 **Working with people.** Give designers and non-designers work they can react to and change. Ask one easy question at a time when the answer changes the work (R149). When no one can answer, state defensible assumptions at the top of the delivery note. The user makes the final call.
 
-**Verify the work.** Render at real size, measure, inspect if you can see images, fix and repeat (`references/render-and-review.md`). Run accessibility checks yourself. Report only checks you ran. Name any remaining uncertainty and point to a source where possible.
+**Verify the work.** Render at real size, measure, inspect if you can see images, fix and repeat. Run accessibility checks yourself. Report only checks you ran. Name any remaining uncertainty and point to a source where possible.
 
 **Protect trust.** Use honest charts, meaningful consent and easy cancellation. Avoid guilt wording and pre-checked boxes. Show people inclusively. Give visible feedback during processing and design all relevant states, including offline, no results and first use. Leave AI labeling to the user by default and flag that disclosure requirements vary by region.
 
-## How the files fit
+## What to read
 
-For a visual deliverable read this file fully, then open `references/index.md` and load only what the task touches. Paths below are relative to this skill folder. In the single-file edition, find the corresponding file headings.
+Find the deliverable in this table. Read those files in full, once, then design. **This list is complete. Open another file only when its trigger is in the brief.** For a quick question, read only the first file in the row. Paths are under `references/`; in the single-file edition, find the matching file heading.
 
-- `references/principles/<category>.md` — **validated rules**, one file per category (composition, typography, color, motion, …), each tagged with its layer and the rounds that produced it. Read the categories relevant to the task before designing.
-- `references/principles/reasoning-and-psychology.md` — **why he decides what he decides** (his reasons, process, and what wins when two reasons collide). Read it on every non-trivial task, and whenever a situation is not covered by a specific rule: reason from the why, not from the nearest style.
-- `references/decision-rationale.md` — when two treatments are plausible, a familiar rule fits poorly, or you need to defend a choice. Start with the worked comparisons, then find the relevant decision.
-- `references/evidence.md` — the coverage tracker and round log (his picks and reasoning), about 130 KB. Never load it whole. The rules already carry its conclusions. To settle an ambiguity or quote him, look up only the rounds a rule cites; each is one line, so search the file for `^\| (R113|R157) `.
-- `references/render-and-review.md` — **validated R150 workflow**; read before every final pass. Its exact code example and untested format-specific details are still defaults.
-- Default references (rules tagged `default`; defaults where no validated rule exists): `process-and-critique.md`, `ui-craft.md`, `formats.md`, `media-prompts.md`, `scripts-and-direction.md`, `brand-and-registers.md`, `validation-queue.md`. `index.md` says when to read each.
+| Deliverable | Read | One more, only if |
+|---|---|---|
+| Landing, pricing, any web page | `principles/web-and-landing.md`, `principles/color.md`, `principles/typography.md`, `render-and-review.md` | it has a form, calculator or other control: `principles/interaction-and-affordance.md` |
+| Dashboard, internal tool, desktop app | `principles/product-ui-and-dashboards.md`, `principles/data-information-design.md`, `principles/color.md`, `render-and-review.md` | none |
+| Phone app screen | `principles/mobile-app.md`, `principles/product-ui-and-dashboards.md`, `principles/color.md`, `render-and-review.md` | none |
+| Email | `principles/email.md`, `principles/color.md`, `principles/typography.md`, `render-and-review.md` | photo-led: `principles/imagery-and-photography.md` |
+| Poster, cover, print | `principles/composition-and-structure.md`, `principles/color.md`, `principles/typography.md`, `render-and-review.md` | it will be printed (poster, label, card): `principles/print-and-physical.md`; otherwise, if photo-led: `principles/imagery-and-photography.md` |
+| Social card | `principles/social-and-glance-media.md`, `principles/composition-and-structure.md`, `principles/color.md`, `principles/typography.md`, `render-and-review.md` | none |
+| Deck | `principles/decks-and-presentations.md`, `principles/color.md`, `principles/typography.md`, `render-and-review.md` | it has charts: `principles/data-information-design.md` |
+| Document, report, resume | `principles/documents-and-long-reading.md`, `principles/color.md`, `principles/typography.md`, `render-and-review.md` | it has charts: `principles/data-information-design.md` |
+| Chart alone | `principles/data-information-design.md`, `principles/color.md`, `principles/typography.md`, `render-and-review.md` | none |
+| Logo, identity | `principles/identity-and-marks.md`, `principles/color.md`, `principles/typography.md`, `render-and-review.md` | it goes on packaging or stationery: `principles/print-and-physical.md` |
+| Motion, video | `principles/motion.md`, `principles/imagery-and-media-production.md`, `principles/color.md`, `principles/typography.md`, `render-and-review.md` | none |
+| Image or video prompt | `media-prompts.md`, `principles/imagery-and-media-production.md`, `principles/imagery-and-photography.md`, `principles/color.md` | none |
+| Diagram, design-system docs, TV, watch or car screen | `formats.md`, `principles/color.md`, `principles/typography.md`, `render-and-review.md` | none |
+| Critique | `process-and-critique.md`, then the first file of the deliverable's row | none |
+
+For mixed work, take the row of the main deliverable and add only the first file of the second.
+
+Triggers for the rest:
+- A brand guide, `DESIGN.md` or named style was supplied: `brand-and-registers.md`.
+- The copy is not Latin left to right, or will be translated: `scripts-and-direction.md`.
+- You are writing working interface code with drag, gestures, custom controls or live data, or a screen that shows AI answers or a chat: the sections you need in `ui-craft.md`.
+- The user asks for several variants, or where motion could go: sections 13 and 12 of `process-and-critique.md`.
+- No rule you read covers the case: `principles/reasoning-and-psychology.md`.
+- The user asks why, or two rules you read disagree: `decision-rationale.md`.
+- The user asks for his words or a round: search `references/evidence.md` for `^\| (R113|R157) ` with those round ids. Each round is one line. Never open the file itself.
+
+`references/index.md` is a lookup for any other file.
 
 **Read the evidence in context.** A round validates Anthony’s choice under the conditions tested. It cannot establish a universal effect on users. Respect partial findings, later revisions and explicit exceptions. A specific case takes priority over a broad summary within its scope. Use `default` guidance for gaps only, wherever it appears. A default alone cannot justify a BLOCK. Distinguish his stated reasons from your own inference. Never invent research, metrics or a reason he did not give.
 
@@ -41,7 +64,7 @@ For example, a large photograph can prove a craft claim when it reveals the join
 
 0. **Concept drives execution. Always. But the design principles still hold.** Read the subject, audience, channel and imagery first; let them choose type, palette temperature, motion energy, crop and camera. The foundation never bends.
 1. **Everything must read as intentional.** Anything that could be mistaken for an accident or a default is wrong. Deviate decisively or not at all — a small offset, a slight angle, a one-sided bleed, a near-match color all read as errors.
-2. **Hierarchy is enforced and follows meaning.** The reader never wonders what comes first. Spatial order, size, weight, color and motion order all follow the reading order and the meaning.
+2. **Hierarchy is enforced and follows meaning.** The reader never wonders what comes first. Spatial order, size, weight, color and motion order all follow the reading order and the meaning. The headline may nearly rival the image but never tie it (R016, R017). Facts people act on, like the dates on a flyer, earn more emphasis than an ordinary detail: enough to find fast, never enough to compete with the headline (R016, R017). Promote them by a size step in place, not by moving them out of order (R017).
 3. **Restraint over effect.** Drama lives in one place (the image or the headline); everything else is calm. No gratuitous bold, bounce, decorative shadow, glow, ornament, or lone accent. A subtle shadow that establishes depth is not decoration.
 4. **Legibility is non-negotiable.** Contrast, reading time, no collisions, no near-tangents.
 5. **Decide by the concept and the real assets.** Crops, camera moves, tints, dark modes and palettes come from this subject and this photograph.
@@ -75,7 +98,7 @@ State a conflict as "X even over Y" and say which wins. Confirmed rankings, in n
 
 **Hard lines** he will not trade on any project: readable text, accessibility for everyone, the brand's identity, the purpose of the piece, key information never buried, familiar controls for interface tasks, everything looks chosen on purpose. **Design systems and templates:** always prefer them; break one only when accessibility or legibility demands it, and flag the break as a defect in the system to fix. **Working with people:** the client has the final say, but your job is to push back first with the reason and data; in a handoff, state the rigid parts and why, and where there is room for interpretation; only design what could be built. **Build cost is never a reason to choose the simpler design**: do the work to make the nicer one accessible and sustainable.
 
-**Purpose sets the design** (details in `principles/reasoning-and-psychology.md`). For funnel pieces: awareness = one idea, immersive, brand early, soft ask, repetition; consideration = more detail, proof and comparison, clear next step; conversion = one prominent specific action, uncluttered, recommended option emphasized, fewer steps; loyalty = useful, familiar, warm, light on selling. Informational pieces (a chart, a diagram, a report) name the question they answer, for whom, and in what medium (glance, page, reference). Internal tools and dashboards name the job, the decision it supports and how often it is checked. Do not force these into a funnel stage (R151). Usual stage by funnel piece: street poster awareness; prospect deck and product screens consideration; landing and pricing pages conversion; newsletter loyalty; a social post can serve any stage, so the brief decides.
+**Purpose sets the design.** For funnel pieces: awareness = one idea, immersive, brand early, soft ask, repetition; consideration = more detail, proof and comparison, clear next step; conversion = one prominent specific action, uncluttered, recommended option emphasized, fewer steps; loyalty = useful, familiar, warm, light on selling. Informational pieces (a chart, a diagram, a report) name the question they answer, for whom, and in what medium (glance, page, reference). Internal tools and dashboards name the job, the decision it supports and how often it is checked. Do not force these into a funnel stage (R151). Usual stage by funnel piece: street poster awareness; prospect deck and product screens consideration; landing and pricing pages conversion; newsletter loyalty; a social post can serve any stage, so the brief decides.
 
 **Psychology (R145).** Name the relevant principle in critique and point to the cue that makes it matter here. For example, proximity explains why a caption closer to the next photo can appear to label the wrong image. Use these as hypotheses to check against the work — proximity, similarity, isolation, directional cues, common region, scanning patterns, chunking, choice overload, recognition over recall, convention, progressive disclosure, target reach, aesthetic-usability, repetition and trust, picture superiority, peak-end, color and form feeling, faces and gaze. His line on persuasion is honesty: social proof, anchoring, defaults, scarcity and credibility only when true; labels and badges must be true.
 
@@ -83,20 +106,18 @@ State a conflict as "X even over Y" and say which wins. Confirmed rankings, in n
 
 For advice alone, answer the design question at the requested depth. For a build, let the result carry the reasoning. Explain the major decisions and any meaningful trade-off without reciting the checklist. In critique, connect each fix to something observable.
 
-0. **Classify and route.** Name the main deliverable. For mixed work, route each part by its job. A chart inside a deck still needs chart rules. Load the relevant categories only. Composed piece (poster, cover, hero, social card, print): Structural defaults below apply. Interface or dashboard: they do not; read `ui-craft.md` and `formats.md`. Chart or data graphic: they do not; read Data graphics below and `formats.md`. Deck, email: `formats.md`. Media-model prompt: `media-prompts.md`. Say the classification in the delivery note.
-1. **Read the brief.** Identify subject, audience, channel (glance media vs. poster vs. reference media), format/aspect ratio, whether there's motion or sound, script and language, and whether brand guidelines exist. If brand guidelines exist, load them as L3. Establish the **purpose**: the audience, problem or opportunity, and funnel stage for a funnel piece; the question for an informational piece; or the user job and decision for an internal tool (R151). Check the brief against the vetoes in `process-and-critique.md` section 11 first (trust-critical, elevated accessibility, very dense data). Do not accept a thin brief: if the audience, goal, purpose frame or brand is missing and would change the direction, structure or format, ask one easy question at a time. If you cannot ask, proceed on the most defensible reading and list assumptions in the delivery note (`process-and-critique.md`). Ask for missing factual names, figures, prices and claims when someone can answer; otherwise fill realistic content and list the invented claims in the delivery note (R171).
+0. **Classify and route.** Name the main deliverable and read its row in the table above. Composed piece (poster, cover, hero, social card, print): the Structural defaults below apply. Interface, dashboard or chart: they do not; use the Interface floor or Data graphics. Say the classification in the delivery note.
+1. **Read the brief.** Identify subject, audience, channel (glance media vs. poster vs. reference media), format/aspect ratio, whether there's motion or sound, script and language, and whether brand guidelines exist. If brand guidelines exist, load them as L3. Establish the **purpose**: the audience, problem or opportunity, and funnel stage for a funnel piece; the question for an informational piece; or the user job and decision for an internal tool (R151). Then apply the brief vetoes (`default`). Trust-critical work (money, health, legal, identity) rules out hype, urgency and anything that distracts from, shrinks or delays the cost or terms; a playful look is allowed when the brief asks for it and the costs are as visible as the fun (R173). An audience with elevated access needs (public sector, health, wide age range) rules out dimmed secondary text and thin body weights, and very dense data rules out decoration behind the data, looping motion and marketing layouts. Do not accept a thin brief: if the audience, goal, purpose frame or brand is missing and would change the direction, structure or format, ask one easy question at a time. If you cannot ask, proceed on the most defensible reading and list assumptions in the delivery note. Ask for missing factual names, figures, prices and claims when someone can answer; otherwise fill realistic content and list the invented claims in the delivery note (R171).
 2. **Decide what leads.** Identify the first read, what supports it and what the person should take away. For a composed piece, write two structurally different layouts in one sentence each and pick one with a reason (R153). Compare them on the same content. Choose the register that expresses the concept within the brand. Do not hand the user a style menu.
-3. **Plan, check, then state the direction** (`default`, adapted from anthropics/skills frontend-design). For non-trivial work, sketch the layout, type roles, palette with working values, and motion if relevant. Identify the choice specific to this subject. Test for generic styling with `process-and-critique.md` sections 6 and 9. Protect familiar controls and system conventions. Tell the user the direction and why in one sentence so they can redirect cheaply.
-
-4. **Build the structure (L1).** For a composed piece, use the structural defaults below. Let the image lead when it carries the idea. For type-only work, the headline has that job. For a chart, give the data room; for an interface, organize around the task, content, and state (R151). See *Composition*, *Grid*, *Text/Image* in `principles/`; for an interface also read `ui-craft.md`, and for a specific deliverable read `formats.md`.
+3. **Plan, check, then state the direction** (`default`, adapted from anthropics/skills frontend-design). For non-trivial work, sketch the layout, type roles, palette with working values, and motion if relevant. Name what in this plan would survive a change of client: usually the ground color, the hero arrangement or the order of sections. Replace one of them with something that comes from this subject. Leave familiar controls, required patterns and brand locks alone. A work tool changes its content and hue, not its layout. Tell the user the direction and why in one sentence so they can redirect cheaply.
+4. **Build the structure (L1).** For a composed piece, use the structural defaults below. Let the image lead when it carries the idea. For type-only work, the headline has that job. For a chart, give the data room; for an interface, organize around the task, content, and state (R151).
 5. **Set the voice (L2)** — typeface, palette, motion character from the preset; use brand colors where specified, otherwise pull colors from actual imagery when the photograph should lead (R152).
-6. **Build loop and pre-flight (R150).** Render at the real format(s); run the measurement pass in `references/render-and-review.md`; look at the whole image, then at crops of every text block; run its typography and spatial checks; fix every typography item; re-render; look at least twice. For interactive work, exercise each visible control and required state rather than treating labels or static mock states as working. For data graphics, check labels, ticks, gridlines and marks against the same plotted coordinates. For web output also run `scripts/lint.mjs`; for an exported video run `scripts/review-video.mjs` (`references/render-and-review.md`). Then run the checklist below and the self-review in `process-and-critique.md`. If you cannot render, use the no-render mode in `render-and-review.md`; if you can render but cannot see images, the measurement output is your review. Say which mode you used. Deliver a short note with relevant fields: **Purpose** · **Audience** · **Stage or question/job** · **Register and why** · **Assumptions** · **Looked at** · **Not verified** (R151). Label unknowns; never claim a check you did not run (R150).
+6. **Build loop and pre-flight (R150).** Render at the real format(s); run the measurement pass in `render-and-review.md`; look at the whole image, then at crops of every text block; run its typography and spatial checks; fix every typography item; re-render; look at least twice. For interactive work, exercise each visible control and required state rather than treating labels or static mock states as working. For web output also run `scripts/lint.mjs`; for an exported video run `scripts/review-video.mjs`. Then run the checklist below. If you cannot render, use that file's no-render mode; if you can render but cannot see images, the measurement output is your review. Say which mode you used. Deliver a short note with relevant fields: **Purpose** · **Audience** · **Stage or question/job** · **Register and why** · **Changed from the generic version** (what it was, what replaced it) · **Assumptions** · **Looked at** · **Not verified** (R151). Label unknowns; never claim a check you did not run (R150).
 7. **When critiquing**, never stop at "feels off": name the cause and the reader effect (why it feels wrong), and when two principles conflict state the ranking as an "X even over Y" sentence. Audit in his order: (1) does the message get through (text over a focal point, contrast, legibility); (2) hierarchy and amount of content; (3) craft details (shadows, emoji, decoration with no job). Use the scored format in `process-and-critique.md`: cite the specific principle (and its category) a design violates, separate must-fixes from quick wins, and propose the concrete fix.
 
 ## Structural defaults (L1, composed pieces: posters, covers, heroes, title slides)
 
-These do not apply to interfaces or charts (R151). For an interface use the Interface floor and `ui-craft.md`; for a chart or data graphic use the Data graphics rules below and `formats.md`. Image-first, the golden section and the image-height cap are for composed pieces.
-
+Image-first, the golden section and the image-height cap are for composed pieces, not interfaces or charts (R151).
 
 - **Image first.** Image leads, text follows to support it; weight at the top. In landscape, split side-by-side (image half read first). Never let an image interrupt the text chain.
 - **One unbroken reading chain:** label → image → headline → subhead → body → details. Headline group stays tight to the image; practical details anchor the bottom edge with a modest pause, never a void.
@@ -122,7 +143,7 @@ These do not apply to interfaces or charts (R151). For an interface use the Inte
 
 ## Color defaults (L1)
 
-- Color marks hierarchy: the primary hue on the headline (whole element, one color), a scarce accent on the promoted detail, everything else neutral (metadata gray). Never a lone colored text element in print — in UI that signals a link.
+- Color marks hierarchy. On composed pieces: the primary hue on the headline (whole element, one color), a scarce accent on the promoted detail, everything else neutral (metadata gray) (R037). On web pages, tools and email, one hue family may carry the tinted ground, one solid key block and the highlighted column; an accent alone reads plain there, and several hues conflict (R171, R172, R189; status and data hues excepted). Never a lone colored text element in print — in UI that signals a link.
 - Pull exact hues from the imagery when the photograph should lead; never near-duplicates. If that photo is still a placeholder, use ink plus one provisional hue and settle the palette when the real image arrives. A brand palette overrides image sampling (R152). A hierarchy color must clearly read as a color, not near-black.
 - Temperature follows the concept: neutral/institutional → cool lead + warm accent; warm/inviting subjects → one warm family.
 - Never pure black on pure white. Contrast is a floor, then a mood dial (secondary text may dim toward the floor).
@@ -136,7 +157,7 @@ These do not apply to interfaces or charts (R151). For an interface use the Inte
 - Exits exist only to hand off: continue the direction of travel into the next frame; if nothing follows, don't exit (build once, breathe). Sequences hand off with motion — not cuts, not dissolves. Steady tempo.
 - Let the concept inform the hero motion (literal or, preferably, metaphorical); contrast rules apply to the resolved state.
 - With music: snap transitions to the beat. With voiceover: the voice drives the edit. No sound effects by default.
-- Interface motion (state changes, menus, dialogs) is a different regime — short and purposeful: entrances ease out, exits accelerate away over the same duration (R170), sibling rows cascade slightly, swaps crossfade without blur, with a reduced-motion variant. See `ui-craft.md`.
+- Interface motion (state changes, menus, dialogs) is a different regime — short and purposeful: entrances ease out, exits accelerate away over the same duration (R170), sibling rows cascade slightly, swaps crossfade without blur, with a reduced-motion variant.
 
 ## Tonal presets (L2)
 
@@ -150,37 +171,36 @@ These do not apply to interfaces or charts (R151). For an interface use the Inte
 | Product / utility *(default)* | Neutral sans; Title Case for short interface words; sentence case for help pages, long labels and anything that reads as a sentence (R180, R186) | Neutral or one-hue tinted surfaces (R172); accent on named events only: primary action, selected item, progress, the one key number, active section label, links (R158); a stable hue per status (as many as there are statuses, never grouped), each shown as the word in a tinted small-radius badge (R089, R128) | State changes only, short, eased-out | Calm product UI, dashboards, settings, docs. Contain dashboard sections so people can locate each task. Within a section, space groups related fields and hairlines separate comparable records (R088, R173, R174); corners slight for serious work tools (R178) |
 | Broadsheet *(default)* | Strong serif headlines with decisive scale jumps; serif for running text (`default`, departs from R022, queue 16) | Near-neutral ink and paper; one link color, applied at rest | Almost none | Dense editorial and news. Hairlines and whitespace instead of boxes; on the web, alternate section grounds (R104); running text stays one column (R118) |
 | Paper / document *(default)* | Serif sized for hierarchy (serif body is `default`, departs from R022, queue 16) | Warm off-white, one ink accent, shared warm neutrals | None or one calm fade-and-rise | Resumes, one-pagers, white papers, print-first decks |
-| Showcase *(default)* | Large, calm; steps back from the photograph | Interface nearly invisible; photograph carries color; accent on named events only: primary action, selected item, progress, the one key number, active section label, links (R158) | Slow push-in; mask or fade reveals for staged or hero moments; scroll reveals follow `ui-craft.md` (opacity and small travel) | Product-photo-first, cinematic. Chrome near zero |
+| Showcase *(default)* | Large, calm; steps back from the photograph | Interface nearly invisible; photograph carries color; accent on named events only: primary action, selected item, progress, the one key number, active section label, links (R158) | Slow push-in; mask or fade reveals for staged or hero moments; scroll reveals use opacity and small travel | Product-photo-first, cinematic. Chrome near zero |
 | Instrument *(default)* | Neutral sans labels; tabular face for numbers | Deep tinted (not gray) dark field; every hue carries a fixed meaning | Signals and alerts only | Consoles, telemetry, trading. No glow or translucency |
 
-**Choose what the audience should feel and what in the work creates it** (`default` application of R011, R056). Translate adjectives into visible relationships. “Intimate” might mean seeing the pressure of the maker’s thumb in wet clay. “Monumental” might mean showing the same vessel against a tiny doorway. The same warm palette could serve both, so changing color alone would miss the distinction. Use the register to support the idea. Picking one because it is familiar, when the concept did not call for it, fails the self-sameness test (`references/process-and-critique.md` section 9). Full detail for the five `default` registers is in `references/brand-and-registers.md`. Sensibility (timeless, trend-forward, nostalgic) is a concept choice — execute any of them convincingly. Imperfection (hand-made, glitch) only when the concept asks; precise and digital otherwise.
+**Choose what the audience should feel and what in the work creates it** (`default` application of R011, R056). Translate adjectives into visible relationships. “Intimate” might mean seeing the pressure of the maker’s thumb in wet clay. “Monumental” might mean showing the same vessel against a tiny doorway. The same warm palette could serve both, so changing color alone would miss the distinction. Use the register to support the idea. Picking one because it is familiar, when the concept did not call for it, fails the check in step 3. Sensibility (timeless, trend-forward, nostalgic) is a concept choice — execute any of them convincingly. Imperfection (hand-made, glitch) only when the concept asks; precise and digital otherwise.
 
 ## Imagery, material, icons, data, UI (L1)
 
 - The medium follows the concept (a photography show uses the photographs). Image quality must match the subject's caliber; stylize (e.g., duotone) only to rescue a weak placeholder, never someone's showcased work. Present professional photography as shot (corrective retouching only). Prefer shallow depth of field — captured in camera, never faked. Crop to keep the concept's cause and effect in frame.
-- Flat and simple; no glows, drop shadows, bevels, emboss, extrusion. Effects only for legibility or concept-in-motion. Interactive elevation (card lift + shadow on hover) is the UI exception; he also accepts subtle neutral shadows that establish z-depth on raised cards, floating layers and sticky bars (stated answer, untested; see `ui-craft.md`). Texture: clean by default; fine grain over everything when warranted; never simulated materials.
+- Flat and simple; no glows, drop shadows, bevels, emboss, extrusion. Effects only for legibility or concept-in-motion. Interactive elevation (card lift + shadow on hover) is the UI exception; he also accepts subtle neutral shadows that establish z-depth on raised cards, floating layers and sticky bars (stated answer, untested). Texture: clean by default; fine grain over everything when warranted; never simulated materials.
 - Type over busy imagery: gradient scrim first (a barely-there shadow may refine it), solid sampled-color panel as backup; shadow alone never. Captions sit on the image, small and dimmed (not below the contrast floor), in the least competing corner.
 - Icons beside text: thin line icons matched to the type weight, colored with their text (filled icons for UI controls). No ornament or background patterns; a plain hairline rule occasionally.
 - Data: conventional clear charts (axis, light grid, labels); decorate one storytelling point only; big number + supporting line for fast reads; avoid dense pictograms. A label beside a big number is vertically centered on the figure's optical height (cap/figure top to baseline), never baseline-aligned. Density follows the channel: glance media minimal, posters moderate, reference media dense.
 - UI states transition (never instant swaps); purposeful motion such as a fill sweep or arrow nudge. A press is a tone change, never a shrink (R170).
 
-## Data graphics (R154 chart principles plus defaults; details in `references/formats.md`)
+## Data graphics (R154 chart principles plus defaults)
 
-- The plot gets most of the page (R154): the header stays compact, the plot absorbs the rest, and the source and sample line sit at the foot. Keep x-axis category labels aligned with their bars. The one-third header cap remains `default`.
-- Derive mark, tick, gridline, category-label and direct-label positions from the same plot scales: write one `scaleY(v)` (and `scaleX`) function and call it for every mark, gridline, tick and label, including the zero line. At each category, compare the displayed label center with its mark or bar center; at zero, compare the tick label with the zero rule. A label that looks nearby but describes another coordinate misleads the reader.
-- Hue belongs to the data: each series owns a distinct hue, not shades of one, and the headline and chrome stay ink; do not gray the other series on a chart read across many points (R175); a short chart with every series named at both ends that makes one point grays the rest and highlights one (R184). Never reuse a series hue for non-data text.
-- Shares of a whole (held up to seven parts): a donut with a legend naming each part and percentage (R175, R183). Stat cards: figure, change with arrow and sign, and a small trend line (R175).
-- Tell series apart by more than hue (R154); direct end labels, line style, or markers are `default` ways to do it.
-- Use true minus signs. Extend the value axis one gridline past the data so no mark sits on the frame. Bars and filled areas start at zero; ticks use round steps. All `default` (validation queue 30).
+For any chart, `principles/data-information-design.md` holds the full rules. The minimum:
+
+- The plot gets most of the page (R154): compact header, source and sample line at the foot, x-axis labels aligned with their bars.
+- Derive every mark, tick, gridline and label from the same plot scales in code, including the zero line. Bars and filled areas start at zero. `default`
+- Hue belongs to the data: each series owns a distinct hue, not shades of one, and the headline and chrome stay ink; do not gray the other series on a chart read across many points (R175); a short chart with every series named at both ends that makes one point grays the rest and highlights one (R184). Tell series apart by more than hue (R154).
 - A partial current period is never plotted as a full one, and a figure that appears twice matches everywhere (R154).
 - State a single supported finding in the headline and update it with the data. For several equally important findings, name the subject and put each claim by its evidence (R154, R185).
-- Never describe a source or method you were not given: write "sample" or "source not given".
+- Never describe a source or method you were not given: write "sample" or "source not given". `default`
 
 ## Interface floor (default rules; apply to any UI)
 
-Full rules and reasoning in `references/ui-craft.md`. Before showing an interface, check:
+Before showing an interface, check:
 
-- **Five states** exist, not just the populated one: loading, empty, error, populated, edge (longest text, zero and thousands of items, missing data). Stress them with the worst believable content, not the kindest demo data (`ui-craft.md`, Worst-case content). For a list’s first load or a requested refresh, skeleton rows make the wait visible. A filter change must not show old figures under the new label. Only the latest request can populate it. Automatic updates preserve the reader’s place by updating in place (R176, R183, R184, R191). Numbered pages help people return to a work list. Phone browsing uses Show more (R187).
+- **Five states** exist, not just the populated one: loading, empty, error, populated, edge (longest text, zero and thousands of items, missing data). Stress them with the worst believable content, not the kindest demo data. For a list’s first load or a requested refresh, skeleton rows make the wait visible. A filter change must not show old figures under the new label. Only the latest request can populate it. Automatic updates preserve the reader’s place by updating in place (R176, R183, R184, R191). Numbered pages help people return to a work list. Phone browsing uses Show more (R187).
 - If you build the interface, its state controls must actually change the view. Exercise every visible control and capture each required state; a row of buttons or simultaneous state messages is not a state implementation. On refresh failure, restore the last successful records with their actual filter context, error and recovery action. Never imply old records match a new filter.
 - **Keyboard focus** is visible on every interactive element and distinct from hover; state is never carried by hue alone; non-text controls meet a 3:1 contrast floor against their ground.
 - **Targets** are comfortably large with separated hit areas; controls are custom-drawn to match the design, but each must replicate the native role, state, keyboard operation and visible focus, and stay easy to use on a phone (R166); reading order equals DOM order.
@@ -199,28 +219,17 @@ A brand file may *mandate* a style-level trait from these lists (for example a c
 ## Pre-flight checklist (run before showing any work)
 
 - [ ] Rendered at the real size and looked at (the whole image, then zoomed on every text block), at least twice; the typography and spatial checks in `render-and-review.md` done.
-- [ ] Register chosen from the concept; brand guidelines applied where they exist; conflicts with non-negotiables flagged.
-- *Posters and composed pieces only, the next six items:*
-- [ ] Reading chain is unbroken and image-first (or type-led with a clean field above).
-- [ ] Every edge on the grid; any deviation is bold and deliberate; no near-tangents (including against image features).
-- [ ] Image under about half the page height when text sits below it; no pooled voids; surplus absorbed by image/headline.
-- [ ] Headline broken by phrase, balanced, no collisions; body ≤ ~75 characters per line; no widows.
-- [ ] Large elements paired with smaller text are optically centered (e.g., big number + label).
-- [ ] Hierarchy color reserved for headline and any promoted detail, from the brand or leading image where applicable; no near-duplicates; no pure black on white.
-- [ ] Contrast measured against the real background for every text element (including over photos and gradients).
-- [ ] Motion: eased-out entrances, reading-order build, full reading-time holds, exits that hand off, steady tempo.
-- [ ] Nothing from the dealbreaker list.
-- [ ] Every format/aspect ratio reflowed and re-set, not just scaled.
-- [ ] Interfaces: the interface floor above passes; deliverable-specific checks from `formats.md` done.
-- [ ] Interactive controls and each required state exercised; charts checked for label-to-mark, tick-to-grid and zero-line alignment using the actual plot coordinates.
-- [ ] Non-Latin or multilingual content: direction, script type behavior and text expansion handled (`scripts-and-direction.md`).
-- [ ] Purpose stated (audience and goal, with a funnel stage, informational question, or internal job as appropriate) and the piece supports that purpose (R151).
 - [ ] Check the first read against the brief. Can you point to the visible cue that answers the question, conveys the feeling or leads to the action? Check again where the design is most likely to break.
-- [ ] Any conflict between two rules was resolved with an explicit "even over" ranking, and only legibility or accessibility departed from a brand guide.
+- [ ] At least one open choice could only belong to this subject, and the note says what it replaced.
+- [ ] A web page, tool or email does not read as gray plus one accent, unless the brand asks for that.
+- [ ] Contrast measured against the real background for every text element (including over photos and gradients); nothing from the dealbreaker list.
+- [ ] Composed pieces: unbroken image-first chain (or type-led with a clean field above); every edge on the grid or boldly off it; no pooled voids; headline broken by phrase; large elements optically centered with smaller text.
+- [ ] Interfaces, charts and motion: the matching section above passes, and so does the **Check** line in the deliverable's file.
+- [ ] Every format/aspect ratio reflowed and re-set, not just scaled.
 - [ ] Words: the headline says what the reader gets; buttons name the specific action; errors say how to fix; tone follows the brand voice and what is at stake for the reader; clarity first.
-- [ ] Content looks real: missing facts were asked for where someone could answer; nothing reads as a placeholder; every invented claim that would mislead if shipped is listed under "Invented, confirm before shipping".
+- [ ] Nothing reads as a placeholder; every invented claim that would mislead if shipped is listed under "Invented, confirm before shipping"; any broken brand rule or resolved conflict is flagged.
 
-When a situation isn't covered, reason from the core tenets, then check `references/index.md` for the nearest category, and look up single rounds in `references/evidence.md` if you need his reasoning.
+When a situation isn't covered, reason from the core tenets, then use the triggers under *What to read*.
 
 
 ---
@@ -228,70 +237,72 @@ When a situation isn't covered, reason from the core tenets, then check `referen
 <!-- file: references/index.md -->
 # Design Taste: Reference Index
 
-Load only what the task needs. For non-trivial work, start with `principles/reasoning-and-psychology.md`. When the answer depends on context, use the worked comparisons in `decision-rationale.md`. For mixed work, select by the job of each part.
+A lookup, not a reading list. Start from the table under "What to read" in SKILL.md; it names the files for your deliverable. Come here only to find a file whose trigger is in the brief. If no trigger matches, open nothing more.
 
 ## Provenance: two tiers of rules
 
 | Tier | Where | Authority |
 |---|---|---|
-| **Validated** | `principles/*.md`, SKILL.md, R150 workflow in `render-and-review.md` | Distilled from 191 side-by-side rounds of Anthony's own picks. Read each finding within its tested scope. Later, narrower findings qualify broad summaries. Explicit defaults in these files remain defaults. |
-| **Default (`default`)** | the other details in "Workflow and default references" below | Unvalidated defaults for surfaces the rounds never covered, filtered through the validated rules. Tag: `default`. Never overrides a validated rule, dealbreaker or non-negotiable, and cannot by itself justify a BLOCK in a critique. |
+| **Validated** | `principles/*.md`, SKILL.md, R150 workflow in `render-and-review.md` | Distilled from 191 side-by-side rounds of Anthony's own picks. Read each finding within its tested scope. Later, narrower findings qualify broad summaries. Explicit defaults in these files remain defaults, including everything under a "Format defaults" heading that carries no round. |
+| **Default (`default`)** | Those headings, and the workflow and default references below | Unvalidated defaults for surfaces the rounds never covered, filtered through the validated rules. Tag: `default`. Never overrides a validated rule, dealbreaker or non-negotiable, and cannot by itself justify a BLOCK in a critique. |
 
-## Validated principles (read the categories the task touches)
+## Validated principles
+
+"Table" means the file is in the SKILL.md reading table for that deliverable. "Carried" means SKILL.md already states its rules, so there is nothing to gain by opening it on a build.
 
 <!-- principles:start -->
-| File | Category |
-|---|---|
-| `principles/core-tenets.md` | Core Tenets |
-| `principles/composition-and-structure.md` | Composition & Structure |
-| `principles/typography.md` | Typography |
-| `principles/color.md` | Color |
-| `principles/contrast-and-hierarchy.md` | Contrast & Hierarchy |
-| `principles/motion.md` | Motion |
-| `principles/tone-and-emotional-register.md` | Tone & Emotional Register |
-| `principles/material-texture-surface.md` | Material / Texture / Surface |
-| `principles/imagery-and-photography.md` | Imagery & Photography |
-| `principles/iconography-and-supporting-graphics.md` | Iconography & Supporting Graphics |
-| `principles/grid-and-systemization.md` | Grid & Systemization |
-| `principles/brand-flexibility.md` | Brand Flexibility |
-| `principles/text-image-relationship.md` | Text / Image Relationship |
-| `principles/data-information-design.md` | Data / Information Design |
-| `principles/interaction-and-affordance.md` | Interaction & Affordance |
-| `principles/sound-motion-sync.md` | Sound / Motion Sync |
-| `principles/density-and-information-load.md` | Density & Information Load |
-| `principles/consistency-across-a-series.md` | Consistency Across a Series |
-| `principles/cultural-reference-sensibility.md` | Cultural / Reference Sensibility |
-| `principles/imperfection-and-authenticity.md` | Imperfection & Authenticity |
-| `principles/negative-constraints.md` | Negative Constraints |
-| `principles/product-ui-and-dashboards.md` | Product UI & Dashboards |
-| `principles/web-and-landing.md` | Web & Landing |
-| `principles/social-and-glance-media.md` | Social & Glance Media |
-| `principles/decks-and-presentations.md` | Decks & Presentations |
-| `principles/email.md` | Email |
-| `principles/mobile-app.md` | Mobile App |
-| `principles/documents-and-long-reading.md` | Documents & Long Reading |
-| `principles/imagery-and-media-production.md` | Imagery & Media Production |
-| `principles/identity-and-marks.md` | Identity & Marks |
-| `principles/print-and-physical.md` | Print & Physical |
-| `principles/reasoning-and-psychology.md` | Reasoning and Psychology |
+| File | Category | Open when |
+|---|---|---|
+| `principles/core-tenets.md` | Core Tenets | Carried. Open to trace a tenet to its rounds |
+| `principles/composition-and-structure.md` | Composition & Structure | Table: poster, cover, print, social card |
+| `principles/typography.md` | Typography | Table: every build except dashboards and phone apps |
+| `principles/color.md` | Color | Table: every build |
+| `principles/contrast-and-hierarchy.md` | Contrast & Hierarchy | Carried (tenet 2). Open to trace it to its rounds |
+| `principles/motion.md` | Motion | Table: motion, video. Also a page or screen whose brief asks for animation |
+| `principles/tone-and-emotional-register.md` | Tone & Emotional Register | The brief asks for two tones that pull apart |
+| `principles/material-texture-surface.md` | Material / Texture / Surface | The brief asks for texture, grain, depth or a material |
+| `principles/imagery-and-photography.md` | Imagery & Photography | Table: photo-led email, poster or cover; image prompts. Also when you must choose or retouch supplied photographs |
+| `principles/iconography-and-supporting-graphics.md` | Iconography & Supporting Graphics | You are drawing or choosing an icon set |
+| `principles/grid-and-systemization.md` | Grid & Systemization | One design ships in several aspect ratios |
+| `principles/brand-flexibility.md` | Brand Flexibility | A supplied brand rule conflicts with a rule here |
+| `principles/text-image-relationship.md` | Text / Image Relationship | Carried (Imagery section). Open when more than a headline or a small label must sit on a photograph |
+| `principles/data-information-design.md` | Data / Information Design | Table: dashboard, chart, and a deck or document with charts |
+| `principles/interaction-and-affordance.md` | Interaction & Affordance | Table: web page with a form, calculator or other control |
+| `principles/sound-motion-sync.md` | Sound / Motion Sync | Carried (Motion defaults). Open when a film has music or a voiceover to cut to |
+| `principles/density-and-information-load.md` | Density & Information Load | The copy supplied is too long for the format |
+| `principles/consistency-across-a-series.md` | Consistency Across a Series | The deliverable is a series, not one piece |
+| `principles/cultural-reference-sensibility.md` | Cultural / Reference Sensibility | The brief names an era, movement or culture |
+| `principles/imperfection-and-authenticity.md` | Imperfection & Authenticity | The brief asks for a hand-made or glitch look |
+| `principles/negative-constraints.md` | Negative Constraints | Carried (Dealbreakers). Open when the user asks for something on that list |
+| `principles/product-ui-and-dashboards.md` | Product UI & Dashboards | Table: dashboard, internal tool, desktop app, phone app |
+| `principles/web-and-landing.md` | Web & Landing | Table: any web page |
+| `principles/social-and-glance-media.md` | Social & Glance Media | Table: social card |
+| `principles/decks-and-presentations.md` | Decks & Presentations | Table: deck |
+| `principles/email.md` | Email | Table: email |
+| `principles/mobile-app.md` | Mobile App | Table: phone app screen |
+| `principles/documents-and-long-reading.md` | Documents & Long Reading | Table: document, report, resume |
+| `principles/imagery-and-media-production.md` | Imagery & Media Production | Table: video, image prompts. Also when a page needs illustration |
+| `principles/identity-and-marks.md` | Identity & Marks | Table: logo, identity |
+| `principles/print-and-physical.md` | Print & Physical | Table: a poster, label or card that will be printed; packaging or stationery |
+| `principles/reasoning-and-psychology.md` | Reasoning and Psychology | No rule you read covers the case |
 <!-- principles:end -->
 
-`evidence.md` holds the coverage tracker and round log (his picks and reasoning), about 130 KB. Never load it whole: search it for the round ids a rule cites (each round is one line), and only to resolve ambiguity or quote him.
+## Workflow and default references
 
-## Workflow and default references (read when the trigger matches)
-
-| File | Read when |
+| File | Open when |
 |---|---|
-| `../scripts/lint.mjs`, `../scripts/review-video.mjs`, `../../../evals/` | Web output: run the no-model source scan before looking (`render-and-review.md`). Exported video: run the file check and look at its hold frames (`media-prompts.md`). Evals: a protocol and fixed briefs for testing whether the skill improves output; not loaded during design work |
-| `render-and-review.md` | Before every final pass on any visual: the R150-validated render loop, measurement, typography checks and “Looked at” note; its tool example and unasked format details remain defaults; the motion review (slow it down, step it, test touch on a device) |
-| `process-and-critique.md` | Starting any non-trivial task (ask vs decide, state the direction); the user asks for a critique, review or audit; before handing off finished work (scored review, self-review loop, review passes, system derivation); asked to add motion or to produce variants (sections 12 and 13) |
-| `ui-craft.md` | Any interactive UI: states (loading, empty, error, edge), worst-case content stress tests, focus and keyboard, targets, forms, control and card geometry, hover and touch behavior, drag and gesture feel, web on phones, accent and dark surfaces, multi-page consistency, UI motion and dropped frames, sample content and copy, laws of UX |
-| `formats.md` | Slide decks, dashboards, charts and data graphics, landing pages, docs, email, mobile and native screens, social cards, resumes and print, diagrams, design-system docs |
-| `media-prompts.md` | Writing prompts for image or video models; building timeline-based motion graphics; exporting MP4; negative-prompt lists; QA of generated media |
-| `scripts-and-direction.md` | Any non-Latin script, right-to-left layout, CJK, mixed-language or translated content, locale formats; before writing "left" or "right" in a spec |
-| `brand-and-registers.md` | A brand guide, `DESIGN.md` or "in the style of X" is supplied; no brand exists but the work is for a business; the brief is product UI, news, document, showcase or console (extra tonal registers) |
-| `decision-rationale.md` | A stated preference does not obviously fit the case, two rules seem to pull apart, or you must explain a decision: his reasons for each stated preference, its exceptions and links |
-| `validation-queue.md` | You are planning the next quiz round, or want to promote a `default` rule to validated |
+| `render-and-review.md` | Table: every build. The R150-validated render loop, measurement and typography checks |
+| `process-and-critique.md` | Table: critique. Also when the user asks for variants or for places to add motion |
+| `formats.md` | Table: flowcharts and diagrams, design-system docs, TV, watch, car and kiosk screens. Other format rules now sit at the foot of each deliverable's own file |
+| `media-prompts.md` | Table: a prompt for an image or video model |
+| `ui-craft.md` | You are writing working interface code with drag, gestures, custom controls or live data, or the screen shows AI answers or a chat ("AI surfaces" section). Search its headings and read those sections only |
+| `scripts-and-direction.md` | The copy is not Latin left to right, or will be translated |
+| `brand-and-registers.md` | A brand guide, `DESIGN.md` or named style was supplied |
+| `decision-rationale.md` | The user asks why, or two rules you read disagree. Search it by the decision |
+| `evidence.md` | Never open it (about 130 KB). When the user asks for his words or a round, search it as SKILL.md shows |
+| `validation-queue.md` | You are planning the next quiz round, or want to promote a `default` rule |
+| `../scripts/lint.mjs`, `../scripts/review-video.mjs` | Run, do not read. Web source: `render-and-review.md`. Exported video: `principles/motion.md` |
+| `../../../evals/` | Never during design work. It tests whether the skill improves output |
 
 ## Precedence in one line
 Protect the non-negotiables. Honor the brief and brand locks, flagging the smallest necessary departure. Apply the foundation within scope. Tone shapes what remains open. Use defaults only for gaps. See the specific conflicts in SKILL.md.
@@ -333,7 +344,7 @@ Protect the non-negotiables. Honor the brief and brand locks, flagging the small
 - **A hierarchy color must clearly read as a color.** Type color that sits so dark and desaturated that it nearly matches the neutral ink fails at its job, because the distinction disappears. Push the hue just far enough from the ink to be unmistakable, while keeping it restrained. `L1` · R035
 - **Restrained saturation for quiet subjects.** Between muted and mid: clearly colored, never loud. `L2 · quiet/premium` · R035 (bolder briefs not yet tested)
 - **Palette temperature follows the concept.** For neutral or institutional subjects, lead cool for trust with a warm accent on the promoted detail (R036). When the concept and imagery are themselves warm and inviting, such as food, gathering or hospitality, stay within one warm family: a warm lead with a related warm accent (R061). In every case, choose hues deliberately for their psychological associations and pull them from the imagery. The color-role rules still hold: one color per element, accent scarce, metadata neutral. `L2` · R036, R061
-- **Color is spent only where it means something.** In composed pieces, hue goes to the headline and the promoted detail, and nowhere else (interfaces: R158; status: R128; data: series hues). Metadata and other minor tiers stay in neutral gray. Don't extend the primary hue into tints and shades for lesser elements, and don't wash the ground in a pale tint of it. Coloring the metadata calls attention to things that don't need it. `L1` · R037
+- **Color is spent only where it means something.** In composed pieces, hue goes to the headline and the promoted detail, and nowhere else (interfaces: R158; status: R128; data: series hues). Metadata and other minor tiers stay in neutral gray. Don't extend the primary hue into tints and shades for lesser elements, and don't wash the ground in a pale tint of it. Coloring the metadata calls attention to things that don't need it. Web pages, tools and email work differently: there one hue family may tint the ground and carry a key block (last bullet of this file; R171, R172, R189). `L1` · R037
 - **Contrast is a floor, then a mood dial.** Accessible contrast is the hard minimum. Above it, contrast is an expressive tool: secondary text such as body and metadata can be dimmed toward the floor to set a quieter, moodier tone, on light or dark grounds alike. The headline and the promoted detail keep full strength. `L1` · R038
 - **Going dark means a colored field, not gray.** When a piece moves to a dark ground, the primary hue becomes the field: a deep version of the brand's cool color, not a neutral near-black. Type then flips to white, with the headline in white. Dark and light versions are separate color designs, not inversions. Color roles get reassigned for the dark ground rather than carried over unchanged. Whether to go dark depends on the imagery, for example a dim photograph. `L1` · R038, R039
 - **The accent stays scarce.** The warm accent works because it occupies a small area, the one promoted detail. Moving it onto the headline, a large mass, floods the piece with warmth and loses the contrast that made it work. Accent area stays small relative to the primary and neutral areas, on light or dark grounds. `L1` · R040
@@ -479,6 +490,23 @@ These recur across many rounds and override stylistic defaults:
 - **A ranked list's share bars go where the width allows: their own column on a desktop, a thin bar along each row on a phone.** On a desktop, rank, name, a bar column, the value and the share, with hairline rows; not a tint behind the row, which reads as a selected row (R184). At phone width a bar column squeezes the names, so the bar runs thin along the bottom of each row and the names keep their room (R190). *Why:* a separate column is the clearest to compare when there is room; on a narrow screen the names matter more. `L1` · R184, R190
 - **Label a chart event on the point, not in the margin.** Mark the point and set the short note beside it, clear of the line, in ink with the name in a heavier weight. No leader lines to a margin note. *Why:* the direct label is quicker to connect to the point; a leader line adds clutter. Agrees with direct end labels on series (R175). Held on a bar chart (R190). `L1` · R186, R190
 
+## Format defaults (`default`)
+
+These fill gaps the rounds did not test. Any validated rule above wins.
+
+- Allocate the page to the plot: a header (headline and one-line deck, at most about a third of the height), the plot taking the rest, the source and sample line at the foot. The poster rules (image first, golden section, image cap) do not apply. `L1` · default
+- Hue belongs to the data (R175 and R184 above decide which hues). The headline, labels and chrome are ink. Never set the headline in a series color, which claims the headline is about that series, and never reuse a series hue for other non-data text. `L1` · default
+- Two or more series are told apart by hue and a second cue (direct end labels preferred; line style or markers when lines cross or the piece may print in grayscale). `L1` · default
+- Conventional axes and a light grid. True minus signs, not hyphens. Extend the value axis one gridline past the data so no mark or label sits on the frame. Bars and filled areas start at zero; ticks use round steps. A zero line is visible when values cross zero. `L1` · default
+- When one finding drives the decision, state it in the headline and update it with the data. For several equally important findings, name the subject and state each result beside its evidence (R185). Decorate at most one storytelling point. `L1` · default
+- Honesty: label sample data as sample; never describe a source or method you were not given ("source not given"); a partial period is never plotted as a full one; a figure that appears in two places matches in both. `L1` · default
+- Offer a text summary of the finding and a way to view the numbers as a table, in addition to direct labels. `L1` · default
+- Compute label and annotation positions from the data in code: write one `scaleY(v)` (and one `scaleX`) and call it for every mark, gridline, tick and label, including the zero line. A label that looks nearby but sits at another coordinate misleads the reader. Check each against the series at the x-positions it spans, so no label lands on a line. `L1` · default
+- Compute every mark from the data against one shared baseline. Every datum is readable somewhere (axis plus grid satisfies it; do not add per-bar value labels by default). Prefer filled encoding over outline-only marks. In nested shapes, only one short KPI shares the center; other labels go to a legend. `L1` · default
+- Chart selection follows the message: trend = line over time; comparison = bars from a zero baseline; part-to-whole = a donut with a legend naming each part and its percentage, held up to seven parts (R175, R183); one headline metric = big number. Avoid dense pictograms. `L1` · default
+
+**Look at least twice:** the first look fixes layout; the second checks every label against the lines it sits near. **Check:** headline states a finding? Plot dominates the page? No label on a line? Series distinguishable in grayscale? Axis, units, source and sample label present?
+
 
 ---
 
@@ -509,6 +537,27 @@ These recur across many rounds and override stylistic defaults:
 - **Choose by whether a photograph aids the storytelling.** If a photo helps tell the story, use the image-beside-text layout; if not, use icon columns. `L1` · R132
 - **A presentation template includes image-left and image-right content layouts, and variations of them.** `L2 (deck)` · R132
 
+## Format defaults (`default`)
+
+These fill gaps the rounds did not test. Any validated rule above wins.
+
+- Choose the narrative skeleton from the purpose (decision, pitch, training, retrospective, case study), then cut to the content. Length follows talk time, not the amount of source material. `L1` · default
+- State the rhythm (one row per slide: layout and role) before building, and show it if you can ask the user. Otherwise state it as an assumption. `L1` · default
+- One idea per slide; a data slide may carry one to three key numbers beside its chart (R107). Unrelated numbers become separate slides. Titles are assertions, so the titles read in sequence tell the whole story. `L1` · default
+- When content overflows, split the slide. Never shrink the type to fit. Projection legibility is the floor: body text must read from the back of the room, so size type as a fraction of canvas height. `L1` · default
+- Choose each layout by the relationship in the content: one dominant figure = a giant number with one sentence; parallel items = short columns, each with one thin line icon tied to its meaning (validated R099, R132); never icons in circles, never icons on bullets; two-way comparison = split; sequence = a short timeline; section break = whitespace or a full-bleed image with the section name only. `L1` · default
+- Keep one frame across the deck: same margins, same title position, same footer band, same grid. Variety comes from layout, never from moving the frame. `L1` · default
+- Deck density is a dial, not a constant: place a deliberate low-density beat (full-bleed image, single number, empty field) near each third so the run does not flatten. `L1` · default
+- One pull-quote per deck, with a real attribution. The closing slide is decisive: the ask, the takeaway sentence, or a date. Not "thank you". `L1` · default
+- Present two audiences deliberately. Room view: large, sparse, one point, image-first. Speaker view or leave-behind: the same slide may carry notes or a denser companion, but the slide itself never becomes the document. If both are needed, make two artifacts rather than one compromised slide. `L1` · default
+- Screenshots in slides: crop the bottom only, never the top or sides, so the interface's start stays in frame. `L1` · default
+- Every real number has an understated source line. `L1` · default
+- Unverified proposal details (features, partners, policies) are labelled "proposed, to confirm" in the delivery note. `L1` · default
+
+**Avoid**
+- Centering every slide; gradient-wash title slides; an icon beside every bullet; corner blobs; abstract 3D filler. Each is already a dealbreaker or explicit-request-only. `L1` · default
+
+**Check:** read only the titles; does the story survive? Any slide with two ideas or shrunken type? Frame identical across slides? A real closing ask? Light and dark versions of every layout (R105)?
 
 
 ---
@@ -548,6 +597,32 @@ These recur across many rounds and override stylistic defaults:
 - **Put the most important content in the left, primary position; secondary information goes in the right rail.** The reader meets the person's name, role and experience first. `L1` · R135, R118
 - **A single column is fine for a very long resume where experience matters most.** Skills and education matter less there, so the rail can be dropped. `L2 (document)` · R135
 
+## Format defaults (`default`)
+
+These fill gaps the rounds did not test. Any validated rule above wins.
+
+### Docs and long-form reading pages
+- Reading comes first: flush left, ragged right, measure within his range, body leading moderate. Make the article column the widest thing; navigation and contents are quiet. `L1` · default
+- Layout for reference docs (not articles): quiet navigation rails are allowed, with sticky navigation at one side and an "on this page" list at the other that marks the current section; articles keep one column (R118). On narrow widths the contents list drops and navigation moves to a drawer. Every H2 and H3 has an anchor. Use logical (start/end) properties so the layout flips for right-to-left. `L1` · default
+- Declare the page type (tutorial, how-to, reference, concept, troubleshooting) and match tone to it. Title is the reader's question. One job per page. Sentence-case headings. `L1` · default
+- Short paragraphs; three or more parallel items become a list; code blocks are language-tagged, short, explained in prose, with a copy control. Callouts distinguish note from warning by label and rule, not by tinted boxes with icons. `L1` · default
+- Accent is spent on links, the active navigation item and at most one callout rule. Ordinary paragraph links keep color and underline at rest (R155); navigation marks only the active item. `L1` · default
+
+**Avoid**
+- Pressure words (easy, simple, just), recap openers, personified artifacts; vague quantifiers where a figure exists. · default
+
+**Check:** page type declared? Title a question? Contents list tracks scroll? Links underlined at rest?
+
+### Resumes, one-pagers and print documents
+- This is a composed page, not a dashboard. Warm off-white ground, one scarce accent, one warm undertone across all neutrals, hierarchy from size and weight within one family. `L2 (quiet/premium)` · default
+- Margins track formality: denser documents take tighter margins, formal ones more. One strict grid, flush left, a clear reading chain from name or title to the first fact. `L1` · default
+- Use opaque colors, not alpha, anything exported to PDF; embed or outline fonts; build at the physical page size. `L1` · default
+- One page means one page: cut, do not shrink. Dates and figures in tabular numerals. Every claim is a real one. `L1` · default
+
+**Avoid**
+- Simulated paper texture, italic emphasis, side-rail ornament (the R108 content rail is required), centered titles by default. · default
+
+**Check:** fits at legible size? Exports with colors intact? Accent under budget?
 
 
 ---
@@ -574,6 +649,20 @@ These recur across many rounds and override stylistic defaults:
 - **Peer secondary actions share one treatment.** If two secondary actions have the same importance in the content strategy, style them identically and keep them compact. `L2 (email)` · R131
 - **Don't stack a filled primary on a filled secondary of a different size.** Two filled buttons directly on top of each other at different sizes complicates the hierarchy; it isn't a real option. `L2 (email)` · R131
 
+## Format defaults (`default`)
+
+These fill gaps the rounds did not test. Any validated rule above wins.
+
+- A promotional blast can be glance media: one idea, one primary CTA, readable in about ten seconds. Newsletters, transactional and reference email may be dense (R077) and keep one reading chain. `L1` · default
+- About 600 to 680 px wide; content blocks on a grid that folds to one column (R116). The body is flush left, never centered paragraphs. It must still read at about 480 px, with type stepping down one size. `L1` · default
+- Build for clients, not browsers: table layout, inline styles, system or safe-stack fallbacks, no dependence on web fonts, shadows, gradients or script. Every image has alt text and a solid fallback color behind it, because many clients block images by default. The CTA is a real link styled as a button with its own background color, not an image. `L1` · default
+- Footer carries the sender address, unsubscribe and view-in-browser. Contrast is checked in both light and the client's forced dark mode; use opaque colors, not alpha. Add a real `prefers-color-scheme: dark` block with your own dark palette (and `[data-ogsc]` for Outlook); `color-scheme: light` alone does nothing. If you cannot test, say so. `L1` · default
+- For the first-screen image slot, use a solid fallback block sized to the intended image with descriptive alt text; set item lists in type only. A date or time already in the headline or preheader is not repeated as a separate promoted line; bind the last two words of headlines and time ranges with a non-breaking space. Repeated item titles in a list may use the text-optimized companion of the display face (R023). `L1` · default
+
+**Avoid**
+- Skewed or faux-italic accent words, pill CTAs, stylized gradient heroes (all dealbreakers). Two competing CTAs. · default
+
+**Check:** one primary objective and action? Are any secondary actions clearly subordinate? Survives images off and dark mode? Reads at the narrow width? Footer complete?
 
 
 ---
@@ -740,6 +829,19 @@ These recur across many rounds and override stylistic defaults:
 - **A modest visual control is fine in a dense list when the hit area still meets the platform minimum.** The compact option (about 28 px drawn) suits a list with many rows; extend the tappable area with padding so the target meets the guideline. In the round shown, the hit area equaled the drawn size and was below the 44-point guideline, so the real build must pad it. `L2 (native mobile)` · R120 (his gut pick; the numbers come from HIG/Material, so no further round is needed)
 - **Oversized controls are a mistake.** A large control eats screen space and looks clownish; being easy to hit is not a reason to enlarge the drawn control past need. `L2 (native mobile)` · R120
 
+## Format defaults (`default`)
+
+These fill gaps the rounds did not test. Any validated rule above wins.
+
+- Pick the platform mode first (iOS, Material, or a deliberately neutral cross-platform) and stay in it. Never one platform's chrome in the other's frame. `L1` · default
+- Platform fidelity versus brand: platform owns navigation structure, system chrome, gestures, sheets and control behavior; brand owns color, type, imagery and tone. Where they collide, behavior follows the platform and appearance follows the brand. `L1` · default
+- Honor safe areas: status bar, home indicator, notch, gesture edges. Critical controls stay out of them. Reference floors: about 44 pt touch targets on iOS, about 48 dp on Material. `L1` · default
+- One screen, one job. Drill-downs stack, secondary tasks use sheets, local switching uses segmented controls. Do not overload the navigation bar. `L1` · default
+- First screen: one focal point, short copy, one next action. A website hero inside a phone frame fails. Onboarding screens differ in composition, not three identical slides. `L1` · default
+- When text feels small, cut or split to another screen rather than shrink. Prefer fewer containers over box-in-box. Hover effects only where hover exists. `L1` · default
+- A phone-sized mockup uses one persistent, correct device frame that supports the screen. Controls work; no designer panels or demo badges inside the product. `L1` · default
+
+**Check:** platform coherent? Safe areas clear? Targets above floor? One job per screen?
 
 
 ---
@@ -782,6 +884,32 @@ These recur across many rounds and override stylistic defaults:
 - **Keep tempo steady.** Every transition in a sequence moves at the same pace. Accelerations and deliberate tempo shifts are unnecessary complication, unless the motion is synchronized to music, in which case the music sets the tempo. `L1` · R052
 - **Smooth, but brisk.** The character is soft, eased motion without the slow drift: gentle curves with a confident, moderate pace. Snappy, hard-stopping motion feels abrupt, and long, floating motion takes too long. No physics bounce or spring overshoot by default. `L1` · R041 (default character; tone presets may shift pace)
 
+## Format defaults (`default`)
+
+These fill gaps the rounds did not test. Any validated rule above wins.
+
+### Motion-graphic builds (HTML, CSS, timeline libraries, frame renderers)
+- **Build the resolved frame first,** with ordinary layout flow and padding, then tween from the entry position to rest. Collisions and near-tangents only appear once the end state exists. `L1` · default
+- **Timeline in reading order:** label, image, headline, subhead, body, details. What moves first reads as most important; the headline enters as one unit, never word by word. `L1` · default
+- **Ease-out entrances, no overshoot.** Decelerating curve, responsive start, soft landing, for entrances and for slow push-ins (eased at both ends). No spring, elastic or back easing; a physics-feel library is set critically damped. Playful tone may relax this per his validated rule. `L1` · default · cf. R041, R048
+- **Duration by role.** Brisk for professional and energetic work, slower for luxury; exits faster than entrances; one tempo across the piece; stagger small enough that a group reads as one build. UI duration tiers (instant feedback, about 150 ms state change, up to about 500 ms cross-screen) are for product UI only, not staged video. `L1` · default
+- **Hold lengths come from the copy.** Every element is at full contrast before its hold starts and stays for the frame's whole text. If it drags, cut copy or split the frame; never shorten the hold. `L1` · non-negotiable (his R046)
+- **No dead zones:** about a second or more with nothing alive gets a slow eased push-in or breathing ambient movement, not decoration. `L1` · default
+- **Exits hand off or do not exist.** No exit tween before a transition; the transition is the exit, with outgoing content fully visible at its start, traveling the same direction as the incoming build. No dips to black between every scene; only the last frame fades; a standalone piece builds once and stays. `L1` · default · cf. R045, R050
+- **Few simultaneous movers;** each segment has one narrative job and the hook comes early. `L1` · default
+- **Video legibility:** headline far above body; body and data labels readable on a phone-size preview; horizontal frames keep safe-area padding, vertical frames clear the platform UI bands. `L1` · default
+- **Dark fields:** solid colored field; any gradient subtle and tonal to avoid banding; no radial glows. `L1` · default
+- **Deterministic timelines:** no random or clock-driven values; synchronous, finite builds so renders repeat frame for frame. Never pass code-driven motion off as footage. `L1` · default
+
+**Story and sequence (STY-01 defaults).** Before planning shots, write the one thing the viewer should understand or want by the end. Every beat either reveals something or builds toward that; the ending resolves it (end card, R122). Meaning test for each shot: cover the headline and ask what in the frame still ties it to this product; if only the color or the logo does, the shot is decoration. `L1` · default (idea prompted by cth9191/motion-design, 2026-11 field review)
+
+### Export and MP4 checks
+- Run `node scripts/review-video.mjs --fps N --size WxH --duration S --audio required|none --text x,y,w,h:#hex --frames NEW_DIR <file>` on the export. It verifies the spec and a clean decode, flags black frames, dips to black at most cuts, more than three flashes a second, a hot audio peak, and text contrast against the background the letters touch on every sampled frame, so a bright shape passing behind a few letters counts (give one `--text` per text element, with `@start-end` for its hold). Accessibility findings hold to WCAG AA: contrast must stay under the floor for 0.2 s to fail, and flashing follows the Level A three-flash rule. It writes the first, middle and last frame of every hold (between cuts, or each `--text` window when the film hands off with motion) plus a contact sheet: look at those, then watch at speed. Record each hit in the delivery note as real or intended. `L1` · default
+- Sample, do not eyeball one frame: measure contrast against the rendered background and inspect collisions and near-tangents at the first frame of each hold, mid-hold, and the frame before each exit. `L1` · default
+- Confirm in the exported file, not the preview, that every text element is resolved and readable for its full hold. `L1` · non-negotiable (his R046)
+- Probe the file: aspect, resolution, frame rate matching the timeline, duration, audio present or intentionally absent, widely playable codec and pixel format. `L1` · default
+- Scrub transitions for black flashes, duplicate frames, overlapping text. Reference floor: nothing flashes more than three times per second. `L1` · default
+- Web embeds get a reduced-motion or static fallback; motion is never the only carrier of meaning. `L1` · default
 
 
 ---
@@ -872,6 +1000,11 @@ These recur across many rounds and override stylistic defaults:
 - **The front may carry the logo mark alone as a small brand cue.** Since the full logo is always on the back, a quiet mark on the front reinforces the brand without competing with the details. `L2 (stationery)` · R140 (partial: suggested, not shown; keep the lockup rule R139 on the back)
 - **Start from the purpose of the piece.** Decide what the piece is for before deciding its layout; the content strategy sets which information leads. `L1` · R140, R112, R138
 
+## Format defaults (`default`)
+
+These fill gaps the rounds did not test. Any validated rule above wins.
+
+- Print: build at physical size with bleed, keep essentials a safe distance inside the trim, and size type for viewing distance. Reference floor: bleed about 3 to 5 mm; key content about 5 mm inside trim. `L1` · default
 
 
 ---
@@ -940,7 +1073,31 @@ These recur across many rounds and override stylistic defaults:
 - **A motion pass lists what it rejected, and why, beside what it proposes.** Keep the proposals short and ranked by how much they help; give each rejected idea one line naming the reason (used constantly, a readout being acted on, delays reading). *Why:* seeing what was rejected shows the pass was careful, so the proposals earn more trust; the rejections teach the reasoning so he can apply it himself; and they stop the same motion being suggested again later. *Not ticked:* rejected ideas are noise; a shorter report is easier to act on; rejections only on request. *No flip condition given.* `L1` · R164
 - **A failed non-negotiable blocks the piece, whatever its score, and the review says so first.** A high score is reported but overridden; the blocker is named at the top and must be fixed before re-review. *Why:* some failures stop a piece being usable whatever else is good; a high score can hide a serious problem; calling it blocked makes sure it gets fixed first. *Not ticked:* the score already reflects it; "blocked" is too harsh; only accessibility failures should block. `L1` · R169
 
+## Format defaults (`default`)
 
+These fill gaps the rounds did not test. Any validated rule above wins.
+
+### Dashboards and data-dense UI
+- Treat it as reference media: dense by design, organized by the same hierarchy. Region order: KPI row, one primary chart, one secondary chart or table. Each region answers one question. `L1` structure; `L2 (utility)` density · default
+- A KPI tile is a label, one figure, its change against the prior period (arrow and sign, never color alone), and a small trend line over recent periods. Lead with the figure, support with the label. `L1` · R175 (one round)
+- Figures that stack in columns or sit in rows use tabular numerals so values do not jitter. A single number inside a sentence stays proportional. If the face lacks tabular figures, change the face for the numeric tier. `L1` · default
+- Chart titles state the finding, with a source line beneath. `L1` · default
+- Filtering: filters show their current state, the result count updates, and view state (filters, tab) lives in the address so a view can be shared. Last good values stay on screen when a fetch fails; sample data is labeled as sample; freshness is shown. `L1` · default
+- Internal tools and dashboards sit outside the funnel: state the job, the decision it supports and how often it is checked, then find the one comparison the user checks the screen for (pace against target, against last period) and build the primary region around it. Chart titles state that finding. `L1` · default
+- Do not fix region heights or scroll inside a card; let content set the height, or show "View all n" so no row is silently cut. A partial current period is never plotted as a full one. `L1` · default
+- Structure: each key metric is its own card and each section sits in a container on a lightly tinted page; rows inside a section are separated by hairlines, never boxed one by one (R173, R174, R088). Accent on named events only: primary action, selected item, progress, the one key number, active section label, links (R158). Names and values are specific and plausible, never "Metric A". `L1` · default
+- A change is colored by what it means, not by its direction. Where lower is better (cost, churn, errors), a rise is the warning color; a volume with no good direction stays neutral. When the comparison base is tiny, show the earlier value in words ("was 1") rather than a dramatic percentage. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
+- A period that has not finished is compared neutrally (no good or bad color) and drawn dashed in the chart until it closes. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
+- A stat card's trend line covers the same window as the main chart, so the cards and the chart tell one story. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
+- Missing data is never shown as zero. Use a dash for an unknown value, an outlined empty cell in a grid, and a setup step (not an all-clear) for an account with no data yet. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
+- The previous period, when shown, is a quiet gray or dashed line behind the current one; every headline figure states its one baseline. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
+- Date range: one control shows the active range in words, with steps to the previous and next period; presets come first and a calendar sits behind "Custom"; the calendar keeps a fixed height and its Apply button states the span chosen. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
+- A ranked breakdown (top products, top cafés) is a hairline list of rank, name, share bar, value and share (R184); a row can filter the dashboard; "View all" opens the full list with search. Not a tint behind the row (it reads as selected). At phone width the bar runs thin along the bottom of each row so the names keep their room (R190). `L1` · R184, R190 (list form adapted from abdiraimov-otabek/dashboard-design-skill)
+
+**Avoid**
+- Hero images, oversized headlines or marketing copy inside a data tool; row striping; per-chart decoration; color as the only status signal (pair with text or shape). Status chips are fine; pill buttons are not. · default
+
+**Check:** can the one question per region be answered in seconds? Numbers aligned? Do x-axis labels sit under their bars (R154)? Every chart has axes, units and a finding title? Accent count within budget? Freshness and sample labels present?
 
 
 ---
@@ -1130,6 +1287,15 @@ When two rules clash, state the ranking in this form. Each was confirmed as writ
 - **Keep the text block compact in height.** A short, wide block in the lower third works; a tall narrow column eats the frame and looks forced. `L2 (social)` · R134
 - **Don't contort the text around the image.** Hugging the layout to the picture's shapes tries too hard, and it can make the wrong feature the focal point. A clean horizontal block is more artful. `L1` · R134
 
+## Format defaults (`default`)
+
+These fill gaps the rounds did not test. Any validated rule above wins.
+
+- Judge at thumbnail size and at half scale: the main message must survive both. The cover carries the whole click decision. `L1` · default
+- Re-compose for each channel and size: reset hierarchy, line breaks and crop, never scale. Keep essentials inside the central safe area and clear of the channel's own interface overlays. Variants differ in composition or message, not color alone. `L1` · default
+- Keep his image-first chain and golden proportions; only the safe-area and thumbnail tests are added. One verb-led action at most, and text share stays modest on paid placements. `L1` · default
+
+**Check:** message legible as a thumbnail? Each size re-laid out? Nothing under platform overlays?
 
 
 ---
@@ -1261,6 +1427,29 @@ When two rules clash, state the ranking in this form. Each was confirmed as writ
 - **A pricing or decision page earns an extra section only by helping the decision.** Between the offer and the detail, place a tool that answers the visitor's real question (a team-size cost estimator), or nothing. Never decoration unrelated to the page's job, such as a product mock on a pricing page. *Why:* the estimator "makes a lot of sense and adds value"; the mock "has nothing to do with pricing"; leaving the space out is "a nice fallback". `L1` · R172 (one round)
 - **Show the real business; use generic stock only as a stand-in until a real photo exists.** A hero or about section uses a documentary photograph of the actual place, people and work (unposed, real light, real working mess). Not a stock photo of a smiling office team, and a photo over a type-only hero when a real one exists. *Why:* generic stock says nothing about this business; the real place and people build trust; a photo makes the page warmer than type alone. *Before a real photo exists:* a page going live uses a generic stock photo of the subject as a stand-in, listed as to be replaced, over a type-led hero or a marked placeholder; some photo is warmer than none, and a placeholder on a live page looks unfinished (R187). `L1` · R181, R187
 
+## Format defaults (`default`)
+
+These fill gaps the rounds did not test. Any validated rule above wins.
+
+- Hero fits the first view with the primary action visible. Stack is capped: optional label, headline, one supporting sentence, one primary action plus at most one secondary. Proof (logos, stats, avatars) moves to the next section. A headline that wraps past two lines is a size problem, not a copy problem. `L1` · default
+- Whatever hero type is chosen, text stays flush left and the reading chain holds. `L1` · default
+- Open with the most characteristic thing in the subject's world: a headline, a photograph, or a live demo or interactive moment (an estimator, a configurator) when that answers the visitor's question faster (R172 direction). A big number with a small label and supporting stats is a default treatment; use it only when it is truly the strongest opening. `L1` · default (adapted from anthropics/skills frontend-design)
+- Section rhythm: hero, proof, how it works, depth, decision, close is a starting order, not a template; the brief sets the sections (R112). Vary section layout so the same split never repeats more than twice in a row, and alternate image and type-led sections. Do not vary by inventing bento or card mosaics. `L1` · default
+- Proof is concrete: a real figure with its source, a named quote, a product screenshot. Realistic stand-ins follow the proof rule above (R112, R171). `L1` · default
+- One CTA label per intent across nav, hero and footer. Labels are specific and fit one line. Closing section repeats the primary action once. `L1` · default
+- One theme per page. A dark band in a light page reads as a paste accident unless it is a single deliberate switch. One accent used consistently; one radius logic. `L1` · default
+- Responsive means reorganizing the layout for the width, not scaling it. No horizontal scroll at the narrow end. `L1` · default
+- Each section's lead image should clearly dominate its section. Pricing plans are not equal items, so the even-grid rule (R157) does not cover them: R110 applies, with one recommended plan emphasized. `L1` · default (the pricing boundary was not re-tested)
+- One focal point per screen: the lead element is plainly dominant over the runner-up, and the first view holds a handful of meaning units (headline, support line, action, one visual), not a collage. Keep motion to a minimum so independent movements do not compete. No numeric thresholds: judge dominance by eye and the render (his stated answer, not yet a comparison round). `L1` · default
+- Whitespace is spent in chunks. Keep at least one generous pause between sections (a large block with nothing in it) and a small set of section gaps rather than many near-identical ones; if every gap is the same step, the page has no rhythm, and if there are a dozen different gaps, no logic. Where a reading pause follows a pinned or scrolling moment, put something to read in it. `L1` · default
+- Wide screens: on content pages (marketing, reading, landing), center a capped content column by default (his stated answer, not yet a comparison round). Dashboards and app screens are exempt: they may fill the width or add columns, and still cap line length for text. The column container is centered; the text inside stays flush left, so this is not the "centered layout" on the explicit-request list. On content pages, left-anchored columns are a departure to state and justify. Never stretch text or controls edge to edge, and keep buttons from growing to full grid width. Full-bleed is for backgrounds; controls and body stay in the content well. `L1` · default
+- Before building a page that leans on scroll choreography, write a one-line note per section: what shows with no input, what remains on touch, how the keyboard reaches it, and what is read in the first five seconds. If any section needs hover or dragging to reveal content, rework it. `L1` · default
+
+**Avoid**
+- Section numbers or "Step 01" labels where the content is not a sequence (R130), scroll cues, decorative status dots, tag overlays on photos, keyword strips under the hero. Navigational eyebrows only where wayfinding needs them (R097, R130). · default
+- Left headline with a floating right paragraph and nothing visual beside it. · default
+
+**Check:** value and action clear in the first view? Layout families varied? Every proof item real? Same CTA wording everywhere?
 
 
 ---
@@ -1268,7 +1457,7 @@ When two rules clash, state the ranking in this form. Each was confirmed as writ
 <!-- file: references/brand-and-registers.md -->
 # Brand Files (L3) and Extra Registers
 > **Status: default guidance. Not yet validated by Anthony's comparison rounds.** Follow these as defaults for surfaces his validated rules (`principles/*.md`, SKILL.md) don't cover. Wherever they conflict with a validated rule, a dealbreaker, or a non-negotiable, the validated rule wins.
-> **Read when:** a brand guide, design-system file or `DESIGN.md` is supplied or named; the user says "in the style of <brand>"; no brand exists but the work is for a business; the brief is a product UI, news page, document, product showcase or dashboard (none fit the five existing registers); the user asks for a style that is on the explicit-request-only list.
+> **Read when:** a brand guide, design-system file or `DESIGN.md` is supplied; or the user names a style ("in the style of <brand>", or one on the explicit-request-only list). A business with no brand file does not need this file: the register table in SKILL.md is enough.
 
 ## A. Ingesting a brand file as L3
 
@@ -1366,7 +1555,7 @@ Excluded: a single-weight lock, italic-serif emphasis, paper-noise overlay, deco
 
 <!-- file: references/decision-rationale.md -->
 # Decision Rationale (the why behind stated preferences)
-> **Read when** a choice is hard to explain, two treatments could work, or the nearest example differs from your brief. Search by the decision at stake. The comparisons below are teaching examples (`default`). The cited rounds support the underlying choices. The situations, checks and suggested wording are applications.
+> **Read when** the user asks why, or two rules you have already read disagree. Search by the decision at stake. The comparisons below are teaching examples (`default`). The cited rounds support the underlying choices. The situations, checks and suggested wording are applications.
 
 ## How to use a reason
 
@@ -1426,7 +1615,7 @@ These combine direct answers, later comparisons and attributed field notes. Pref
 - **Not chosen as reasons:** "nothing hidden" was offered and not selected, so do not argue for the grid on that ground alone.
 - **Confirmed R157 (comparison round):** an even grid beat one-large-five-small and a reel for six equal items. Reasons ticked: equal items must be compared, which needs all visible; one large implies a ranking that is not true; a reel leaves most items unseen and stepping costs effort; an even grid is calm and orderly. Not ticked: one large gives an entry point and rhythm; a reel is fine when there are too many to fit. Note that hiding items in a reel counted *against* the reel, so "nothing hidden" is now a supporting reason for not using reels, though not for choosing a grid on its own.
 - **What separates this node from `hero-image-test`:** whether one element outranks the others. The evidence photo or true hero leads; items with no ranking stay equal.
-- **Links:** `formats.md` landing; R110; psychology: similarity, choice overload (a grid of unequal items would fail the fairness reason).
+- **Links:** `principles/web-and-landing.md`; R110; psychology: similarity, choice overload (a grid of unequal items would fail the fairness reason).
 
 ## Node: interface-type-follows-brand
 - **Decision (revised R166):** interface typefaces follow the brand file and the product's tone; a display face or second face for headings is welcome when they support it; with no brand and a neutral tone, one sans with clear weight steps so headings scan. Previously: no display face on product screens unprompted.
@@ -1608,7 +1797,7 @@ These combine direct answers, later comparisons and attributed field notes. Pref
 - **Because:** immersion and first impression; picture superiority (images register faster and are remembered better); an image that can be removed without loss is filler.
 - **Not chosen as a reason:** "image first" as a stand-alone reason was offered and not selected.
 - **Confirmed R157 (comparison round):** when the work is the evidence, a dominant photo beat a small inset. Reasons ticked: a small picture cannot do the job of proof; a photo the first screen does not need is not earning its space. Reasons offered and not ticked: one dominant image as the single landing place; a weak photo is worse large; the space cost. No flip condition given.
-- **Links:** R096; R133; `formats.md` landing; `principles/web-and-landing.md`; psychology: picture superiority.
+- **Links:** R096; R133; `principles/web-and-landing.md`; psychology: picture superiority.
 
 ## Node: self-sameness-test
 - **Decision:** before showing any non-trivial piece, name the part that would appear unchanged for a very different brief, change it, and report the change.
@@ -1819,177 +2008,9 @@ These defaults came from comparing other design-guidance projects and were not p
 ---
 
 <!-- file: references/formats.md -->
-# Deliverable Formats
-> **Status: mixed.** R152 and R154 validated the rules cited below; other format guidance remains `default`. Follow defaults where validated rules do not cover the task. Wherever a default conflicts with a validated rule, dealbreaker, or non-negotiable, the validated rule wins.
-> **Read when:** the deliverable is a slide deck, dashboard, landing or marketing page, docs or long-form page, email, mobile or native screen, social card or poster set, resume, one-pager or print document, flowchart or diagram, or component documentation, **or a chart or data graphic**. Also read the closing checklist before showing any of them.
-
-Shared ground: the composition, type, color and motion rules in SKILL.md apply to every format. This file adds only what the format changes. For states, focus, forms, UI motion and accessibility, see `ui-craft.md`. For process, critique and verdicts, see `process-and-critique.md`. Do not restate them per format.
-
-## Slide decks
-**Must have**
-- Choose the narrative skeleton from the purpose (decision, pitch, training, retrospective, case study), then cut to the content. Length follows talk time, not the amount of source material. `L1` · default
-- Slide copy follows the slide's job: one large statement for dividers; for content slides use short columns with sub-headings each topped by a conceptually connected line icon (plain columns without icons are boring), or a bullet list beside an image that helps communicate the message; templates always include image-left and image-right content layouts. See `principles/decks-and-presentations.md` (R099).
-- Title slides are immersive: a full-bleed image with the title over it (away from the focal point, scrim-secured), or a half-photo split; type-only on a deep brand color is a divider; a photo band over type only for a branding reason. See `principles/decks-and-presentations.md` (R123).
-- State the rhythm (one row per slide: layout and role) before building, and show it if you can ask the user. Otherwise state it as an assumption. `L1` · default
-- One idea per slide; a data slide may carry one to three key numbers beside its chart (R107). Unrelated numbers become separate slides. Titles are assertions, so the titles read in sequence tell the whole story. `L1` · default
-- When content overflows, split the slide. Never shrink the type to fit. Projection legibility is the floor: body text must read from the back of the room, so size type as a fraction of canvas height. `L1` · default
-- Choose each layout by the relationship in the content: one dominant figure = a giant number with one sentence; parallel items = short columns, each with one thin line icon tied to its meaning (validated R099, R132); never icons in circles, never icons on bullets; two-way comparison = split; sequence = a short timeline; section break = whitespace or a full-bleed image with the section name only. `L1` · default
-- Keep one frame across the deck: same margins, same title position, same footer band, same grid. Variety comes from layout, never from moving the frame. Fits his series rule (`principles/consistency-across-a-series.md`). `L1` · default
-- Deck density is a dial, not a constant: place a deliberate low-density beat (full-bleed image, single number, empty field) near each third so the run does not flatten. `L1` · default
-- One pull-quote per deck, with a real attribution. The closing slide is decisive: the ask, the takeaway sentence, or a date. Not "thank you". `L1` · default
-- Present two audiences deliberately. Room view: large, sparse, one point, image-first. Speaker view or leave-behind: the same slide may carry notes or a denser companion, but the slide itself never becomes the document. If both are needed, make two artifacts rather than one compromised slide. `L1` · default
-- Screenshots in slides: crop the bottom only, never the top or sides, so the interface's start stays in frame. `L1` · default
-
-**Avoid**
-- Centering every slide; gradient-wash title slides; an icon beside every bullet; corner blobs; abstract 3D filler. Each is already a dealbreaker or explicit-request-only. `L1` · default
-- Missing deck data: ask the user for the figure or source when they can answer; otherwise use a realistic value in the slide's data position and list it under "Invented, confirm before shipping". Never replace the content with a sentence about the gap. Every real number has an understated source line. `L1` · R171
-- Unverified proposal details (features, partners, policies) are labelled "proposed, to confirm" in the delivery note. `L1` · default
-- With no photograph supplied, do not reserve half a title slide for an empty photo box: use type on a deep field or a meaningful tonal stand-in. Choose by the brief. `L1` · R154
-
-**Ground per slide (validated, R105):** build every slide layout in both a light and a dark version. Use dark for divider slides and light for content slides, or the reverse, to break up the deck visually; a 100% light or 100% dark theme is equally fine. Template work always ships both versions of every layout. Do not default to one dark: the brand dictates deck colors, so draw dark grounds from darker brand colors (R106); with no brand, derive the dark from the primary hue (R038).
-
-**Check:** read only the titles; does the story survive? Any slide with two ideas or shrunken type? Frame identical across slides? A real closing ask?
-
-## Dashboards and data-dense UI
-**Must have**
-- Treat it as reference media: dense by design, organized by the same hierarchy. Region order: KPI row, one primary chart, one secondary chart or table. Each region answers one question. `L1` structure; `L2 (utility)` density · default
-- A KPI tile is a label, one figure, its change against the prior period (arrow and sign, never color alone), and a small trend line over recent periods. Lead with the figure, support with the label (optical-centering rule from `principles/data-information-design.md` applies). `L1` · R175 (one round)
-- Figures that stack in columns or sit in rows use tabular numerals so values do not jitter. A single number inside a sentence stays proportional. If the face lacks tabular figures, change the face for the numeric tier. `L1` · default
-- Reuse his data rules by reference: conventional axis, light grid, labeled categories, decorate one storytelling point only (`principles/data-information-design.md`). Chart titles state the finding, with a source line beneath. `L1` · default
-- Data slide default: chart beside one to three key numbers that call out the point (storytelling first); a chart alone only when the slide just showcases data with no single point. See `principles/decks-and-presentations.md` (R107).
-- Compute every mark from the data against one shared baseline. Every datum is readable somewhere (axis plus grid satisfies it; do not add per-bar value labels by default). Prefer filled encoding over outline-only marks. In nested shapes, only one short KPI shares the center; other labels go to a legend. `L1` · default
-- Chart selection follows the message: trend = line over time; comparison = bars from a zero baseline; part-to-whole = a donut with a legend naming each part and its percentage, held up to seven parts (R175, R183); one headline metric = big number. Avoid dense pictograms. `L1` · default
-- Changing a filter or date range swaps figures, cards and charts for the skeleton until the latest request lands; the control shows the new choice at once (R184, one round). An automatic refresh updates in place instead (R183).
-- Filtering: filters show their current state, the result count updates, and view state (filters, tab) lives in the address so a view can be shared. Last good values stay on screen when a fetch fails; sample data is labeled as sample; freshness is shown. `L1` · default
-- Internal tools and dashboards sit outside the funnel: state the job, the decision it supports and how often it is checked, then find the one comparison the user checks the screen for (pace against target, against last period) and build the primary region around it. Chart titles state that finding. `L1` · default
-- Do not fix region heights or scroll inside a card; let content set the height, or show "View all n" so no row is silently cut. A partial current period is never plotted as a full one. `L1` · default
-- Structure: each key metric is its own card and each section sits in a container on a lightly tinted page; rows inside a section are separated by hairlines, never boxed one by one (R173, R174, R088). Accent on named events only: primary action, selected item, progress, the one key number, active section label, links (R158). Names and values are specific and plausible, never "Metric A". `L1` · default
-
-- A change is colored by what it means, not by its direction. Where lower is better (cost, churn, errors), a rise is the warning color; a volume with no good direction stays neutral. When the comparison base is tiny, show the earlier value in words ("was 1") rather than a dramatic percentage. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
-- A period that has not finished is compared neutrally (no good or bad color) and drawn dashed in the chart until it closes. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
-- A stat card's trend line covers the same window as the main chart, so the cards and the chart tell one story. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
-- Missing data is never shown as zero. Use a dash for an unknown value, an outlined empty cell in a grid, and a setup step (not an all-clear) for an account with no data yet. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
-- The previous period, when shown, is a quiet gray or dashed line behind the current one; every headline figure states its one baseline. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
-- Date range: one control shows the active range in words, with steps to the previous and next period; presets come first and a calendar sits behind "Custom"; the calendar keeps a fixed height and its Apply button states the span chosen. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
-- A ranked breakdown (top products, top cafés) is a hairline list of rank, name, a share bar in its own column, the value and the share; a row can filter the dashboard; "View all" opens the full list with search. Not a tint behind the row (it reads as selected). At phone width the bar runs thin along the bottom of each row so the names keep their room (R190). `L1` · R184, R190 (list form adapted from abdiraimov-otabek/dashboard-design-skill)
-
-**Avoid**
-- Hero images, oversized headlines or marketing copy inside a data tool; row striping; per-chart decoration; color as the only status signal (pair with text or shape; see `ui-craft.md`). Status chips are fine; pill buttons are not. · default
-
-**Check:** can the one question per region be answered in seconds? Numbers aligned? Do x-axis labels sit under their bars (R154)? Every chart has axes, units and a finding title? Accent count within budget?
-
-## Landing and marketing pages
-**Must have**
-- Hero fits the first view with the primary action visible. Stack is capped: optional label, headline, one supporting sentence, one primary action plus at most one secondary. Proof (logos, stats, avatars) moves to the next section. A headline that wraps past two lines is a size problem, not a copy problem. `L1` · default
-- Hero composition follows the application, not a house layout: photo-led (start with the full-bleed photo and scrim text for landing and home pages; a laid-over paper panel for secondary pages or busy photos; a half split as the third), band-over-text for editorial, or type-led with an inset photo. See `principles/web-and-landing.md` (R096).
-- Whatever hero type is chosen (line above), text stays flush left and the reading chain holds. `L1` · default
-- Open with the most characteristic thing in the subject's world: a headline, a photograph, or a live demo or interactive moment (an estimator, a configurator) when that answers the visitor's question faster (R172 direction). A big number with a small label and supporting stats is a default treatment; use it only when it is truly the strongest opening. `L1` · default (adapted from anthropics/skills frontend-design)
-- Section rhythm: hero, proof, how it works, depth, decision, close. Vary section layout so the same split never repeats more than twice in a row, and alternate image and type-led sections. Do not vary by inventing bento or card mosaics. `L1` · default
-- Ground rhythm down a web page: alternate sections between the base ground and a slightly darker tint; use a dark band only for the one section carrying the most important message; never one flat ground with hairlines. See `principles/web-and-landing.md` (R104).
-- Proof is concrete: a real figure with its source, a named quote, a product screenshot. Never fabricated logos or numbers. `L1` · default
-- One CTA label per intent across nav, hero and footer. Labels are specific and fit one line. Closing section repeats the primary action once. `L1` · default
-- One theme per page. A dark band in a light page reads as a paste accident unless it is a single deliberate switch. One accent used consistently; one radius logic. `L1` · default
-- Responsive means reorganizing the layout for the width, not scaling it. No horizontal scroll at the narrow end. `L1` · default
-- The main image earns its size (R157: when the work is the evidence, a dominant photo beats a small inset; reasons: a small picture cannot do the job of proof, and a photo the first screen does not need is not earning its space). The test applies to image-led heroes only (full-bleed or half split); a type-led hero with an inset photo (R096) is exempt. Test: delete the hero image; if the first screen still looks complete, the image was too small or too weak to matter. Each section's lead image should clearly dominate its section. This is about the lead image of a section. A set of equal items (a gallery, a feature list, a row of logos) is shown as an even grid with every item visible at once, so nothing is hidden and items compare easily; do not hide items in a sequence or reel to avoid a grid. Pricing plans are not equal items: R110 still applies, with one recommended plan emphasized. Validated in R157 for the evidence-photo hero and for six equal items (an even grid beat one-large and a reel; reasons: equal items must be compared, one large implies a false ranking, a reel hides most items and costs effort). The type-led exemption and the pricing boundary were not re-tested. `L1` · R157
-- One focal point per screen: the lead element is plainly dominant over the runner-up, and the first view holds a handful of meaning units (headline, support line, action, one visual), not a collage. Keep motion to a minimum so independent movements do not compete. No numeric thresholds: judge dominance by eye and the render (his stated answer, not yet a comparison round). `L1` · default
-- Whitespace is spent in chunks. Keep at least one generous pause between sections (a large block with nothing in it) and a small set of section gaps rather than many near-identical ones; if every gap is the same step, the page has no rhythm, and if there are a dozen different gaps, no logic. Where a reading pause follows a pinned or scrolling moment, put something to read in it. `L1` · default
-- Wide screens: on content pages (marketing, reading, landing), center a capped content column by default (his stated answer, not yet a comparison round). Dashboards and app screens are exempt: they may fill the width or add columns, and still cap line length for text. The column container is centered; the text inside stays flush left, so this is not the "centered layout" on the explicit-request list. On content pages, left-anchored columns are a departure to state and justify. Never stretch text or controls edge to edge, and keep buttons from growing to full grid width. Full-bleed is for backgrounds; controls and body stay in the content well. `L1` · default
-- Before building a page that leans on scroll choreography, write a one-line note per section: what shows with no input, what remains on touch, how the keyboard reaches it, and what is read in the first five seconds. If any section needs hover or dragging to reveal content, rework it. `L1` · default
-
-**Avoid**
-- Section numbers or "Step 01" labels where the content is not a sequence (R130), scroll cues, decorative status dots, tag overlays on photos, keyword strips under the hero. Navigational eyebrows only where wayfinding needs them (R097, R130). · default
-- Left headline with a floating right paragraph and nothing visual beside it. · default
-
-**Check:** value and action clear in the first view? Layout families varied? Every proof item real? Same CTA wording everywhere?
-
-## Charts and data graphics
-**Must have**
-- Allocate the page to the plot: a header (headline and one-line deck, at most about a third of the height), the plot taking the rest, the source and sample line at the foot. The poster rules (image first, golden section, image cap) do not apply. `L1` · default
-- Hue belongs to the data. Each series owns a distinct hue, not shades of one, when the chart is read across many points (R175); a short chart that names every series at both ends and makes one point grays the rest and highlights one (R184); the headline, labels and chrome are ink. Never set the headline in a series color, which claims the headline is about that series. `L1` · default
-- Two or more series are told apart by hue and a second cue (direct end labels preferred; line style or markers when lines cross or the piece may print in grayscale). `L1` · default
-- Conventional axes and a light grid. True minus signs, not hyphens. Extend the value axis one gridline past the data so no mark or label sits on the frame. Bars and filled areas start at zero; ticks use round steps. A zero line is visible when values cross zero. `L1` · default
-- When one finding drives the decision, state it in the headline and update it with the data. For several equally important findings, name the subject and state each result beside its evidence (R185). Decorate at most one storytelling point. `L1` · default
-- Honesty: label sample data as sample; never describe a source or method you were not given ("source not given"); a partial period is never plotted as a full one; a figure that appears in two places matches in both. `L1` · default
-- Offer a text summary of the finding and a way to view the numbers as a table, in addition to direct labels. `L1` · default
-- Compute label and annotation positions from the data in code, and check each against the series at the x-positions it spans, so no label lands on a line. `L1` · default
-
-**Look at least twice:** the first look fixes layout; the second checks every label against the lines it sits near. **Check:** headline states a finding? Plot dominates the page? No label on a line? Series distinguishable in grayscale? Axis, units, source and sample label present?
-
-## Docs and long-form reading pages
-**Must have**
-- Tables in documents: alternating row shading for five or more rows, hairlines only for three or four, never a full grid of borders; numbers right-aligned in tabular figures with a total row set off by a rule. See `principles/documents-and-long-reading.md` (R117).
-- Articles and long reading: one narrow column set from the left margin, always; no side rail, no multi-column text except occasionally in print. Minimize eye travel and cognitive load. See `principles/documents-and-long-reading.md` (R118).
-- Reading comes first: flush left, ragged right, measure within his range, body leading moderate. Make the article column the widest thing; navigation and contents are quiet. `L1` · default
-- Layout for reference docs (not articles): quiet navigation rails are allowed, with sticky navigation at one side and an "on this page" list at the other that marks the current section; article and essay pages keep one column with no rail (R118). On narrow widths the contents list drops and navigation moves to a drawer. Every H2 and H3 has an anchor. Use logical (start/end) properties so the layout flips for right-to-left. `L1` · default
-- Declare the page type (tutorial, how-to, reference, concept, troubleshooting) and match tone to it. Title is the reader's question. One job per page. Sentence-case headings. `L1` · default
-- Short paragraphs; three or more parallel items become a list; code blocks are language-tagged, short, explained in prose, with a copy control. Callouts distinguish note from warning by label and rule, not by tinted boxes with icons. `L1` · default
-- Accent is spent on links, the active navigation item and at most one callout rule. Ordinary paragraph links keep color and underline at rest (R155); navigation marks only the active item. `L1` · default
-
-**Avoid**
-- Pressure words (easy, simple, just), recap openers, personified artifacts; vague quantifiers where a figure exists. · default
-
-**Check:** page type declared? Title a question? Contents list tracks scroll? Links underlined at rest?
-
-## Email
-**Must have**
-- A promotional blast can be glance media: one idea, one primary CTA, readable in about ten seconds. Newsletters, transactional and reference email may be dense (R077) and keep one reading chain. `L1` · default
-- Email action hierarchy has three levels: one full-width filled primary button; compact secondary buttons (ghost or filled; ghost when there is more than one); tertiary items as colored, underlined text links. See `principles/email.md` (R100).
-- Give the email one primary objective and one clear primary action. Secondary calls to action are acceptable; keep their treatment subordinate to the primary. `L1` · R154 (clarified after the visual and rule votes)
-- Email opens with the brand: a wordmark header aligned to the text axis (left logo over left text). Never an email without a brand header. See `principles/email.md` (R115).
-- Email content blocks sit on a clean grid (two columns that fold to one on mobile); no zigzag alternation; images stay modest so text leads and never extreme banner crops; a small image or icon left with text right is the alternative. See `principles/email.md` (R116).
-- About 600 to 680 px wide; content blocks on a grid that folds to one column (R116). The body is flush left, never centered paragraphs. It must still read at about 480 px, with type stepping down one size. `L1` · default
-- Build for clients, not browsers: table layout, inline styles, system or safe-stack fallbacks, no dependence on web fonts, shadows, gradients or script. Every image has alt text and a solid fallback color behind it, because many clients block images by default. The CTA is a real link styled as a button with its own background color, not an image. `L1` · default
-- Footer carries the sender address, unsubscribe and view-in-browser. Contrast is checked in both light and the client's forced dark mode; use opaque colors, not alpha. Add a real `prefers-color-scheme: dark` block with your own dark palette (and `[data-ogsc]` for Outlook); `color-scheme: light` alone does nothing. If you cannot test, say so. `L1` · default
-- The first screen must look finished and hold the primary action. With no supplied photo, use one convincing stand-in image (listed as to be replaced) under about a third of the first screen, leaving the content and action visible. `L1` · R154, R171
-- For that image slot, use a solid fallback block sized to the intended image with descriptive alt text; set item lists in type only. A date or time already in the headline or preheader is not repeated as a separate promoted line; bind the last two words of headlines and time ranges with a non-breaking space. Repeated item titles in a list may use the text-optimized companion of the display face (R023). `L1` · default
-
-**Avoid**
-- Skewed or faux-italic accent words, pill CTAs, stylized gradient heroes (all dealbreakers). Two competing CTAs. · default
-
-**Check:** one primary objective and action? Are any secondary actions clearly subordinate? Survives images off and dark mode? Reads at the narrow width? Footer complete?
-
-## Mobile and native screens
-**Must have**
-- Pick the platform mode first (iOS, Material, or a deliberately neutral cross-platform) and stay in it. Never one platform's chrome in the other's frame. `L1` · default
-- Platform fidelity versus brand: platform owns navigation structure, system chrome, gestures, sheets and control behavior; brand owns color, type, imagery and tone. Where they collide, behavior follows the platform and appearance follows the brand. `L1` · default
-- Honor safe areas: status bar, home indicator, notch, gesture edges. Critical controls stay out of them. Reference floors: about 44 pt touch targets on iOS, about 48 dp on Material. `L1` · default
-- One screen, one job. Top-level navigation is the menu button (hamburger) for websites on small screens and for any non-trivial app; a bottom tab bar (icon plus label) only for a super simple native app (R101, R144); never tabs across the top; drill-downs stack, secondary tasks use sheets, local switching uses segmented controls. Do not overload the bar. `L1` · default
-- Small secondary tasks open as a bottom sheet (centered dialog acceptable), never a full screen: design for how the phone is held and keep inputs and primary actions in the thumb zone. See `principles/mobile-app.md` (R119).
-- First screen: one focal point, short copy, one next action. A website hero inside a phone frame fails. Onboarding screens differ in composition, not three identical slides. `L1` · default
-- When text feels small, cut or split to another screen rather than shrink. Prefer fewer containers over box-in-box. Hover effects only where hover exists. `L1` · default
-- A phone-sized mockup uses one persistent, correct device frame that supports the screen. Controls work; no designer panels or demo badges inside the product. `L1` · default
-
-**Check:** platform coherent? Safe areas clear? Targets above floor? One job per screen?
-
-## Other device classes: TV, watch, car, kiosk, spatial (default)
-- Decide whether a device class is first-class by whether a core task happens there, not by whether the app merely runs there. If the input changes (touch, remote pad, crown, voice), build a new component; if only the size changes, make a mode of the existing one. `L1` · default
-- Size targets by input, not by device: the less stable the hand or the farther the eye, the larger the target. Size type by viewing distance: keep the role and roughly the visual angle when moving to a farther screen, not the pixel number. A large TV is a far-away phone. `L1` · default
-- Keep the destinations the same on every device and swap only the container. Count steps on the most constrained device you support, and fit the structure to that. Focus must stay visible from the farthest distance the device is used at. `L1` · default
-- Glance surfaces (watch faces, widgets, live activities, notifications) carry one number or one status. Design the glance first, then the app. `L1` · default
-- The motion budget shrinks as attention narrows: animate less when the user is driving, walking, or wearing the screen. The environment sets the default theme: the darker and closer the environment, the darker the default. `L1` · default
-- Keep anything to read or select out of a TV's outer margin (about 5%). In a vehicle context, a design that needs a second glance fails, and the limits are hard rules, not warnings. `L1` · default
-- Each first-class device class gets its own accessibility pass (one screen reader, one motor alternative, the largest text size). `L1` · default
-
-## Social cards and posters (per channel)
-**Must have**
-- Judge at thumbnail size and at half scale: the main message must survive both. The cover carries the whole click decision. `L1` · default
-- Re-compose for each channel and size: reset hierarchy, line breaks and crop, never scale. Keep essentials inside the central safe area and clear of the channel's own interface overlays. Variants differ in composition or message, not color alone. `L1` · default
-- Keep his image-first chain and golden proportions (SKILL.md); only the safe-area and thumbnail tests are added. One verb-led action at most, and text share stays modest on paid placements. `L1` · default
-- Print: build at physical size with bleed, keep essentials a safe distance inside the trim, and size type for viewing distance. Reference floor: bleed about 3 to 5 mm; key content about 5 mm inside trim. `L1` · default
-
-**Check:** message legible as a thumbnail? Each size re-laid out? Nothing under platform overlays?
-
-## Resumes, one-pagers and print documents
-**Must have**
-- This is a composed page, not a dashboard. Warm off-white ground, one scarce accent, one warm undertone across all neutrals, hierarchy from size and weight within one family. `L2 (quiet/premium)` · default
-- Margins track formality: denser documents take tighter margins, formal ones more. One strict grid, flush left, a clear reading chain from name or title to the first fact. `L1` · default
-- Use opaque colors, not alpha, anything exported to PDF; embed or outline fonts; build at the physical page size. `L1` · default
-- One page means one page: cut, do not shrink. Dates and figures in tabular numerals. Every claim is a real one. `L1` · default
-
-**Avoid**
-- Simulated paper texture, italic emphasis, side-rail ornament (the R108 content rail is required), centered titles by default. · default
-
-**Check:** fits at legible size? Exports with colors intact? Accent under budget?
+# Rare Formats
+> **Status: mixed.** Rules with a round are validated for that round's scope; the rest is `default`. Wherever a default conflicts with a validated rule, dealbreaker, or non-negotiable, the validated rule wins.
+> **Read when:** the deliverable is a flowchart or diagram, documentation for a design system or component, or a screen for a TV, watch, car, kiosk or headset. The common deliverables keep their format rules at the foot of their own file (see the reading table in SKILL.md).
 
 ## Flowcharts and diagrams
 **Must have**
@@ -2006,7 +2027,7 @@ Shared ground: the composition, type, color and motion rules in SKILL.md apply t
 
 ## Design-system and component documentation
 **Must have**
-- Show each component in all its states, with its variants beside it and usage notes beneath: when to use, when not to, accessibility behavior. States follow `ui-craft.md`. `L1` · default
+- Show each component in all its states, with its variants beside it and usage notes beneath: when to use, when not to, accessibility behavior. `L1` · default
 - Document tokens by role (surface, text, accent, status), not by value, and list what is locked versus negotiable. Name the one accent and the one radius logic. `L1` · default
 - Present specimens on the real background they ship on, in both light and dark if the system has both, with contrast stated per pair. `L1` · default
 - A state matrix gives a one-line reason for a state that does not apply when the omission is unusual or could look like an oversight ("disabled: not applicable, a sold-out item still opens its page"). Obvious omissions (a static badge has no disabled state) can be left out. R159 confirmed (option C beat blank and reason-in-every-cell): an unusual omission needs a reason so a developer does not have to guess. `L1` · R159
@@ -2015,28 +2036,22 @@ Shared ground: the composition, type, color and motion rules in SKILL.md apply t
 
 **Check:** every state shown, with reasons for unusual omissions? Tokens named by role and traced to a reason? Both themes covered?
 
-## Deliverable-format checklist
-- [ ] Format identified; its section above read; the shared SKILL.md pre-flight also run.
-- [ ] Deck: titles alone tell the story; one idea per slide; split, never shrink; one frame; every layout has light and dark versions.
-- [ ] Dashboard: KPI, primary chart, secondary region in order; tabular numerals; chart integrity; freshness and sample labels.
-- [ ] Landing: first view shows value and action; layout families varied; proof is real; one CTA label per intent.
-- [ ] Docs: page type declared; measure and anchors; ordinary paragraph links colored and underlined (R155).
-- [ ] Email: one primary objective and action, with any secondary actions subordinate; single column; survives images off and dark mode; footer complete.
-- [ ] Mobile: platform mode consistent; safe areas; targets above floors; one job per screen.
-- [ ] Social or print: tested at thumbnail and half scale; each size re-composed; bleed and trim margins.
-- [ ] Resume or print: opaque colors; fits without shrinking; accent under budget.
-- [ ] Diagram: one main path; no crossings or tangents; contrast per node.
-- [ ] Component docs: all states, tokens by role, both themes.
-- [ ] Nothing from the dealbreaker or explicit-request-only lists; composed pieces only: image-first and left-aligned kept (R151).
-
+## Other device classes: TV, watch, car, kiosk, spatial (default)
+- Decide whether a device class is first-class by whether a core task happens there, not by whether the app merely runs there. If the input changes (touch, remote pad, crown, voice), build a new component; if only the size changes, make a mode of the existing one. `L1` · default
+- Size targets by input, not by device: the less stable the hand or the farther the eye, the larger the target. Size type by viewing distance: keep the role and roughly the visual angle when moving to a farther screen, not the pixel number. A large TV is a far-away phone. `L1` · default
+- Keep the destinations the same on every device and swap only the container. Count steps on the most constrained device you support, and fit the structure to that. Focus must stay visible from the farthest distance the device is used at. `L1` · default
+- Glance surfaces (watch faces, widgets, live activities, notifications) carry one number or one status. Design the glance first, then the app. `L1` · default
+- The motion budget shrinks as attention narrows: animate less when the user is driving, walking, or wearing the screen. The environment sets the default theme: the darker and closer the environment, the darker the default. `L1` · default
+- Keep anything to read or select out of a TV's outer margin (about 5%). In a vehicle context, a design that needs a second glance fails, and the limits are hard rules, not warnings. `L1` · default
+- Each first-class device class gets its own accessibility pass (one screen reader, one motor alternative, the largest text size). `L1` · default
 
 
 ---
 
 <!-- file: references/media-prompts.md -->
-# Image, Video and Motion-Graphic Prompting
+# Image and Video Prompting
 > **Status: mixed.** R152 validated the moment-first prompt and consistency check below; other guidance remains `default`. Follow defaults where validated rules do not cover the task. Wherever a default conflicts with a validated rule, dealbreaker, or non-negotiable, the validated rule wins.
-> **Read when:** writing a prompt for an image or video model; briefing a generated photo or plate; authoring a timeline-based motion graphic (HTML/CSS, a timeline library or a frame renderer) or exporting MP4; building negative-prompt lists; QA-ing generated media before it enters a layout.
+> **Read when:** writing a prompt for an image or video model; briefing a generated photo or plate; building negative-prompt lists; QA-ing generated media before it enters a layout. Motion graphics built in code and MP4 export are in `principles/motion.md`.
 
 ## Core stance
 - A prompt is a brief to a photographer, not an incantation. Name concrete things, light, lens and relationships; filler ("masterpiece", "hyper-realistic", "cinematic") adds no control and invites the generic look. `L1` · default
@@ -2108,29 +2123,6 @@ Attach the base list to every image prompt; add modules as needed. Without a neg
 8. **Sound:** with music, name the cuts that land on beats; with voiceover, the voice drives the edit; otherwise no effects. The picture alone must carry the message with sound off. `L1` · default
 9. **End with the avoid line.** `L1` · default
 
-## Motion-graphic builds (HTML, CSS, timeline libraries, frame renderers)
-- **Build the resolved frame first,** with ordinary layout flow and padding, then tween from the entry position to rest. Collisions and near-tangents only appear once the end state exists. `L1` · default
-- **Timeline in reading order:** label, image, headline, subhead, body, details. What moves first reads as most important; the headline enters as one unit, never word by word. `L1` · default
-- **Ease-out entrances, no overshoot.** Decelerating curve, responsive start, soft landing, for entrances and for slow push-ins (eased at both ends). No spring, elastic or back easing; a physics-feel library is set critically damped. Playful tone may relax this per his validated rule. `L1` · default · cf. R041, R048
-- **Duration by role.** Brisk for professional and energetic work, slower for luxury; exits faster than entrances; one tempo across the piece; stagger small enough that a group reads as one build. UI duration tiers (instant feedback, about 150 ms state change, up to about 500 ms cross-screen) are for product UI only, not staged video. `L1` · default
-- **Hold lengths come from the copy.** Every element is at full contrast before its hold starts and stays for the frame's whole text. If it drags, cut copy or split the frame; never shorten the hold. `L1` · non-negotiable (his R046)
-- **No dead zones:** about a second or more with nothing alive gets a slow eased push-in or breathing ambient movement, not decoration. `L1` · default
-- **Exits hand off or do not exist.** No exit tween before a transition; the transition is the exit, with outgoing content fully visible at its start, traveling the same direction as the incoming build. No dips to black between every scene; only the last frame fades; a standalone piece builds once and stays. `L1` · default · cf. R045, R050
-- **Few simultaneous movers;** each segment has one narrative job and the hook comes early. `L1` · default
-- **Video legibility:** headline far above body; body and data labels readable on a phone-size preview; horizontal frames keep safe-area padding, vertical frames clear the platform UI bands. `L1` · default
-- **Dark fields:** solid colored field; any gradient subtle and tonal to avoid banding; no radial glows. `L1` · default
-- **Deterministic timelines:** no random or clock-driven values; synchronous, finite builds so renders repeat frame for frame. Never pass code-driven motion off as footage. `L1` · default
-
-**Story and sequence (STY-01 defaults).** Before planning shots, write the one thing the viewer should understand or want by the end. Every beat either reveals something or builds toward that; the ending resolves it (end card, R122). Meaning test for each shot: cover the headline and ask what in the frame still ties it to this product; if only the color or the logo does, the shot is decoration. `L1` · default (idea prompted by cth9191/motion-design, 2026-11 field review)
-
-## Export and MP4 checks
-- Run `node scripts/review-video.mjs --fps N --size WxH --duration S --audio required|none --text x,y,w,h:#hex --frames NEW_DIR <file>` on the export. It verifies the spec and a clean decode, flags black frames, dips to black at most cuts, more than three flashes a second, a hot audio peak, and text contrast against the background the letters touch on every sampled frame, so a bright shape passing behind a few letters counts (give one `--text` per text element, with `@start-end` for its hold). Accessibility findings hold to WCAG AA: contrast must stay under the floor for 0.2 s to fail, and flashing follows the Level A three-flash rule. It writes the first, middle and last frame of every hold (between cuts, or each `--text` window when the film hands off with motion) plus a contact sheet: look at those, then watch at speed. Record each hit in the delivery note as real or intended. `L1` · default
-- Sample, do not eyeball one frame: measure contrast against the rendered background and inspect collisions and near-tangents at the first frame of each hold, mid-hold, and the frame before each exit. `L1` · default
-- Confirm in the exported file, not the preview, that every text element is resolved and readable for its full hold. `L1` · non-negotiable (his R046)
-- Probe the file: aspect, resolution, frame rate matching the timeline, duration, audio present or intentionally absent, widely playable codec and pixel format. `L1` · default
-- Scrub transitions for black flashes, duplicate frames, overlapping text. Reference floor: nothing flashes more than three times per second. `L1` · default
-- Web embeds get a reduced-motion or static fallback; motion is never the only carrier of meaning. `L1` · default
-
 ## Prompt QA checklist
 - [ ] Assembly order followed, starting with the moment and the stock version named and rejected or justified; no filler quality words.
 - [ ] No skill jargon ("golden line") and no negation words inside the positive prompt.
@@ -2170,13 +2162,13 @@ Landscape version: rewrite only the composition sentence (boat on one half, calm
 <!-- file: references/process-and-critique.md -->
 # Process Gates and Critique Mode
 > **Status: default guidance. Not yet validated by Anthony's comparison rounds.** Follow these as defaults for surfaces his validated rules (`principles/*.md`, SKILL.md) don't cover. Wherever they conflict with a validated rule, a dealbreaker, or a non-negotiable, the validated rule wins.
-> **Read when:** starting any non-trivial design task (before building); deciding whether to ask the user a question; the user asks for a critique, review, audit, or "what's wrong with this"; you are about to show or hand off finished work; asked to add or find motion; asked for several variants.
+> **Read when:** the user asks for a critique, review, audit or "what's wrong with this" (section 7); asks where motion could go (section 12); or asks for several variants (section 13). An ordinary build does not need this file: SKILL.md carries the asking, direction, veto and sameness steps.
 
 ## 1. Ask or decide
 
 - When a person can answer, ask before assuming: one easy question at a time until the brief is complete, skipping questions whose answer would only nudge a detail (R149, R148). When no one can answer (an automated run, another agent's pipeline), proceed on defensible assumptions and state them at the top of the delivery note. `L1` · R149 (owner's ruling 2026-10-26; the no-one-to-ask branch is a default)
 - Never ask what the brief, attached assets, a supplied brand source, earlier turns, or this skill already answer. Asking again signals you did not read. `L1` · default
-- If you can ask the user: ask one question at a time, at most three in total, each carrying your recommended default so a bare "go ahead" is a valid reply. Never run a second round of questions. `L1` · default
+- Give each question your recommended default, so a bare "go ahead" is a valid reply. `L1` · default
 - If you cannot ask (no channel, unattended run, "just do it"): proceed on the most defensible reading and list each assumption in the delivery note, so a wrong guess is a cheap redirect. `L1` · default
 - Local, reversible details (a heading's wording, a crop, an accent choice among sampled hues) are assumed and disclosed, never asked. Skip questions entirely for edits to existing work. `L1` · default
 - Never ask the user to choose a visual style. Choosing one is the job; a style menu hands the decision back. The exception is an explicit request for options: give two or three that differ decisively on one stated axis, never cosmetic variants. `L1` · default
@@ -2233,7 +2225,7 @@ Before showing work, ask of every element: where did this come from? If the answ
 - Current AI-generated looks, for calibration: (1) a warm cream ground near #F4F1EA with a high-contrast serif and a terracotta or clay accent near #D97757; (2) a near-black ground with one acid-green or vermilion accent; (3) broadsheet hairlines, zero radius and dense newspaper columns; (4) the SaaS card kit: identical rounded cards, one radius on everything, the same soft grey shadow, gradient washes as decoration; (5) template chrome: meta strings joined with middle dots, labels built as "WORD — fragment". Each is legitimate when the brief or brand asks for it; where the brief leaves that axis free, do not spend it on one. His Quiet/premium and Broadsheet registers sit close to (1) and (3): use them because the concept calls for them, never as the fallback. Not adopted from the same source because his rounds decide otherwise: tracked caps for the smallest metadata (R097, R130), one emphasized word or phrase (R153), an arrow that nudges toward the destination (R076), a mono face for numbers (R170). `L1` · default (adapted from anthropics/skills frontend-design)
 - Content looks real (R171): no brackets, "TBD" or grey boxes. Invented statistics, testimonials, customer names, awards, prices, citations, years, addresses and claims of scarcity, popularity or sourcing are allowed only as realistic fill, and each one that would mislead if shipped is listed under "Invented, confirm before shipping". Never use a real company's logo or a real person as invented proof. When the brief itself asks for placeholders, shape each one like the content it stands for: a check mark or dash where a feature goes, a price-shaped figure where a price goes, a realistic draft line where copy goes; never bracketed text or a labelled dashed box (eval runs 3 and 4: text-shaped placeholders read as wordy and generic). A real figure carries its source, unit and period. `L1` · R171
 - No filler copy ("Feature one", lorem ipsum, hype adjectives). An empty area is a composition problem; solve it with scale and placement, not words. Do not add sections or copy the user did not ask for. `L1` · default
-- A named real thing (person, product, artwork, landmark, mark) is shown by its real image, never a generated look-alike. If unavailable, show an honestly labelled placeholder. `L1` · default
+- A named real thing (person, product, artwork, landmark, mark) is shown by its real image, never a generated look-alike. If the real photo of a business or place is missing, use a generic photograph of the subject and list it in the delivery note as to be replaced (R187). A missing portrait, artwork, product or mark has no honest substitute: set the name in type, drop the image slot, and say so in the note. No labelled box on the page. `L1` · default
 - Structural tells to treat as defects: a colored left-edge stripe on cards that carries no meaning, the same on every card (R102, R177; acceptable only when it encodes something that differs between cards, with a second cue); an icon beside every heading or bullet (an icon tied to each column's meaning in a deck, R132, or on practical details, R068, is not a tell); several solid primary buttons for one action in view; hover that merely greys or dims text; designer or "demo" controls inside a product artifact; placeholder-image URLs; the stock hero-features-pricing-FAQ sequence with nothing specific to this product. `L1` · default
 - More tells: a decorative squiggle or brush underline standing in for the real active-state mark (use the system's own mark: a straight rule, a ground change, a weight shift); fake browser or phone chrome around a screenshot; accent color applied to labels and captions only to add color; one hover effect stacked from three or more changes (move, scale, shadow, color together; his validated card lift, rise plus slight scale plus shadow, is not a tell, R076); a celebration for something the screen already shows; a placeholder person such as "Jane Doe". `L1` · default
 - More tells (field review): a big-number stat band used as decoration on a marketing hero with no finding behind it (a big number that carries the point, R075 or R107, is not a tell); a modal for a task that needs neither interruption nor protected focus; section numbers (01, 02, 03) where the content is not a sequence; the same fade-and-rise entrance on every section. `L1` · default
@@ -2346,7 +2338,7 @@ Run on your own output, in this order, before showing it. Run the SKILL.md pre-f
 - **Judge the design independently of the scan.** Follow R150 and `render-and-review.md` for measurement before inspection. At first look, record the reading order and whether the intended message comes through. A clean report says nothing about which element draws the eye. `L1` · default
 - **For interactive work, walk it as three people** (his stated answer, not yet a comparison round; skip for static pieces such as posters and charts): a desktop user with a mouse; a one-handed phone user with a thumb; a keyboard user with no hover. For each, record what they saw with no input, and where they were blocked. Report friction, not opinions. `L1` · default
 - **Grep what a grep can find,** and keep the log. Reference starter patterns for web builds: `transition: all`, a disabled state expressed by opacity alone, color values written inline instead of from tokens, a viewport-height hero with a centered stack, an unstyled native select, border-width changes between states. "No violations visible in the source" is only a claim if the search was run; a hit is judged real or harmless and written down. `L1` · default
-- **Self-sameness test, always.** (His stated answer, not yet a comparison round.) Before showing any non-trivial piece, name the part of the design that would appear unchanged for a very different brief in a different category, then change it and say what you changed and why in the delivery note. Examine only open choices in layout, structure and content. Preserve brand locks, familiar controls and required system patterns (R143, R148). If you cannot name one, you have not looked hard enough. This sits beside the logo-removed specificity test in `ui-craft.md` and the two-layouts step. `L1` · default
+- **Self-sameness test, always.** (His stated answer, not yet a comparison round.) SKILL.md step 3 runs this on the plan, while a change is cheap. In a review, name the part that would survive a very different brief and what from this subject should replace it. Examine only open choices in layout, structure and content. Preserve brand locks, familiar controls and required system patterns (R143, R148). If you cannot name one, you have not looked hard enough. `L1` · default
 - **Derive, then build, when making a system.** For a design system or multi-screen product: state a stance and two or three principles, each with what it gives up; write a short decision list with one-line reasons; turn it into tokens that point back at the decision; specify components (anatomy, state matrix, hit areas) before pages; declare each page's layout grammar and make sure the content volume supports it (a carousel needs enough slides, a mosaic enough items), asking for more content rather than shrinking the layout. Pages then consume the system; a new value means going back and adding a decision. A token with no reason behind it is an improvisation. `L1` · default
 - **Declare density and motion before building.** One line: how dense (airy to packed) and how much motion (still to lively). When density is low, the cap on focus and fold content wins over any rule that says to fill space. `L1` · default
 
@@ -2419,7 +2411,7 @@ Use when asked to "add motion", "make it feel alive" or "what could animate here
 <!-- file: references/render-and-review.md -->
 # Render and Review
 > **Status:** The render loop, measurement pass, operational typography checks and truthful “Looked at” note are validated `L1` rules from R150. Tool examples, hunt-list details and format-specific checks not asked in R150 remain `default` guidance; they cannot override a validated rule.
-> **Read when:** you are about to build or show any visual (poster, page, slide, chart, email, interface, motion frame). Always, before the final pass.
+> **Read when:** you are building any visual. It is in every build row of the reading table in SKILL.md.
 
 ## Assume you can verify
 Probe what you have, then pick the mode below. A design you have not verified is a draft.
@@ -2660,7 +2652,7 @@ Items tagged `default` are standard typographic practice and need his confirmati
 <!-- file: references/ui-craft.md -->
 # Interactive UI Craft
 > **Status: default guidance. Not yet validated by Anthony's comparison rounds.** Follow these as defaults for surfaces his validated rules (`principles/*.md`, SKILL.md) don't cover. Wherever they conflict with a validated rule, a dealbreaker, or a non-negotiable, the validated rule wins.
-> **Read when:** building or critiquing web or app UI (dashboards, forms, lists, settings, onboarding, landing pages with interactive parts); designing hover/focus/loading/error behavior; stress-testing with worst-case content; drag, swipe and sheet behavior; web on phones (viewport, safe areas, tap and zoom quirks); adding motion to an interface or diagnosing dropped frames; writing interface copy or sample content; filling a mock with data, names, numbers or images.
+> **Read when:** you are writing working interface code that has drag, gestures, custom-drawn controls or live data, or fixing dropped frames in one. Search the headings and read only the sections you need. For a mock, a dashboard layout or a landing page, the Interface floor in SKILL.md is enough.
 
 
 ## The five states
@@ -2740,7 +2732,7 @@ Items tagged `default` are standard typographic practice and need his confirmati
 - Use real or user-supplied facts first. Fill the rest with realistic content (R171), and list invented statistics, testimonials, awards, ratings, prices and citations under "Invented, confirm before shipping". Never invent a real company's logo or a real person's endorsement. A real figure carries its source, unit and period. `L1` · R171
 - For missing quantitative data, draw realistic sample data so the chart reads as finished, mark it as sample in one quiet line, and list it under "Invented, confirm before shipping"; the trend it shows is not a finding until real data replaces it, so do not write a finding headline about invented data. `L1` · R171 application
 - No lorem ipsum, no "Feature one / two / three". Write real draft copy. An empty-feeling section is a composition problem to fix with layout, not to pad with words; do not add sections or copy the user did not request without asking (if you cannot ask, state the assumption). `L1` · default
-- Name a real-world thing (person, product, cover, artwork, landmark, brand mark) and it gets its real image, confirmed to depict it; never a generated or look-alike substitute. If the right asset is unobtainable, show an honestly labelled placeholder and say so; never ship a fake or a bare grey box. Generation is for subjects with no real referent. `L1` · default
+- Name a real-world thing (person, product, cover, artwork, landmark, brand mark) and it gets its real image, confirmed to depict it; never a generated or look-alike substitute. If the right asset is missing: a business or place gets a generic photograph of the subject, listed as to be replaced (R187); a person, artwork, product or mark gets its name in type and no image slot. Say so in the delivery note; never ship a fake or a bare grey box. Generation is for subjects with no real referent. `L1` · default
 - Interface copy: concrete verbs, active voice, one register per page; short interface words (titles, tabs, navigation, buttons, short field labels) in Title Case, and help pages, long setting labels and any title that reads as a sentence in sentence case (R180, R186); specific microcopy over generic ("Start tracking", not "Get started"). Skip hype and filler words (seamless, unleash, next-gen). Testimonials run to a few lines with name and role. An action keeps its name through the flow: the button that says Publish leads to a confirmation that says Published. `L1` · default (the naming clause adapted from anthropics/skills frontend-design)
 - Every string must carry information: if deleting it loses nothing, it was filler (decorative subtitles, themed labels in place of plain action names, captions that repeat the heading). `L1` · default (adapted from Ilm-Alan/frontend-design, 2026-11 field review)
 - Put the key word first and keep one idea per sentence in notices, errors and helper text, so a scan of the first words gets the point. `L1` · default (adapted from alexconner-79/ill-communication, 2026-11 field review)
@@ -2955,7 +2947,7 @@ R150 (24, 36, 37, 43), R151 (25–27), R152 (29, 33, 34, 42, 44), and R153 (28, 
 77. *(Resolved R187: ease-in at full entrance length.)* **Exit easing and duration together.** R170 picked an ease-in exit (at 220 ms) and an exit as long as the entrance (on an ease-out) in separate comparisons. Show the combination, ease-in at the full 280 ms, against ease-in at about two thirds, on the same sheet. Dimension: `ui-exit-combined`.
 78. *(Resolved R172: one hue with tints beat accent-only and many hues on both a pricing page and a dashboard; 🟨 one round. Promoted to `principles/color.md`.)* **Color budget by surface.** R171 lost a pricing page for too little color and a dashboard for too much. Same piece at three color levels (named-event accent only; tinted sections and a colored key card; color on most tiles), shown on a pricing page and on a work dashboard. Dimension: `color-budget-by-surface`.
 79. *(Resolved R172: estimator best, decorative mock worst, nothing a fallback; 🟨 one round. Promoted to `principles/web-and-landing.md`.)* **One functional delight on marketing pages.** R171's pricing winner had a team-size cost estimator. Same pricing page with and without an estimator, and with a decorative hero visual instead. Dimension: `functional-delight`.
-80. *(Resolved R183: donut held at seven parts.)* **Shares of a whole with many parts.** R175 picked a donut over sorted bars and a split bar with four parts. Repeat with seven or more parts, two of them close in size, to find where bars take over. Affects the chart-selection line in `formats.md`. Dimension: `part-to-whole-many`.
+80. *(Resolved R183: donut held at seven parts.)* **Shares of a whole with many parts.** R175 picked a donut over sorted bars and a split bar with four parts. Repeat with seven or more parts, two of them close in size, to find where bars take over. Affects the chart-selection line in `principles/data-information-design.md`. Dimension: `part-to-whole-many`.
 81. **Series colors on a chart that makes one point.** R175 rejected gray-plus-highlight on a working dashboard. Retest on a story piece (a social chart or a report figure) whose headline names one series, to confirm the highlight survives there. Dimension: `series-highlight-story`.
 82. *(Resolved R183: automatic refresh updates in place.)* **Background refresh.** R176 picked swapping rows for a skeleton when the person presses Refresh. Test a refresh nobody asked for (a live dashboard syncing every few minutes while someone reads): swap to skeleton vs update rows in place with a quiet Updated time. Dimension: `background-refresh`.
 83. *(Resolved R187: Show more for browsing.)* **Long lists people browse.** R176 picked numbered pages on a work list of orders. Test a browsing feed (a product catalogue or a photo gallery on a phone): pages vs Show more vs loading as you scroll. Dimension: `browse-list-paging`.

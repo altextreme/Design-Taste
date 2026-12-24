@@ -35,3 +35,29 @@
 - **Keep tempo steady.** Every transition in a sequence moves at the same pace. Accelerations and deliberate tempo shifts are unnecessary complication, unless the motion is synchronized to music, in which case the music sets the tempo. `L1` · R052
 - **Smooth, but brisk.** The character is soft, eased motion without the slow drift: gentle curves with a confident, moderate pace. Snappy, hard-stopping motion feels abrupt, and long, floating motion takes too long. No physics bounce or spring overshoot by default. `L1` · R041 (default character; tone presets may shift pace)
 
+## Format defaults (`default`)
+
+These fill gaps the rounds did not test. Any validated rule above wins.
+
+### Motion-graphic builds (HTML, CSS, timeline libraries, frame renderers)
+- **Build the resolved frame first,** with ordinary layout flow and padding, then tween from the entry position to rest. Collisions and near-tangents only appear once the end state exists. `L1` · default
+- **Timeline in reading order:** label, image, headline, subhead, body, details. What moves first reads as most important; the headline enters as one unit, never word by word. `L1` · default
+- **Ease-out entrances, no overshoot.** Decelerating curve, responsive start, soft landing, for entrances and for slow push-ins (eased at both ends). No spring, elastic or back easing; a physics-feel library is set critically damped. Playful tone may relax this per his validated rule. `L1` · default · cf. R041, R048
+- **Duration by role.** Brisk for professional and energetic work, slower for luxury; exits faster than entrances; one tempo across the piece; stagger small enough that a group reads as one build. UI duration tiers (instant feedback, about 150 ms state change, up to about 500 ms cross-screen) are for product UI only, not staged video. `L1` · default
+- **Hold lengths come from the copy.** Every element is at full contrast before its hold starts and stays for the frame's whole text. If it drags, cut copy or split the frame; never shorten the hold. `L1` · non-negotiable (his R046)
+- **No dead zones:** about a second or more with nothing alive gets a slow eased push-in or breathing ambient movement, not decoration. `L1` · default
+- **Exits hand off or do not exist.** No exit tween before a transition; the transition is the exit, with outgoing content fully visible at its start, traveling the same direction as the incoming build. No dips to black between every scene; only the last frame fades; a standalone piece builds once and stays. `L1` · default · cf. R045, R050
+- **Few simultaneous movers;** each segment has one narrative job and the hook comes early. `L1` · default
+- **Video legibility:** headline far above body; body and data labels readable on a phone-size preview; horizontal frames keep safe-area padding, vertical frames clear the platform UI bands. `L1` · default
+- **Dark fields:** solid colored field; any gradient subtle and tonal to avoid banding; no radial glows. `L1` · default
+- **Deterministic timelines:** no random or clock-driven values; synchronous, finite builds so renders repeat frame for frame. Never pass code-driven motion off as footage. `L1` · default
+
+**Story and sequence (STY-01 defaults).** Before planning shots, write the one thing the viewer should understand or want by the end. Every beat either reveals something or builds toward that; the ending resolves it (end card, R122). Meaning test for each shot: cover the headline and ask what in the frame still ties it to this product; if only the color or the logo does, the shot is decoration. `L1` · default (idea prompted by cth9191/motion-design, 2026-11 field review)
+
+### Export and MP4 checks
+- Run `node scripts/review-video.mjs --fps N --size WxH --duration S --audio required|none --text x,y,w,h:#hex --frames NEW_DIR <file>` on the export. It verifies the spec and a clean decode, flags black frames, dips to black at most cuts, more than three flashes a second, a hot audio peak, and text contrast against the background the letters touch on every sampled frame, so a bright shape passing behind a few letters counts (give one `--text` per text element, with `@start-end` for its hold). Accessibility findings hold to WCAG AA: contrast must stay under the floor for 0.2 s to fail, and flashing follows the Level A three-flash rule. It writes the first, middle and last frame of every hold (between cuts, or each `--text` window when the film hands off with motion) plus a contact sheet: look at those, then watch at speed. Record each hit in the delivery note as real or intended. `L1` · default
+- Sample, do not eyeball one frame: measure contrast against the rendered background and inspect collisions and near-tangents at the first frame of each hold, mid-hold, and the frame before each exit. `L1` · default
+- Confirm in the exported file, not the preview, that every text element is resolved and readable for its full hold. `L1` · non-negotiable (his R046)
+- Probe the file: aspect, resolution, frame rate matching the timeline, duration, audio present or intentionally absent, widely playable codec and pixel format. `L1` · default
+- Scrub transitions for black flashes, duplicate frames, overlapping text. Reference floor: nothing flashes more than three times per second. `L1` · default
+- Web embeds get a reduced-motion or static fallback; motion is never the only carrier of meaning. `L1` · default

@@ -50,3 +50,19 @@ test('eval briefs name real reference files, and none is both expected and poiso
     assert.deepEqual((b.expect ?? []).filter((f) => (b.poison ?? []).includes(f)), [], b.id);
   }
 });
+
+test('each row of the reading table in SKILL.md resolves and stays within 6 files and 110 KB', () => {
+  const skill = read(`${SKILL}/SKILL.md`);
+  const table = skill.slice(skill.indexOf('## What to read')).split('\n').filter((l) => /^\| .*\.md`/.test(l));
+  assert.ok(table.length >= 10, 'reading table not found');
+  const size = (f) => Buffer.byteLength(read(`${SKILL}/references/${f}`));
+  const paths = (cell) => [...cell.matchAll(/`([\w/-]+\.md)`/g)].map((m) => m[1]);
+  for (const row of table) {
+    const [, name, required, optional] = row.split('|');
+    const sizes = [Buffer.byteLength(skill), ...paths(required).map(size)];
+    const extra = Math.max(0, ...paths(optional).map(size)); // at most one optional file is opened
+    assert.ok(sizes.length + (extra ? 1 : 0) <= 6, `${name}: more than 6 files`);
+    const total = sizes.reduce((a, b) => a + b, extra);
+    assert.ok(total < 110_000, `${name}: ${total} bytes`);
+  }
+});

@@ -15,3 +15,8 @@
 - **The front may carry the logo mark alone as a small brand cue.** Since the full logo is always on the back, a quiet mark on the front reinforces the brand without competing with the details. `L2 (stationery)` · R140 (partial: suggested, not shown; keep the lockup rule R139 on the back)
 - **Start from the purpose of the piece.** Decide what the piece is for before deciding its layout; the content strategy sets which information leads. `L1` · R140, R112, R138
 
+## Format defaults (`default`)
+
+These fill gaps the rounds did not test. Any validated rule above wins.
+
+- Print: build at physical size with bleed, keep essentials a safe distance inside the trim, and size type for viewing distance. Reference floor: bleed about 3 to 5 mm; key content about 5 mm inside trim. `L1` · default

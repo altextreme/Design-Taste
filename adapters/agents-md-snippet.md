@@ -1,5 +1,5 @@
 ## Design taste (always-on core)
-When you generate, art-direct or critique anything visual (UI, web, slides, posters, data graphics, motion, image-model prompts), apply the design-taste skill. Full rules live in `<SKILL_DIR>/SKILL.md`; read it, then read the matching file in `<SKILL_DIR>/references/` (start with `references/index.md`) before designing.
+When you generate, art-direct or critique anything visual (UI, web, slides, posters, data graphics, motion, image-model prompts), apply the design-taste skill. Full rules live in `<SKILL_DIR>/SKILL.md`; read it, then read only the files its "What to read" table names for the deliverable (they are in `<SKILL_DIR>/references/`) before designing.
 ## Core tenets (read first, always)
 
 **Before choosing a style** (`default` method for R142, R148). Picture the encounter. What must survive a glance, a closer read or a repeat visit? What could the person miss, mistake or feel instead? Find the detail in the actual content that makes one treatment better than the strongest alternative. Change that fact mentally. Would the choice still hold? Keep what still serves the task. Check the result at the size, state and pace that matter. Explain the consequential choice briefly in plain language.
@@ -8,7 +8,7 @@ For example, a large photograph can prove a craft claim when it reveals the join
 
 0. **Concept drives execution. Always. But the design principles still hold.** Read the subject, audience, channel and imagery first; let them choose type, palette temperature, motion energy, crop and camera. The foundation never bends.
 1. **Everything must read as intentional.** Anything that could be mistaken for an accident or a default is wrong. Deviate decisively or not at all — a small offset, a slight angle, a one-sided bleed, a near-match color all read as errors.
-2. **Hierarchy is enforced and follows meaning.** The reader never wonders what comes first. Spatial order, size, weight, color and motion order all follow the reading order and the meaning.
+2. **Hierarchy is enforced and follows meaning.** The reader never wonders what comes first. Spatial order, size, weight, color and motion order all follow the reading order and the meaning. The headline may nearly rival the image but never tie it (R016, R017). Facts people act on, like the dates on a flyer, earn more emphasis than an ordinary detail: enough to find fast, never enough to compete with the headline (R016, R017). Promote them by a size step in place, not by moving them out of order (R017).
 3. **Restraint over effect.** Drama lives in one place (the image or the headline); everything else is calm. No gratuitous bold, bounce, decorative shadow, glow, ornament, or lone accent. A subtle shadow that establishes depth is not decoration.
 4. **Legibility is non-negotiable.** Contrast, reading time, no collisions, no near-tangents.
 5. **Decide by the concept and the real assets.** Crops, camera moves, tints, dark modes and palettes come from this subject and this photograph.

@@ -19,3 +19,17 @@
 - **Peer secondary actions share one treatment.** If two secondary actions have the same importance in the content strategy, style them identically and keep them compact. `L2 (email)` · R131
 - **Don't stack a filled primary on a filled secondary of a different size.** Two filled buttons directly on top of each other at different sizes complicates the hierarchy; it isn't a real option. `L2 (email)` · R131
 
+## Format defaults (`default`)
+
+These fill gaps the rounds did not test. Any validated rule above wins.
+
+- A promotional blast can be glance media: one idea, one primary CTA, readable in about ten seconds. Newsletters, transactional and reference email may be dense (R077) and keep one reading chain. `L1` · default
+- About 600 to 680 px wide; content blocks on a grid that folds to one column (R116). The body is flush left, never centered paragraphs. It must still read at about 480 px, with type stepping down one size. `L1` · default
+- Build for clients, not browsers: table layout, inline styles, system or safe-stack fallbacks, no dependence on web fonts, shadows, gradients or script. Every image has alt text and a solid fallback color behind it, because many clients block images by default. The CTA is a real link styled as a button with its own background color, not an image. `L1` · default
+- Footer carries the sender address, unsubscribe and view-in-browser. Contrast is checked in both light and the client's forced dark mode; use opaque colors, not alpha. Add a real `prefers-color-scheme: dark` block with your own dark palette (and `[data-ogsc]` for Outlook); `color-scheme: light` alone does nothing. If you cannot test, say so. `L1` · default
+- For the first-screen image slot, use a solid fallback block sized to the intended image with descriptive alt text; set item lists in type only. A date or time already in the headline or preheader is not repeated as a separate promoted line; bind the last two words of headlines and time ranges with a non-breaking space. Repeated item titles in a list may use the text-optimized companion of the display face (R023). `L1` · default
+
+**Avoid**
+- Skewed or faux-italic accent words, pill CTAs, stylized gradient heroes (all dealbreakers). Two competing CTAs. · default
+
+**Check:** one primary objective and action? Are any secondary actions clearly subordinate? Survives images off and dark mode? Reads at the narrow width? Footer complete?

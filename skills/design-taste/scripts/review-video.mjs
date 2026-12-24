@@ -3,7 +3,7 @@
 // counterpart of lint.mjs. It measures what a person would otherwise eyeball: file spec,
 // full decode, black flashes and dips at cuts, flash rate, audio peak, and text contrast
 // against the brightest and darkest frame behind a title. It also exports the frames the
-// export checks in media-prompts.md ask you to inspect (the first frame, middle and last
+// export checks in principles/motion.md ask you to inspect (the first frame, middle and last
 // frame of every hold) and a contact sheet for you to look at.
 // It finds measurable defects; it does not judge pacing, story or taste.
 // Requires ffmpeg and ffprobe on PATH. Zero npm dependencies.
@@ -27,19 +27,19 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RULES = {
-  'decode-error': { severity: 'blocker', source: 'media-prompts.md export checks', message: 'The file does not decode cleanly. Re-export before reviewing anything else.' },
-  'frame-rate-mismatch': { severity: 'blocker', source: 'media-prompts.md export checks (frame rate matching the timeline)', message: 'Frame rate differs from the timeline. Motion will judder or drift.' },
-  'size-mismatch': { severity: 'blocker', source: 'media-prompts.md export checks (aspect, resolution)', message: 'Dimensions differ from the requested format. Reflow and re-render; never scale to fit.' },
-  'duration-mismatch': { severity: 'blocker', source: 'media-prompts.md export checks (duration)', message: 'Duration differs from the timeline by more than one frame.' },
-  'audio-missing': { severity: 'blocker', source: 'media-prompts.md export checks (audio present or intentionally absent)', message: 'Audio was required but the file has no audio track.' },
+  'decode-error': { severity: 'blocker', source: 'principles/motion.md export checks', message: 'The file does not decode cleanly. Re-export before reviewing anything else.' },
+  'frame-rate-mismatch': { severity: 'blocker', source: 'principles/motion.md export checks (frame rate matching the timeline)', message: 'Frame rate differs from the timeline. Motion will judder or drift.' },
+  'size-mismatch': { severity: 'blocker', source: 'principles/motion.md export checks (aspect, resolution)', message: 'Dimensions differ from the requested format. Reflow and re-render; never scale to fit.' },
+  'duration-mismatch': { severity: 'blocker', source: 'principles/motion.md export checks (duration)', message: 'Duration differs from the timeline by more than one frame.' },
+  'audio-missing': { severity: 'blocker', source: 'principles/motion.md export checks (audio present or intentionally absent)', message: 'Audio was required but the file has no audio track.' },
   'dip-to-black': { severity: 'blocker', source: 'SKILL.md dealbreakers (dipping to black between every transition)', message: 'The cut dips to black at most transitions. Hand off with motion instead.' },
   'flash-rate': { severity: 'a11y-floor', source: 'WCAG 2.x 2.3.1, Level A (no more than three flashes in any second)', message: 'More than three flashes in one second (full-frame luminance; an approximation of WCAG 2.3.1). Slow or soften the changes.' },
   'text-contrast': { severity: 'a11y-floor', source: 'WCAG 2.x AA 1.4.3 (4.5:1, or 3:1 for large text); SKILL.md non-negotiables', message: 'Text contrast stays below the WCAG AA floor for at least 0.2 s of its hold. Add a scrim, move the text, or change the frame.' },
-  'black-frames': { severity: 'warn', source: 'media-prompts.md export checks (black flashes)', message: 'Black frames inside the film. Confirm each one is intended.' },
-  'audio-near-clipping': { severity: 'warn', source: 'media-prompts.md export checks', message: 'Audio sample peak above -1 dBFS. Leave headroom (true peak not measured).' },
-  'audio-unexpected': { severity: 'warn', source: 'media-prompts.md export checks (audio intentionally absent)', message: 'The film was meant to be silent but carries an audio track.' },
-  'variable-frame-rate': { severity: 'warn', source: 'media-prompts.md export checks (frame rate)', message: 'Average and nominal frame rates differ. Variable frame rate can stutter on some players.' },
-  'playability': { severity: 'warn', source: 'media-prompts.md export checks (widely playable codec and pixel format)', message: 'Codec, pixel format or odd dimensions may not play everywhere. H.264 or HEVC in yuv420p with even dimensions is safest.' },
+  'black-frames': { severity: 'warn', source: 'principles/motion.md export checks (black flashes)', message: 'Black frames inside the film. Confirm each one is intended.' },
+  'audio-near-clipping': { severity: 'warn', source: 'principles/motion.md export checks', message: 'Audio sample peak above -1 dBFS. Leave headroom (true peak not measured).' },
+  'audio-unexpected': { severity: 'warn', source: 'principles/motion.md export checks (audio intentionally absent)', message: 'The film was meant to be silent but carries an audio track.' },
+  'variable-frame-rate': { severity: 'warn', source: 'principles/motion.md export checks (frame rate)', message: 'Average and nominal frame rates differ. Variable frame rate can stutter on some players.' },
+  'playability': { severity: 'warn', source: 'principles/motion.md export checks (widely playable codec and pixel format)', message: 'Codec, pixel format or odd dimensions may not play everywhere. H.264 or HEVC in yuv420p with even dimensions is safest.' },
 };
 
 function run(cmd, args, binary = false) {
@@ -185,7 +185,7 @@ function textCheck(file, info, t) {
 }
 
 // Holds are the spans between cuts. For each, take its first frame, middle and last frame
-// (media-prompts.md: inspect the first frame of each hold, mid-hold and the frame before each exit).
+// (principles/motion.md: inspect the first frame of each hold, mid-hold and the frame before each exit).
 // Hold numbers count cut-bounded spans first, then text windows.
 // Long holds get an extra frame every 2 seconds so slow builds are not missed.
 // Films that hand off with motion have no hard cuts, so each --text window also counts as a hold.

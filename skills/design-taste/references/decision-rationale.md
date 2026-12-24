@@ -1,5 +1,5 @@
 # Decision Rationale (the why behind stated preferences)
-> **Read when** a choice is hard to explain, two treatments could work, or the nearest example differs from your brief. Search by the decision at stake. The comparisons below are teaching examples (`default`). The cited rounds support the underlying choices. The situations, checks and suggested wording are applications.
+> **Read when** the user asks why, or two rules you have already read disagree. Search by the decision at stake. The comparisons below are teaching examples (`default`). The cited rounds support the underlying choices. The situations, checks and suggested wording are applications.
 
 ## How to use a reason
 
@@ -59,7 +59,7 @@ These combine direct answers, later comparisons and attributed field notes. Pref
 - **Not chosen as reasons:** "nothing hidden" was offered and not selected, so do not argue for the grid on that ground alone.
 - **Confirmed R157 (comparison round):** an even grid beat one-large-five-small and a reel for six equal items. Reasons ticked: equal items must be compared, which needs all visible; one large implies a ranking that is not true; a reel leaves most items unseen and stepping costs effort; an even grid is calm and orderly. Not ticked: one large gives an entry point and rhythm; a reel is fine when there are too many to fit. Note that hiding items in a reel counted *against* the reel, so "nothing hidden" is now a supporting reason for not using reels, though not for choosing a grid on its own.
 - **What separates this node from `hero-image-test`:** whether one element outranks the others. The evidence photo or true hero leads; items with no ranking stay equal.
-- **Links:** `formats.md` landing; R110; psychology: similarity, choice overload (a grid of unequal items would fail the fairness reason).
+- **Links:** `principles/web-and-landing.md`; R110; psychology: similarity, choice overload (a grid of unequal items would fail the fairness reason).
 
 ## Node: interface-type-follows-brand
 - **Decision (revised R166):** interface typefaces follow the brand file and the product's tone; a display face or second face for headings is welcome when they support it; with no brand and a neutral tone, one sans with clear weight steps so headings scan. Previously: no display face on product screens unprompted.
@@ -241,7 +241,7 @@ These combine direct answers, later comparisons and attributed field notes. Pref
 - **Because:** immersion and first impression; picture superiority (images register faster and are remembered better); an image that can be removed without loss is filler.
 - **Not chosen as a reason:** "image first" as a stand-alone reason was offered and not selected.
 - **Confirmed R157 (comparison round):** when the work is the evidence, a dominant photo beat a small inset. Reasons ticked: a small picture cannot do the job of proof; a photo the first screen does not need is not earning its space. Reasons offered and not ticked: one dominant image as the single landing place; a weak photo is worse large; the space cost. No flip condition given.
-- **Links:** R096; R133; `formats.md` landing; `principles/web-and-landing.md`; psychology: picture superiority.
+- **Links:** R096; R133; `principles/web-and-landing.md`; psychology: picture superiority.
 
 ## Node: self-sameness-test
 - **Decision:** before showing any non-trivial piece, name the part that would appear unchanged for a very different brief, change it, and report the change.

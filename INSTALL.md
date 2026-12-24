@@ -56,7 +56,7 @@ Verified against each tool's current docs on 2026-10-07. Most of these now read 
 `./install.sh --project --agents-md` writes the always-on core block into `AGENTS.md`, plus `CONVENTIONS.md` if the project uses Aider and `.rules` if it uses Zed. Not confirmed in the 2026-10-07 check, so treat as likely but unverified and not automated: Goose's user-level folder, Amp's folders, Roo's `.roo/rules/`, Junie reading `AGENTS.md`, and Kiro's `.kiro/steering/`.
 
 ### Any other agent or model
-- **Can read files:** point it at `skills/design-taste/SKILL.md` and say "read references/index.md and the matching reference file before you design."
+- **Can read files:** point it at `skills/design-taste/SKILL.md` and say "read this file, then the files its What to read table names for the deliverable, before you design."
 - **Cannot read files / no skill support:** paste `adapters/paste-in-prompt.md` into the system prompt (≈42 KB). Attach `adapters/design-taste.full.md` (≈500 KB) if the model has a large context or you use retrieval.
 
 ## Claude Code plugin route (optional)

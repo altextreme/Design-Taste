@@ -24,3 +24,24 @@
 - **Choose by whether a photograph aids the storytelling.** If a photo helps tell the story, use the image-beside-text layout; if not, use icon columns. `L1` · R132
 - **A presentation template includes image-left and image-right content layouts, and variations of them.** `L2 (deck)` · R132
 
+## Format defaults (`default`)
+
+These fill gaps the rounds did not test. Any validated rule above wins.
+
+- Choose the narrative skeleton from the purpose (decision, pitch, training, retrospective, case study), then cut to the content. Length follows talk time, not the amount of source material. `L1` · default
+- State the rhythm (one row per slide: layout and role) before building, and show it if you can ask the user. Otherwise state it as an assumption. `L1` · default
+- One idea per slide; a data slide may carry one to three key numbers beside its chart (R107). Unrelated numbers become separate slides. Titles are assertions, so the titles read in sequence tell the whole story. `L1` · default
+- When content overflows, split the slide. Never shrink the type to fit. Projection legibility is the floor: body text must read from the back of the room, so size type as a fraction of canvas height. `L1` · default
+- Choose each layout by the relationship in the content: one dominant figure = a giant number with one sentence; parallel items = short columns, each with one thin line icon tied to its meaning (validated R099, R132); never icons in circles, never icons on bullets; two-way comparison = split; sequence = a short timeline; section break = whitespace or a full-bleed image with the section name only. `L1` · default
+- Keep one frame across the deck: same margins, same title position, same footer band, same grid. Variety comes from layout, never from moving the frame. `L1` · default
+- Deck density is a dial, not a constant: place a deliberate low-density beat (full-bleed image, single number, empty field) near each third so the run does not flatten. `L1` · default
+- One pull-quote per deck, with a real attribution. The closing slide is decisive: the ask, the takeaway sentence, or a date. Not "thank you". `L1` · default
+- Present two audiences deliberately. Room view: large, sparse, one point, image-first. Speaker view or leave-behind: the same slide may carry notes or a denser companion, but the slide itself never becomes the document. If both are needed, make two artifacts rather than one compromised slide. `L1` · default
+- Screenshots in slides: crop the bottom only, never the top or sides, so the interface's start stays in frame. `L1` · default
+- Every real number has an understated source line. `L1` · default
+- Unverified proposal details (features, partners, policies) are labelled "proposed, to confirm" in the delivery note. `L1` · default
+
+**Avoid**
+- Centering every slide; gradient-wash title slides; an icon beside every bullet; corner blobs; abstract 3D filler. Each is already a dealbreaker or explicit-request-only. `L1` · default
+
+**Check:** read only the titles; does the story survive? Any slide with two ideas or shrunken type? Frame identical across slides? A real closing ask? Light and dark versions of every layout (R105)?

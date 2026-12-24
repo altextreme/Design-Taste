@@ -64,15 +64,15 @@ skills/design-taste/
 ├── scripts/lint.mjs               no-model source scan for measurable dealbreakers (zero dependencies; tests alongside)
 ├── scripts/review-video.mjs       no-model check of an exported video: spec, flashes, dips to black, audio peak, text contrast, hold frames (needs ffmpeg)
 └── references/
-    ├── index.md                   what to read when
-    ├── principles/<category>.md   validated rules, one file per category (191 rounds, 262 dimensions)
+    ├── index.md                   lookup: every file and its trigger (the reading table is in SKILL.md)
+    ├── principles/<category>.md   validated rules, one file per category, with format defaults at the foot (191 rounds, 262 dimensions)
     ├── evidence.md                coverage tracker and round log
     ├── decision-rationale.md      the reasoning behind key decisions, as cause and condition
     ├── render-and-review.md       render, measure and review loop before showing work
-    ├── process-and-critique.md    ask-vs-decide, direction-first, scored critique, self-review loop
+    ├── process-and-critique.md    scored critique, review passes, variants, motion opportunities
     ├── ui-craft.md                states, accessibility, forms, interface motion, content integrity
-    ├── formats.md                 decks, dashboards, landing pages, docs, email, mobile, social, print, diagrams
-    ├── media-prompts.md           image and video prompts, motion-graphic builds, MP4 checks
+    ├── formats.md                 rare formats: diagrams, design-system docs, TV, watch, car and kiosk screens
+    ├── media-prompts.md           image and video prompts
     ├── scripts-and-direction.md   RTL, CJK, Arabic/Persian/Urdu, mixed scripts, localization
     ├── brand-and-registers.md     brand-file (DESIGN.md) ingestion, extra tonal registers, explicit-request styles
     └── validation-queue.md        unvalidated defaults awaiting comparison rounds

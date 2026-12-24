@@ -1,6 +1,6 @@
 # Render and Review
 > **Status:** The render loop, measurement pass, operational typography checks and truthful “Looked at” note are validated `L1` rules from R150. Tool examples, hunt-list details and format-specific checks not asked in R150 remain `default` guidance; they cannot override a validated rule.
-> **Read when:** you are about to build or show any visual (poster, page, slide, chart, email, interface, motion frame). Always, before the final pass.
+> **Read when:** you are building any visual. It is in every build row of the reading table in SKILL.md.
 
 ## Assume you can verify
 Probe what you have, then pick the mode below. A design you have not verified is a draft.

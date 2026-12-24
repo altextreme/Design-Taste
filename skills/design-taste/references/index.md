@@ -1,69 +1,71 @@
 # Design Taste: Reference Index
 
-Load only what the task needs. For non-trivial work, start with `principles/reasoning-and-psychology.md`. When the answer depends on context, use the worked comparisons in `decision-rationale.md`. For mixed work, select by the job of each part.
+A lookup, not a reading list. Start from the table under "What to read" in SKILL.md; it names the files for your deliverable. Come here only to find a file whose trigger is in the brief. If no trigger matches, open nothing more.
 
 ## Provenance: two tiers of rules
 
 | Tier | Where | Authority |
 |---|---|---|
-| **Validated** | `principles/*.md`, SKILL.md, R150 workflow in `render-and-review.md` | Distilled from 191 side-by-side rounds of Anthony's own picks. Read each finding within its tested scope. Later, narrower findings qualify broad summaries. Explicit defaults in these files remain defaults. |
-| **Default (`default`)** | the other details in "Workflow and default references" below | Unvalidated defaults for surfaces the rounds never covered, filtered through the validated rules. Tag: `default`. Never overrides a validated rule, dealbreaker or non-negotiable, and cannot by itself justify a BLOCK in a critique. |
+| **Validated** | `principles/*.md`, SKILL.md, R150 workflow in `render-and-review.md` | Distilled from 191 side-by-side rounds of Anthony's own picks. Read each finding within its tested scope. Later, narrower findings qualify broad summaries. Explicit defaults in these files remain defaults, including everything under a "Format defaults" heading that carries no round. |
+| **Default (`default`)** | Those headings, and the workflow and default references below | Unvalidated defaults for surfaces the rounds never covered, filtered through the validated rules. Tag: `default`. Never overrides a validated rule, dealbreaker or non-negotiable, and cannot by itself justify a BLOCK in a critique. |
 
-## Validated principles (read the categories the task touches)
+## Validated principles
+
+"Table" means the file is in the SKILL.md reading table for that deliverable. "Carried" means SKILL.md already states its rules, so there is nothing to gain by opening it on a build.
 
 <!-- principles:start -->
-| File | Category |
-|---|---|
-| `principles/core-tenets.md` | Core Tenets |
-| `principles/composition-and-structure.md` | Composition & Structure |
-| `principles/typography.md` | Typography |
-| `principles/color.md` | Color |
-| `principles/contrast-and-hierarchy.md` | Contrast & Hierarchy |
-| `principles/motion.md` | Motion |
-| `principles/tone-and-emotional-register.md` | Tone & Emotional Register |
-| `principles/material-texture-surface.md` | Material / Texture / Surface |
-| `principles/imagery-and-photography.md` | Imagery & Photography |
-| `principles/iconography-and-supporting-graphics.md` | Iconography & Supporting Graphics |
-| `principles/grid-and-systemization.md` | Grid & Systemization |
-| `principles/brand-flexibility.md` | Brand Flexibility |
-| `principles/text-image-relationship.md` | Text / Image Relationship |
-| `principles/data-information-design.md` | Data / Information Design |
-| `principles/interaction-and-affordance.md` | Interaction & Affordance |
-| `principles/sound-motion-sync.md` | Sound / Motion Sync |
-| `principles/density-and-information-load.md` | Density & Information Load |
-| `principles/consistency-across-a-series.md` | Consistency Across a Series |
-| `principles/cultural-reference-sensibility.md` | Cultural / Reference Sensibility |
-| `principles/imperfection-and-authenticity.md` | Imperfection & Authenticity |
-| `principles/negative-constraints.md` | Negative Constraints |
-| `principles/product-ui-and-dashboards.md` | Product UI & Dashboards |
-| `principles/web-and-landing.md` | Web & Landing |
-| `principles/social-and-glance-media.md` | Social & Glance Media |
-| `principles/decks-and-presentations.md` | Decks & Presentations |
-| `principles/email.md` | Email |
-| `principles/mobile-app.md` | Mobile App |
-| `principles/documents-and-long-reading.md` | Documents & Long Reading |
-| `principles/imagery-and-media-production.md` | Imagery & Media Production |
-| `principles/identity-and-marks.md` | Identity & Marks |
-| `principles/print-and-physical.md` | Print & Physical |
-| `principles/reasoning-and-psychology.md` | Reasoning and Psychology |
+| File | Category | Open when |
+|---|---|---|
+| `principles/core-tenets.md` | Core Tenets | Carried. Open to trace a tenet to its rounds |
+| `principles/composition-and-structure.md` | Composition & Structure | Table: poster, cover, print, social card |
+| `principles/typography.md` | Typography | Table: every build except dashboards and phone apps |
+| `principles/color.md` | Color | Table: every build |
+| `principles/contrast-and-hierarchy.md` | Contrast & Hierarchy | Carried (tenet 2). Open to trace it to its rounds |
+| `principles/motion.md` | Motion | Table: motion, video. Also a page or screen whose brief asks for animation |
+| `principles/tone-and-emotional-register.md` | Tone & Emotional Register | The brief asks for two tones that pull apart |
+| `principles/material-texture-surface.md` | Material / Texture / Surface | The brief asks for texture, grain, depth or a material |
+| `principles/imagery-and-photography.md` | Imagery & Photography | Table: photo-led email, poster or cover; image prompts. Also when you must choose or retouch supplied photographs |
+| `principles/iconography-and-supporting-graphics.md` | Iconography & Supporting Graphics | You are drawing or choosing an icon set |
+| `principles/grid-and-systemization.md` | Grid & Systemization | One design ships in several aspect ratios |
+| `principles/brand-flexibility.md` | Brand Flexibility | A supplied brand rule conflicts with a rule here |
+| `principles/text-image-relationship.md` | Text / Image Relationship | Carried (Imagery section). Open when more than a headline or a small label must sit on a photograph |
+| `principles/data-information-design.md` | Data / Information Design | Table: dashboard, chart, and a deck or document with charts |
+| `principles/interaction-and-affordance.md` | Interaction & Affordance | Table: web page with a form, calculator or other control |
+| `principles/sound-motion-sync.md` | Sound / Motion Sync | Carried (Motion defaults). Open when a film has music or a voiceover to cut to |
+| `principles/density-and-information-load.md` | Density & Information Load | The copy supplied is too long for the format |
+| `principles/consistency-across-a-series.md` | Consistency Across a Series | The deliverable is a series, not one piece |
+| `principles/cultural-reference-sensibility.md` | Cultural / Reference Sensibility | The brief names an era, movement or culture |
+| `principles/imperfection-and-authenticity.md` | Imperfection & Authenticity | The brief asks for a hand-made or glitch look |
+| `principles/negative-constraints.md` | Negative Constraints | Carried (Dealbreakers). Open when the user asks for something on that list |
+| `principles/product-ui-and-dashboards.md` | Product UI & Dashboards | Table: dashboard, internal tool, desktop app, phone app |
+| `principles/web-and-landing.md` | Web & Landing | Table: any web page |
+| `principles/social-and-glance-media.md` | Social & Glance Media | Table: social card |
+| `principles/decks-and-presentations.md` | Decks & Presentations | Table: deck |
+| `principles/email.md` | Email | Table: email |
+| `principles/mobile-app.md` | Mobile App | Table: phone app screen |
+| `principles/documents-and-long-reading.md` | Documents & Long Reading | Table: document, report, resume |
+| `principles/imagery-and-media-production.md` | Imagery & Media Production | Table: video, image prompts. Also when a page needs illustration |
+| `principles/identity-and-marks.md` | Identity & Marks | Table: logo, identity |
+| `principles/print-and-physical.md` | Print & Physical | Table: a poster, label or card that will be printed; packaging or stationery |
+| `principles/reasoning-and-psychology.md` | Reasoning and Psychology | No rule you read covers the case |
 <!-- principles:end -->
 
-`evidence.md` holds the coverage tracker and round log (his picks and reasoning), about 130 KB. Never load it whole: search it for the round ids a rule cites (each round is one line), and only to resolve ambiguity or quote him.
+## Workflow and default references
 
-## Workflow and default references (read when the trigger matches)
-
-| File | Read when |
+| File | Open when |
 |---|---|
-| `../scripts/lint.mjs`, `../scripts/review-video.mjs`, `../../../evals/` | Web output: run the no-model source scan before looking (`render-and-review.md`). Exported video: run the file check and look at its hold frames (`media-prompts.md`). Evals: a protocol and fixed briefs for testing whether the skill improves output; not loaded during design work |
-| `render-and-review.md` | Before every final pass on any visual: the R150-validated render loop, measurement, typography checks and “Looked at” note; its tool example and unasked format details remain defaults; the motion review (slow it down, step it, test touch on a device) |
-| `process-and-critique.md` | Starting any non-trivial task (ask vs decide, state the direction); the user asks for a critique, review or audit; before handing off finished work (scored review, self-review loop, review passes, system derivation); asked to add motion or to produce variants (sections 12 and 13) |
-| `ui-craft.md` | Any interactive UI: states (loading, empty, error, edge), worst-case content stress tests, focus and keyboard, targets, forms, control and card geometry, hover and touch behavior, drag and gesture feel, web on phones, accent and dark surfaces, multi-page consistency, UI motion and dropped frames, sample content and copy, laws of UX |
-| `formats.md` | Slide decks, dashboards, charts and data graphics, landing pages, docs, email, mobile and native screens, social cards, resumes and print, diagrams, design-system docs |
-| `media-prompts.md` | Writing prompts for image or video models; building timeline-based motion graphics; exporting MP4; negative-prompt lists; QA of generated media |
-| `scripts-and-direction.md` | Any non-Latin script, right-to-left layout, CJK, mixed-language or translated content, locale formats; before writing "left" or "right" in a spec |
-| `brand-and-registers.md` | A brand guide, `DESIGN.md` or "in the style of X" is supplied; no brand exists but the work is for a business; the brief is product UI, news, document, showcase or console (extra tonal registers) |
-| `decision-rationale.md` | A stated preference does not obviously fit the case, two rules seem to pull apart, or you must explain a decision: his reasons for each stated preference, its exceptions and links |
-| `validation-queue.md` | You are planning the next quiz round, or want to promote a `default` rule to validated |
+| `render-and-review.md` | Table: every build. The R150-validated render loop, measurement and typography checks |
+| `process-and-critique.md` | Table: critique. Also when the user asks for variants or for places to add motion |
+| `formats.md` | Table: flowcharts and diagrams, design-system docs, TV, watch, car and kiosk screens. Other format rules now sit at the foot of each deliverable's own file |
+| `media-prompts.md` | Table: a prompt for an image or video model |
+| `ui-craft.md` | You are writing working interface code with drag, gestures, custom controls or live data, or the screen shows AI answers or a chat ("AI surfaces" section). Search its headings and read those sections only |
+| `scripts-and-direction.md` | The copy is not Latin left to right, or will be translated |
+| `brand-and-registers.md` | A brand guide, `DESIGN.md` or named style was supplied |
+| `decision-rationale.md` | The user asks why, or two rules you read disagree. Search it by the decision |
+| `evidence.md` | Never open it (about 130 KB). When the user asks for his words or a round, search it as SKILL.md shows |
+| `validation-queue.md` | You are planning the next quiz round, or want to promote a `default` rule |
+| `../scripts/lint.mjs`, `../scripts/review-video.mjs` | Run, do not read. Web source: `render-and-review.md`. Exported video: `principles/motion.md` |
+| `../../../evals/` | Never during design work. It tests whether the skill improves output |
 
 ## Precedence in one line
 Protect the non-negotiables. Honor the brief and brand locks, flagging the smallest necessary departure. Apply the foundation within scope. Tone shapes what remains open. Use defaults only for gaps. See the specific conflicts in SKILL.md.

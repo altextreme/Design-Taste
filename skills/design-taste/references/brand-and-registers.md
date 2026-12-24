@@ -1,6 +1,6 @@
 # Brand Files (L3) and Extra Registers
 > **Status: default guidance. Not yet validated by Anthony's comparison rounds.** Follow these as defaults for surfaces his validated rules (`principles/*.md`, SKILL.md) don't cover. Wherever they conflict with a validated rule, a dealbreaker, or a non-negotiable, the validated rule wins.
-> **Read when:** a brand guide, design-system file or `DESIGN.md` is supplied or named; the user says "in the style of <brand>"; no brand exists but the work is for a business; the brief is a product UI, news page, document, product showcase or dashboard (none fit the five existing registers); the user asks for a style that is on the explicit-request-only list.
+> **Read when:** a brand guide, design-system file or `DESIGN.md` is supplied; or the user names a style ("in the style of <brand>", or one on the explicit-request-only list). A business with no brand file does not need this file: the register table in SKILL.md is enough.
 
 ## A. Ingesting a brand file as L3
 

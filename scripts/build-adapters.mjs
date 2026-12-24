@@ -36,7 +36,7 @@ const outputs = {
     '# Design Taste (paste into a system prompt, custom instructions, or a project instruction file)\n<!-- Generated from SKILL.md by scripts/sync-skill.sh. Replace <SKILL_DIR> with the folder holding the references, or attach those files. -->\n'
     + withDir(body),
   'agents-md-snippet.md':
-    '## Design taste (always-on core)\nWhen you generate, art-direct or critique anything visual (UI, web, slides, posters, data graphics, motion, image-model prompts), apply the design-taste skill. Full rules live in `<SKILL_DIR>/SKILL.md`; read it, then read the matching file in `<SKILL_DIR>/references/` (start with `references/index.md`) before designing.\n'
+    '## Design taste (always-on core)\nWhen you generate, art-direct or critique anything visual (UI, web, slides, posters, data graphics, motion, image-model prompts), apply the design-taste skill. Full rules live in `<SKILL_DIR>/SKILL.md`; read it, then read only the files its "What to read" table names for the deliverable (they are in `<SKILL_DIR>/references/`) before designing.\n'
     + withDir(['Core tenets', 'Non-negotiables', 'Dealbreakers'].map(section).join('\n\n')) + '\n',
 };
 

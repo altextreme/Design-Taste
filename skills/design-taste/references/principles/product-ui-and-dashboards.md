@@ -61,4 +61,28 @@
 - **A motion pass lists what it rejected, and why, beside what it proposes.** Keep the proposals short and ranked by how much they help; give each rejected idea one line naming the reason (used constantly, a readout being acted on, delays reading). *Why:* seeing what was rejected shows the pass was careful, so the proposals earn more trust; the rejections teach the reasoning so he can apply it himself; and they stop the same motion being suggested again later. *Not ticked:* rejected ideas are noise; a shorter report is easier to act on; rejections only on request. *No flip condition given.* `L1` · R164
 - **A failed non-negotiable blocks the piece, whatever its score, and the review says so first.** A high score is reported but overridden; the blocker is named at the top and must be fixed before re-review. *Why:* some failures stop a piece being usable whatever else is good; a high score can hide a serious problem; calling it blocked makes sure it gets fixed first. *Not ticked:* the score already reflects it; "blocked" is too harsh; only accessibility failures should block. `L1` · R169
 
+## Format defaults (`default`)
 
+These fill gaps the rounds did not test. Any validated rule above wins.
+
+### Dashboards and data-dense UI
+- Treat it as reference media: dense by design, organized by the same hierarchy. Region order: KPI row, one primary chart, one secondary chart or table. Each region answers one question. `L1` structure; `L2 (utility)` density · default
+- A KPI tile is a label, one figure, its change against the prior period (arrow and sign, never color alone), and a small trend line over recent periods. Lead with the figure, support with the label. `L1` · R175 (one round)
+- Figures that stack in columns or sit in rows use tabular numerals so values do not jitter. A single number inside a sentence stays proportional. If the face lacks tabular figures, change the face for the numeric tier. `L1` · default
+- Chart titles state the finding, with a source line beneath. `L1` · default
+- Filtering: filters show their current state, the result count updates, and view state (filters, tab) lives in the address so a view can be shared. Last good values stay on screen when a fetch fails; sample data is labeled as sample; freshness is shown. `L1` · default
+- Internal tools and dashboards sit outside the funnel: state the job, the decision it supports and how often it is checked, then find the one comparison the user checks the screen for (pace against target, against last period) and build the primary region around it. Chart titles state that finding. `L1` · default
+- Do not fix region heights or scroll inside a card; let content set the height, or show "View all n" so no row is silently cut. A partial current period is never plotted as a full one. `L1` · default
+- Structure: each key metric is its own card and each section sits in a container on a lightly tinted page; rows inside a section are separated by hairlines, never boxed one by one (R173, R174, R088). Accent on named events only: primary action, selected item, progress, the one key number, active section label, links (R158). Names and values are specific and plausible, never "Metric A". `L1` · default
+- A change is colored by what it means, not by its direction. Where lower is better (cost, churn, errors), a rise is the warning color; a volume with no good direction stays neutral. When the comparison base is tiny, show the earlier value in words ("was 1") rather than a dramatic percentage. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
+- A period that has not finished is compared neutrally (no good or bad color) and drawn dashed in the chart until it closes. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
+- A stat card's trend line covers the same window as the main chart, so the cards and the chart tell one story. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
+- Missing data is never shown as zero. Use a dash for an unknown value, an outlined empty cell in a grid, and a setup step (not an all-clear) for an account with no data yet. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
+- The previous period, when shown, is a quiet gray or dashed line behind the current one; every headline figure states its one baseline. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
+- Date range: one control shows the active range in words, with steps to the previous and next period; presets come first and a calendar sits behind "Custom"; the calendar keeps a fixed height and its Apply button states the span chosen. `L1` · default (adapted from abdiraimov-otabek/dashboard-design-skill, 2026-11 field review)
+- A ranked breakdown (top products, top cafés) is a hairline list of rank, name, share bar, value and share (R184); a row can filter the dashboard; "View all" opens the full list with search. Not a tint behind the row (it reads as selected). At phone width the bar runs thin along the bottom of each row so the names keep their room (R190). `L1` · R184, R190 (list form adapted from abdiraimov-otabek/dashboard-design-skill)
+
+**Avoid**
+- Hero images, oversized headlines or marketing copy inside a data tool; row striping; per-chart decoration; color as the only status signal (pair with text or shape). Status chips are fine; pill buttons are not. · default
+
+**Check:** can the one question per region be answered in seconds? Numbers aligned? Do x-axis labels sit under their bars (R154)? Every chart has axes, units and a finding title? Accent count within budget? Freshness and sample labels present?
