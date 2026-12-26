@@ -372,8 +372,21 @@ These combine direct answers, later comparisons and attributed field notes. Pref
 - **Not chosen as reasons:** the peak-end effect, and "reads as abrupt or lazy", were offered and not selected.
 - **Links:** `principles/social-and-glance-media.md`; purpose sets the design (SKILL.md funnel stages).
 
+## Node: taste-not-recipes
+- **Decision:** a tone never comes with a set typeface, pairing, palette or opening. Brand guidelines that name them are followed.
+- **Because (his words):** "I don't want recipes. I want taste." "We need to allow for variety." On the headline-left opening: nothing inherently wrong with it, but not the standard and not the only way to treat a header.
+- **What happens to the rounds:** R026, R056, R060 and R061 stay as evidence of what won on those briefs and why. They no longer set a default.
+- **Basis:** stated direction, not a comparison round.
+- **Links:** `principles/tone-and-emotional-register.md`; `principles/typography.md`; `scripts/draw.mjs`; queue 65, 106.
+
+## Node: no-invented-proof
+- **Decision:** testimonials, ratings, customer counts, awards and press mentions are never made up. A finished-looking stand-in says what to supply.
+- **Because (his words):** "that stuff shouldn't be faked. But it needs to be easy enough to be representative of the content that I will need to supply."
+- **Narrows:** R171, which allowed realistic proof if the delivery note listed it. Ordinary copy and sample data still look real.
+- **Basis:** stated direction. The quote stand-in's look is untested (queue 107).
+
 ## Node: no-hairline-didone-outside-luxury
-- **Decision:** hairline Didone typefaces are a dealbreaker outside the luxury register (where a high-contrast Didone at full display scale is welcome).
+- **Decision:** hairline Didone typefaces are a dealbreaker in quiet or editorial work. In luxury work a high-contrast Didone at full display scale is allowed, not expected.
 - **Because:** the hairlines vanish at small sizes; extreme thick-thin contrast makes legibility fragile.
 - **Not chosen as reasons:** tone mismatch and overuse as a cliché were offered and not selected. The reason is legibility, so a Didone at large display scale is not objected to on these grounds.
 - **Links:** luxury register (SKILL.md tonal presets); core tenet 4; `principles/typography.md`.

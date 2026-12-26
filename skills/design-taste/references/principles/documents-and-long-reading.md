@@ -31,7 +31,7 @@ These fill gaps the rounds did not test. Any validated rule above wins.
 **Check:** page type declared? Title a question? Contents list tracks scroll? Links underlined at rest?
 
 ### Resumes, one-pagers and print documents
-- This is a composed page, not a dashboard. Warm off-white ground, one scarce accent, one warm undertone across all neutrals, hierarchy from size and weight within one family. `L2 (quiet/premium)` · default
+- This is a composed page, not a dashboard. A light ground that prints well, one scarce accent, one undertone across all neutrals, hierarchy from size and weight within one family. `L2 (quiet/premium)` · default
 - Margins track formality: denser documents take tighter margins, formal ones more. One strict grid, flush left, a clear reading chain from name or title to the first fact. `L1` · default
 - Use opaque colors, not alpha, anything exported to PDF; embed or outline fonts; build at the physical page size. `L1` · default
 - One page means one page: cut, do not shrink. Dates and figures in tabular numerals. Every claim is a real one. `L1` · default

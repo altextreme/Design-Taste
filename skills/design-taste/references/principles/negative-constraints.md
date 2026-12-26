@@ -43,7 +43,7 @@
 - **Simulated paper texture.** Fake paper tooth or fiber as a background effect. R062
 - **Italic emphasis in display serifs.** Collisions between ascenders and descenders, and a general preference for weight-based emphasis. R025
 - **Display faces with quirky, idiosyncratic letterforms.** Odd glyph shapes that hurt readability, especially in letters like *h* and *f*. R011
-- **Hairline Didone display serifs, outside luxury.** Extreme thick-thin contrast that makes text "extremely difficult to read" in quiet or editorial work (R012). The exception is luxury, where a Didone at large display size on a dark field is preferred (R060). Never use one at small sizes. R012, R060
+- **Hairline Didone display serifs, outside luxury.** Extreme thick-thin contrast that makes text "extremely difficult to read" in quiet or editorial work (R012). A Didone at large display size on a dark field can work, and won one luxury brief (R060). Never use one at small sizes. R012, R060
 - **Near-tangents.** Elements that almost touch, especially corner to corner, such as a label's last character nearly kissing a window corner in the image. R020
 
 ---

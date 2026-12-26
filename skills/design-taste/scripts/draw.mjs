@@ -59,8 +59,7 @@ Face     yours: the voice you described
 Opening  yours, against: ${d.opening}${d.avoid.length ? `\nSkip     ${d.avoid.join(', ')}` : ''}
 
 Try each one properly before you choose, and find the version of it this subject could own.
-Brand colors, a leading photograph, and any rule with a round behind it beat the draw.
-If the register fixes the kind of face, keep the kind and use the letters.`);
+Brand colors, a leading photograph, and any rule with a round behind it beat the draw.`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2));
