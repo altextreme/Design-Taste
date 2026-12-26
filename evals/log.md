@@ -266,3 +266,17 @@ Gabarito set the headline on 4 of 4 `design-taste` habit apps. The headline sat 
 - Six plans a side is a small sample, and the operator, not Anthony, read them.
 
 **What changed because of it:** `draw.mjs` is in step 3 of the workflow as a `default`. Queue item 106 puts it to Anthony on finished pages.
+
+### Same day: tone presets without typefaces or palettes
+
+Anthony asked for "taste", not recipes, so the presets now say what a tone needs and name no typeface or palette. Three fresh plans, nothing built, on the tones that used to come with a fixed look. There was no before run, so compare them with the old preset text.
+
+| Brief | Old preset | Plan |
+|---|---|---|
+| Private jeweler | Didone, jewel-toned field, gold accent | Ysabeau (a sans) on pale blue, garnet block, red action |
+| Museum joinery show | Warm editorial serif, muted color | Radley (a soft serif) on deep blue, pale wood action |
+| Children's science club | Rounded sans, brighter and more hues | Besley (a slab) on pale teal, red action |
+
+- None opened with the headline left and the picture right.
+- The jeweler page needed a testimonial and got the new stand-in: "Two or three sentences from a customer: who the ring was for, what they asked us to make, and what happened when they gave it." Its invented making time is marked "Example". No plan invented proof.
+- **Watch:** the jeweler's solid block is wine again (`#4B0F27`), the habit found above. One page is not a pattern; `habits.mjs` should be run on the next set.
