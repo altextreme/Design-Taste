@@ -61,6 +61,7 @@ Every push runs the script tests, the macOS/Linux installer (install, upgrade, r
 skills/design-taste/
 ├── SKILL.md                       tenets, non-negotiables, workflow, defaults, presets, dealbreakers, checklist
 ├── agents/openai.yaml             Codex display metadata (ignored elsewhere)
+├── scripts/draw.mjs               deals the colors, faces and opening a first idea must beat, so projects stop converging (zero dependencies)
 ├── scripts/lint.mjs               no-model source scan for measurable dealbreakers (zero dependencies; tests alongside)
 ├── scripts/review-page.mjs       no-model check of a rendered page: contrast on real pixels, overlap, clipping, tap targets, focus, fonts (needs Chrome, Edge or Chromium)
 ├── scripts/review-video.mjs       no-model check of an exported video: spec, flashes, dips to black, audio peak, text contrast, hold frames (needs ffmpeg)

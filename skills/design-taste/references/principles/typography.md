@@ -5,7 +5,7 @@
 ## Choosing the faces (`default`)
 
 1. **Describe the voice in two physical words a sign painter could act on:** cut, stamped, narrow, round, upright, inky. "Warm" and "modern" fit everything and choose nothing.
-2. **Set the real headline in three faces of different construction,** in one weight each: say, an old-style serif, a grotesque, a wide or condensed sans, a slab, a humanist sans. If the register already names the kind (quiet: editorial serif, R026; playful: rounded sans, R056), compare three inside it. Browse a font library by construction, not from memory: the names that come first are the ones every project gets. Your first idea may be one. View them together at real size over the chosen field.
+2. **Set the real headline in three faces of different construction,** in one weight each: one for the voice you described, two from the draw (SKILL.md, step 3). If the register already names the kind (quiet: editorial serif, R026; playful: rounded sans, R056), compare three inside it and use the draw's letters. The names that come to mind first are the ones every project gets. View them together at real size over the chosen field.
 3. **Keep the one that has the voice, stays easy to read, and has good letters in these exact words and figures** (R012).
 4. **Choose the text face for this pairing too.** The same one everywhere makes different brands look related.
 

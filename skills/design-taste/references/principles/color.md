@@ -13,14 +13,14 @@
 Voice and signal may be one color on a page or tool. On any one ground, the action is the clearest contrast there.
 
 **Choose by comparing, before styling.**
-1. **Try three on the real first screen.** In a scratch file, set the real headline, one line of text, the button and a card. Make three versions that differ in plan, not shade: a light tinted field, a deep field, and a quiet field with one large solid block. Give each a different hue family, at the saturation the register allows; your first idea may be one. View them small, in one image: any first palette can be justified afterwards.
+1. **Try three on the real first screen.** In a scratch file, set the real headline, one line of text, the button and a card. Make three versions that differ in plan, not shade: a light tinted field, a deep field, and a quiet field with one large solid block. Give each a different hue family, at the saturation the register allows: one is the subject's own color, the other two come from the draw (SKILL.md, step 3). Your first idea arrives fresh and is often the same one every other brief got, and any palette can be justified afterwards. View them small, in one image.
    - Brand palette or leading real photograph: the hues are fixed; vary which one takes the field, and how much.
    - Subject with a set temperature (institutional, R036; food, gathering, hospitality, R061): vary the hue inside it.
    - Composed piece: the light version is plain paper unless the image calls for a tint (R034).
    - Work tool: keep a light plan unless the brief calls for dark; vary the hue and where the solid color sits.
    - Small job or no renderer: write the three as one line each.
 2. **Let the signal mean something in the content.** If the picture, product or list has a color people must notice, use it for the action and selection too, so image and controls belong together. Give it no second meaning later.
-3. **Keep the version** where field, voice and action are obvious at thumbnail size and the feeling suits this visitor's situation. If one disappears into another, change which color does which job before you change saturation. If work for another client is visible, do not reuse its palette.
+3. **Keep the version** where field, voice and action are obvious at thumbnail size and the feeling suits this visitor's situation. If one disappears into another, change which color does which job before you change saturation.
 4. **Set the amount by surface.**
 
 | Surface | Field | Voice | Signal, other hues |

@@ -27,6 +27,6 @@ jobs:
         with:
           node-version: 22
       - name: Repository and scanner tests
-        run: node --test skills/design-taste/scripts/lint.test.mjs scripts/*.test.mjs
+        run: node --test skills/design-taste/scripts/lint.test.mjs skills/design-taste/scripts/draw.test.mjs scripts/*.test.mjs
       - name: Adapters match the skill
         run: node scripts/build-adapters.mjs --check

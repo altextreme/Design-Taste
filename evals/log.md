@@ -232,3 +232,37 @@ The new version won 8 of 22 comparisons, so **these rounds give no evidence that
 - Rounds 3, 8 and 11 stay. Their briefs split, or the draft won (chart), and nothing he said points at them clearly.
 
 **On the AI director:** it had scored round 7 two to nothing in favor, on two other briefs. That is one more case of it disagreeing with him, and of a win on two briefs meaning little. The combination released as v2.18.0 has not been compared as a whole.
+
+## Habit check — 2026-12-26 (Runs 5 and 6 reread, and twelve plans)
+
+Anthony does not want a house style, and had noticed too much yellow. Blind picks could not show it, because each compares pieces for one brief. `habits.mjs` was written to look across briefs.
+
+**Finished pages, Runs 5 and 6.** Nothing in the skill or the briefs asks for yellow.
+
+| Version | Bike shop, pricing and loan pages with a mostly yellow first screen |
+|---|---|
+| v2.17.3 | 5 of 6 |
+| v2.17.4 | 3 of 3 |
+| v2.18.0 draft, with the three-palette comparison | 1 of 3 |
+| `frontend-design` | 0 of 6 (it leans pink) |
+
+Gabarito set the headline on 4 of 4 `design-taste` habit apps. The headline sat left with the picture right on 4 of 4 bike shops.
+
+**Plans only.** Six different landing page briefs, one fresh worker each, same model, nothing built: first with v2.18.0, then with `scripts/draw.mjs` added.
+
+| Brief | v2.18.0: main solid color, headline face | With the draw |
+|---|---|---|
+| Bike shop | wine `#5A1A24`, Overpass | teal `#0F474B`, Proza Libre |
+| Pricing | mulberry `#7A1C54`, Aleo | blue `#14509F`, Red Hat Display |
+| Loan | wine `#5A0F33`, Mitr | green `#00543E`, SN Pro |
+| Movers | brick red `#983E2F`, Encode Sans Expanded | teal `#0B5559`, Proza Libre |
+| Choir | plum `#5A1840`, Gabarito | raspberry `#8A1B4E`, Overlock |
+| Bill splitter | olive `#A3B45C`, Aleo | raspberry `#8C1F50`, Lexend |
+
+- **Color: improved.** v2.18.0 used no yellow, but five of six unrelated businesses came out wine to brick red. Asking for three hue families had moved the habit, not removed it. With the draw that fell to two, both dealt pink.
+- **Faces: not shown to improve.** One face appeared twice in each set.
+- **Openings: not shown to improve.** Plans varied without the draw, so the left-headline habit in finished pages was not reproduced here.
+- **Quality: unknown.** A dealt color beat the subject's own on five of six briefs, where picking at random would give four. Nobody has compared the finished pages.
+- Six plans a side is a small sample, and the operator, not Anthony, read them.
+
+**What changed because of it:** `draw.mjs` is in step 3 of the workflow as a `default`. Queue item 106 puts it to Anthony on finished pages.

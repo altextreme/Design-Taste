@@ -43,6 +43,12 @@ These metrics apply only to arm C. Arm B uses its own routing and is not measure
 3. **Blind judgment.** Anthony picks the best and worst of the renders per brief, without knowing the arms, and says why in one line. This is the only judgment that counts.
 4. **Hard blockers.** An arm that fails a non-negotiable (contrast, collisions, hierarchy, reading order, paragraph links) fails that brief whatever else it scores.
 
+## Habits across briefs
+
+Blind picks compare pieces inside one brief, so a color, face or opening that turns up on every brief never shows in them. After a run, look across it:
+
+`node evals/habits.mjs <run-dir>` renders each first screen, names its main color, headline face and opening, and lists any value found on three or more different briefs. It reports and does not score. Run it on one skill at a time, once the mapping is open, and add what repeats to the log. A repeat is only a problem when nothing in the briefs asked for it.
+
 ## Promotion and stopping rules
 
 - The skill is working if arm C is picked best on more briefs than either other arm and has no more blockers than arm B.
