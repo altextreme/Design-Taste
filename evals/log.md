@@ -324,3 +324,17 @@ Anthony asked for "taste", not recipes, so the presets now say what a tone needs
 - **Blind page:** both opened before a pick unlocks; a reason is asked for; each version comes first on two briefs; the first brief comes back at the end with the order swapped; then the two sets of four.
 - **Rule set beforehand:** the new text goes in only if it is picked on more briefs than today's text and its set is not called the less varied. A tie leaves the skill alone, because the new text narrows a rule he chose. If the repeated brief shows him choosing the position and not the page, the round counts as no result.
 - **Limits:** four briefs; pictures made in code, not by an image model or a photographer.
+
+**Found while building the shared pages: the draw does not stop the habits it was written for.** All four were built with the draw and none had seen another. All four came out yellow or amber with a slab serif headline.
+
+| Page | Dealt | Used | The designer's reason, from the names in the code |
+|---|---|---|---|
+| Piano tuner | orange, blue | amber, Besley | brass |
+| Wills | orange, indigo | pale yellow, Besley | a legal pad |
+| Adult swimming | yellow, teal | pale yellow, Aleo | lamplight and dry land |
+| Beekeepers | green, indigo | amber, Besley | honey |
+
+- Every reason is sensible for its own client, which is why nobody working on one page can see the habit. The draw only offers alternatives, and a designer can always argue for the first idea.
+- Together with Run 7: 11 of 12 pages had a slab serif headline.
+- For this round only, the piano, wills and swimming pages were sent back to use a color they had been dealt (blue, indigo, teal) and a headline face that is not a slab. Both versions of a page still share it, so the picture test is unaffected. The operator chose the changes, so these four pages say nothing more about the draw.
+
