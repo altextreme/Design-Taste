@@ -357,3 +357,27 @@ Anthony asked for "taste", not recipes, so the presets now say what a tone needs
 - **What cannot be separated:** the new rule changed what was shown as well as how it was made. Its wills page has papers and no people, and its piano pictures are nearly one color. "What it shows" was tapped on all four, so the subject may matter as much as the line.
 - **Limits:** four briefs, all drawn in code. It does not test photographs, generated images, or a brand with its own style, which still come first.
 
+## Run 9 — 2026-12-27 (a draw that can say no; counted, not judged; queue 106)
+
+**Written before any page was built.** Run 8's shared pages showed that a draw which only offers other ideas is ignored. This asks whether one that throws out first ideas changes what a set of pages looks like. He agreed to a count on eight pages with the skill left alone.
+
+**The habit, counted on the eight pages already made with today's draw** (four from Run 7, four shared pages from Run 8 as first built, before three were recolored), by `habits.mjs`:
+
+| Brief | First screen | Headline face |
+|---|---|---|
+| Bike shop | red 89% | Aleo, slab |
+| Bill splitter | red 71% | Special Gothic Expanded One, wide sans |
+| Movers | orange 89% | Hepta Slab, slab |
+| Science club | red 87% | Besley, slab |
+| Piano tuner | orange 100% | Besley, slab |
+| Wills | yellow 98% | Besley, slab |
+| Adult swimming | yellow 73% | Aleo, slab |
+| Beekeepers | orange 97% | Besley, slab |
+
+All eight are red, orange or yellow. Seven of eight headlines are slabs.
+
+- **The change:** the designer names a first color and a first kind of headline face, then runs the draw. Each has an even chance of being struck. A struck color takes its neighbors with it; a struck slab takes the sturdy text serif. It names no replacement. Anything a brand or a leading photograph has settled is left out. The dealt opening stays as it was.
+- **Pieces:** the same eight briefs, each built once by a fresh worker with `worker-prompt.md` and the changed copy of the skill. Seeds are set so that two briefs lose both ideas, two lose the color, two lose the type and two lose neither, shuffled across the briefs. That is the even chance without the luck of eight coin flips.
+- **Rule set beforehand:** it earns a blind round only if all of these hold: at most five of eight first screens are red, orange or yellow; no single color family leads more than three; no kind of headline face leads more than four; every struck idea stayed out; no page has script errors or runs wider than the screen. Otherwise it does not, and that is reported.
+- **Limits:** this counts sameness, not quality. A set can be varied and worse. Four of the earlier pages were built without pictures; color and type were chosen the same way. One page per brief.
+
