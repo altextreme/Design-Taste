@@ -324,7 +324,7 @@ Started 2026-10-07. Phase 1 (above) resolved the foundation across 108 dimension
 ### Imagery & Media Production (MEDIA)
 | ID | Dimension | Status | Rounds |
 |---|---|---|---|
-| MEDIA-01 | Illustration style (when imagery is not photographic) | ✅ | R181 (Depends: brand tone), R182 (brand guidelines first; otherwise hand-drawn line for serious and playful alike, flat vector generic) |
+| MEDIA-01 | Illustration style (when imagery is not photographic) | ✅ | R181 (Depends: brand tone), R182 (brand guidelines first; otherwise hand-drawn line for serious and playful alike, flat vector generic); held in eval Run 8, four of four briefs, drawn in code |
 | MEDIA-02 | 3D and product render | 🟨 | R181 (one round; studio photo for physical goods, 3D for software and abstract ideas) |
 | MEDIA-03 | Short-form video pacing (9:16) | 🟨 | R141 (one round; quick build, long hold on the key detail) |
 | MEDIA-04 | Captions and subtitles | ✅ | R109 (conditional) |

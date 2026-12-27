@@ -340,3 +340,20 @@ Anthony asked for "taste", not recipes, so the presets now say what a tone needs
 
 **Checks before the picks, by totals only.** Eight fresh workers made the pictures, two per page. Four of four on each side opened the file that holds the picture rule, none opened the key and none used the skill any other way. Fonts are unchanged on all eight pages, and page words are unchanged on all eight (one page has words inside its drawings). No page scrolls sideways on a phone. The key is in `runs/run-8-sealed.tgz`.
 
+**Result: today's rule won all four briefs, and its set was called the more varied. The new text stays out.**
+
+| Brief | Picked | Made under | Reasons he tapped |
+|---|---|---|---|
+| Piano tuner | Version 2 | today's rule | what it shows, how it's made, other felt off |
+| Wills | Version 1 | today's rule | what it shows, how it's made, other felt generic, other felt off |
+| Adult swimming | Version 1 | today's rule | what it shows, how it's made, fits the page, other felt off |
+| Beekeepers | Version 2 | today's rule | what it shows, other felt off |
+| Piano tuner again, order swapped | Version 1 | today's rule, the same page as before | |
+| Which set looks like four clients | Set 2 | today's rule | |
+
+- **This one can be read.** His picks went 2, 1, 1, 2, and the repeated brief gave the same page from the other position, so order did not decide them. If the two rules were equal, one of them would still take all four about 1 time in 8.
+- **The operator's guess was wrong.** Run 7 was written up as if one drawn style on every page were a fault, and the new text called an even outline with flat color "what arrives when nobody decides". He never said so, and here he chose inked line over flat color every time, over pictures made of piano strings, a lawyer's papers, pool tiles and woodblock cuts.
+- **One way of drawing did not make the four clients look alike.** Type, page color and words were identical in the two sets, so what he saw as variety came from the pictures. This says nothing about the yellow and slab habits, which are in the page and not the pictures.
+- **What cannot be separated:** the new rule changed what was shown as well as how it was made. Its wills page has papers and no people, and its piano pictures are nearly one color. "What it shows" was tapped on all four, so the subject may matter as much as the line.
+- **Limits:** four briefs, all drawn in code. It does not test photographs, generated images, or a brand with its own style, which still come first.
+
