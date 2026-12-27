@@ -314,3 +314,13 @@ Anthony asked for "taste", not recipes, so the presets now say what a tone needs
 - Two workers who never saw each other's page reached the same idea on all four briefs: three aprons for three people, a cat on a sofa between two movers, tear-off tabs on salmon and wine, books and a sheet of paper.
 
 **For the next blind page:** ask for a reason with each pick, and show the last brief again with the order swapped, so a pull toward the first can be told from a preference.
+
+## Run 8 — 2026-12-27 (how a picture is made; queue 109)
+
+**Written before anything was built.** Run 7 showed one picture style on every page. This asks whether choosing the way of making from the subject does better than hand-drawn line every time.
+
+- **The one difference:** one passage in `principles/web-and-landing.md`. Today's text says "the brand's drawing style, or hand-drawn line when there is none". The new text asks what the picture has to show, what the trade itself makes or marks, for two ways tried small, and warns off an even outline filled with flat color. It names no styles to pick from, so it cannot become a menu. It is not in the skill; it goes in only if it wins.
+- **Same page, different pictures:** on four new briefs (piano tuner, lawyer who writes wills, adult swimming lessons, beekeepers) one worker builds the page with today's skill and leaves the picture places empty. Two fresh workers then each make the pictures for a copy, one per version. They may change the size or place of a picture, or give its space to the type, but not the words, typefaces, page colors or other sections. Run 7 compared whole pages, which differ in everything.
+- **Blind page:** both opened before a pick unlocks; a reason is asked for; each version comes first on two briefs; the first brief comes back at the end with the order swapped; then the two sets of four.
+- **Rule set beforehand:** the new text goes in only if it is picked on more briefs than today's text and its set is not called the less varied. A tie leaves the skill alone, because the new text narrows a rule he chose. If the repeated brief shows him choosing the position and not the page, the round counts as no result.
+- **Limits:** four briefs; pictures made in code, not by an image model or a photographer.
