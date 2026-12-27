@@ -338,3 +338,5 @@ Anthony asked for "taste", not recipes, so the presets now say what a tone needs
 - Together with Run 7: 11 of 12 pages had a slab serif headline.
 - For this round only, the piano, wills and swimming pages were sent back to use a color they had been dealt (blue, indigo, teal) and a headline face that is not a slab. Both versions of a page still share it, so the picture test is unaffected. The operator chose the changes, so these four pages say nothing more about the draw.
 
+**Checks before the picks, by totals only.** Eight fresh workers made the pictures, two per page. Four of four on each side opened the file that holds the picture rule, none opened the key and none used the skill any other way. Fonts are unchanged on all eight pages, and page words are unchanged on all eight (one page has words inside its drawings). No page scrolls sideways on a phone. The key is in `runs/run-8-sealed.tgz`.
+
