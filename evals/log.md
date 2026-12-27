@@ -405,7 +405,7 @@ Struck ideas stayed out on all six pages that lost one. No page has script error
 - **Rule set beforehand:** the stricter draw replaces today's if it is picked on at least as many briefs and its set is called the more varied. Otherwise it stays out. If the repeat shows him choosing the position, the round does not count.
 - **Limits:** four briefs. All four new pages lost at least one idea; in use about one job in four loses none. He has seen these four clients before, with other pages.
 
-**Correction, before any pick: the count in Run 9 was compared with the wrong pages.** The four fresh pages from today's draw do not lead with red, orange or yellow: they are indigo, plum, pale pink with teal, and pale blue with violet hills. The same clients came out yellow or amber four times out of four in Run 8, where the brief told the designer to leave the picture places empty. With no picture to carry the subject, the color carried it. The operator wrote that both kinds of page chose color "the same way". They did not.
+**Correction, before any pick: the count in Run 9 was compared with the wrong pages.** The four fresh pages from today's draw do not lead with red, orange or yellow. (Their colors are listed here once the picks are in.) The same clients came out yellow or amber four times out of four in Run 8, where the brief told the designer to leave the picture places empty. With no picture to carry the subject, the color carried it. The operator wrote that both kinds of page chose color "the same way". They did not.
 
 | Eight pages built the normal way | Today's draw (Run 7 and these four) | A draw that can say no |
 |---|---|---|
