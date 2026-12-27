@@ -280,3 +280,14 @@ Anthony asked for "taste", not recipes, so the presets now say what a tone needs
 - None opened with the headline left and the picture right.
 - The jeweler page needed a testimonial and got the new stand-in: "Two or three sentences from a customer: who the ring was for, what they asked us to make, and what happened when they gave it." Its invented making time is marked "Example". No plan invented proof.
 - **Watch:** the jeweler's solid block is wine again (`#4B0F27`), the habit found above. One page is not a pattern; `habits.mjs` should be run on the next set.
+
+## Run 7 — 2026-12-27 (today's skill with the draw against the same skill without it; queue 106)
+
+**Written before any pick.** The key is sealed: the script that shuffled the pages prints nothing, and the operator does not open it until the picks are in.
+
+- **The one difference:** `scripts/draw.mjs` and the sentences that send a designer to it. Both versions already say to compare three hue families, three kinds of typeface and a second opening. `evidence.md`, the tests and queue item 106 were left out of both.
+- **Pieces:** one page per version on four briefs (bike shop, movers, bill-splitting app, children's science club), each by a fresh worker with `worker-prompt.md` plus permission to run the helpers in `guidance/scripts/`.
+- **Page:** one version at a time, both opened before a pick unlocks, "too close" allowed. Each version comes first on two briefs.
+- **Fifth question, asked last:** the eight first screens in two sets of four, one set per version. Which set looks like four different clients? Pairs on one brief cannot show a habit that repeats across briefs, and that habit is what the draw is for.
+- **Rule set beforehand:** the draw stays only if it is not picked less often than the version without it, and its set is the one called more varied. Otherwise it comes out.
+- **How far to trust it:** not far. With four briefs, two equal versions would still split 3 to 1 or 4 to 0 about 6 times in 10. The rule leans against the draw because it is an unproven extra step.
