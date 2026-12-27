@@ -382,3 +382,26 @@ All eight are red, orange or yellow. Seven of eight headlines are slabs.
 - **Rule set beforehand:** it earns a blind round only if all of these hold: at most five of eight first screens are red, orange or yellow; no single color family leads more than three; no kind of headline face leads more than four; every struck idea stayed out; no page has script errors or runs wider than the screen. Otherwise it does not, and that is reported.
 - **Limits:** this counts sameness, not quality. A set can be varied and worse. Four of the earlier pages were built without pictures; color and type were chosen the same way. One page per brief.
 
+**Result: it passes, so it goes to a blind round. The skill is unchanged.** Totals only for now, because four of these pages are in that round; the table goes here when the picks are in.
+
+| Of eight first screens | Today's draw | A draw that can say no | Pass mark |
+|---|---|---|---|
+| Red, orange or yellow | 8 | 2 | 5 or fewer |
+| Largest single color family | 3 | 3 | 3 or fewer |
+| Largest kind of headline face | 7 slab | 4 slab | 4 or fewer |
+
+Struck ideas stayed out on all six pages that lost one. No page has script errors or runs wider than the screen. Every designer ran the draw once, and none opened the Skill tool or another folder.
+
+- **The strike is not the whole reason.** Of the four pages that kept their first color, two also left the warm end. Naming the idea first, and no longer being dealt colors, may do part of the work. This run cannot separate them.
+- **Slabs passed on the line.** None of the eight designers named a slab as the first idea; four ended on one anyway, two after losing their first idea and two after keeping it. The habit is the second idea, which the strike never sees.
+- **Yellow moved to the buttons** on several pages. The count reads the largest color on the screen, not the accent.
+
+## Run 10 — 2026-12-27 (is the stricter draw as good?; queue 106)
+
+**Written before the missing pages were built.** Run 9 counted sameness; this asks whether the pages are as good.
+
+- **Pieces:** piano tuner, wills, adult swimming and beekeepers. The new pages are Run 9's. The pages from today's draw are built fresh, because Run 8's had empty picture places. Both sides use the same copy of the skill, from before the picture rule was changed, and differ only in the draw and the sentences that describe it.
+- **Blind page:** as in Run 8: both opened before a pick unlocks, a reason for each pick, each version first on two briefs, the first brief repeated in the other order, then the two sets of four.
+- **Rule set beforehand:** the stricter draw replaces today's if it is picked on at least as many briefs and its set is called the more varied. Otherwise it stays out. If the repeat shows him choosing the position, the round does not count.
+- **Limits:** four briefs. All four new pages lost at least one idea; in use about one job in four loses none. He has seen these four clients before, with other pages.
+
