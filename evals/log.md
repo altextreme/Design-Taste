@@ -382,13 +382,24 @@ All eight are red, orange or yellow. Seven of eight headlines are slabs.
 - **Rule set beforehand:** it earns a blind round only if all of these hold: at most five of eight first screens are red, orange or yellow; no single color family leads more than three; no kind of headline face leads more than four; every struck idea stayed out; no page has script errors or runs wider than the screen. Otherwise it does not, and that is reported.
 - **Limits:** this counts sameness, not quality. A set can be varied and worse. Four of the earlier pages were built without pictures; color and type were chosen the same way. One page per brief.
 
-**Result: it passes, so it goes to a blind round. The skill is unchanged.** *(The comparison column is corrected under Run 10: half of it came from pages built with empty picture places.)* Totals only for now, because four of these pages are in that round; the table goes here when the picks are in.
+**Result: it passes, so it goes to a blind round. The skill is unchanged.** *(The comparison column is corrected under Run 10: half of it came from pages built with empty picture places.)*
 
 | Of eight first screens | Today's draw | A draw that can say no | Pass mark |
 |---|---|---|---|
 | Red, orange or yellow | 8 | 2 | 5 or fewer |
 | Largest single color family | 3 | 3 | 3 or fewer |
 | Largest kind of headline face | 7 slab | 4 slab | 4 or fewer |
+
+| Brief | First ideas named | Struck | First screen | Headline face |
+|---|---|---|---|---|
+| Bike shop | ember orange, narrow sans | color | green 95% | Sofia Sans Extra Condensed, narrow sans |
+| Movers | blue, grotesque | both | near-white 78%, then pink and wine | Besley, slab |
+| Bill splitter | green, grotesque | neither | yellow 59% | Besley, slab |
+| Science club | yellow, rounded sans | neither | yellow 68% | Solway, slab |
+| Piano tuner | felt red, sturdy text serif | type | blue 62% | Ysabeau Infant, humanist sans |
+| Wills | blue, old-style serif | type | blue 82% | Proza Libre, humanist sans |
+| Adult swimming | teal, humanist sans | both | purple 47% | Besley, slab |
+| Beekeepers | honey amber, sturdy text serif | color | blue 81% | Alegreya Sans, humanist sans |
 
 Struck ideas stayed out on all six pages that lost one. No page has script errors or runs wider than the screen. Every designer ran the draw once, and none opened the Skill tool or another folder.
 
@@ -405,7 +416,7 @@ Struck ideas stayed out on all six pages that lost one. No page has script error
 - **Rule set beforehand:** the stricter draw replaces today's if it is picked on at least as many briefs and its set is called the more varied. Otherwise it stays out. If the repeat shows him choosing the position, the round does not count.
 - **Limits:** four briefs. All four new pages lost at least one idea; in use about one job in four loses none. He has seen these four clients before, with other pages.
 
-**Correction, before any pick: the count in Run 9 was compared with the wrong pages.** The four fresh pages from today's draw do not lead with red, orange or yellow. (Their colors are listed here once the picks are in.) The same clients came out yellow or amber four times out of four in Run 8, where the brief told the designer to leave the picture places empty. With no picture to carry the subject, the color carried it. The operator wrote that both kinds of page chose color "the same way". They did not.
+**Correction, before any pick: the count in Run 9 was compared with the wrong pages.** The four fresh pages from today's draw do not lead with red, orange or yellow. Piano is indigo, wills plum, swimming pale pink with teal, bees pale blue with violet hills. The same clients came out yellow or amber four times out of four in Run 8, where the brief told the designer to leave the picture places empty. With no picture to carry the subject, the color carried it. The operator wrote that both kinds of page chose color "the same way". They did not.
 
 | Eight pages built the normal way | Today's draw (Run 7 and these four) | A draw that can say no |
 |---|---|---|
@@ -415,4 +426,21 @@ Struck ideas stayed out on all six pages that lost one. No page has script error
 - Four against two, and six against four, on eight pages each, is well inside luck. **Nothing here shows that the stricter draw makes pages more varied.** It passed a fixed mark that today's draw would have passed on color as well.
 - The slab habit is the one that survives: 6 of 8 the normal way, 11 of 12 before.
 - **Bar raised for this round, before any pick:** the case for the change is weaker, so it now has to be picked on *more* briefs than today's draw, and its set has to be called the more varied. A tie on either leaves the skill alone.
+
+**Result: 2 to 2, and the set from today's draw was called the more varied. The stricter draw stays out.** It fails the raised bar and the first one.
+
+| Brief | Picked | Made with | Reasons |
+|---|---|---|---|
+| Piano tuner | Version 1 | today's draw | color, pictures, layout, fits the client: "Version 2 was too monochromatic and version 1 is far more intersting." |
+| Wills | Version 2 | the stricter draw | fits the client: "version 1 was a bit too playful for a lawyer. Wills are a bit more serious and involve end of life. Version 2 strikes a nice balance between being friendly and still professional." |
+| Adult swimming | Version 1 | the stricter draw | color, pictures, layout |
+| Beekeepers | Version 2 | today's draw | color, pictures, layout, fits the client, other felt generic |
+| Piano tuner again, order swapped | Version 2 | today's draw, the same page as before | |
+| Which set looks like four clients | Set 1 | today's draw | |
+
+- **Order did not decide it.** His picks went 1, 2, 1, 2, and the repeat gave the same page from the other position.
+- **Today's draw has now had its set called the more varied twice,** in Run 7 against no draw and here against the stricter one, each time with the briefs split 2 to 2. That is a reason to leave it alone, not proof that it works.
+- **"Too monochromatic" again, unprompted.** He said it about pictures after Run 8 and here about a whole page of blue steel. The picture rule already says it; these pages were built from a copy made before that was added.
+- **Tone on the wills page agrees with R173:** for legal work a playful look needs a brief that asks for it, and this one did not.
+- **Nobody but the operator has raised slab headlines.** Three of the four pages he picked have one, and he never tapped "Type". Run 8 showed what comes of treating the operator's worry as his. Do not test it unless he says it bothers him.
 
