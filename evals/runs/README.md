@@ -9,3 +9,5 @@
 `run-7-sealed.tgz` holds the 8 pieces of Run 7 (the skill with and without `scripts/draw.mjs`, four briefs), `mapping.json` (which version made each folder) and `order.json` (which folder was shown as version 1 or 2, and which version each set in the last question came from). It was sealed until the picks were in on 2026-12-27; the result is in [the log](../log.md).
 
 `run-8-sealed.tgz` holds the 8 pieces of Run 8 (today's picture rule against the proposed one, on four shared pages), each with `page-before.html` (the page before its pictures), `mapping.json` (which rule made each folder) and `order.json` (which folder was shown as version 1 or 2, and which rule each set in the last question came from). It was sealed until the picks were in on 2026-12-27; the result is in [the log](../log.md).
+
+`run-10-sealed.tgz` holds the 8 pages of Run 10 (today's draw against one that can strike a first idea, four briefs), `mapping.json` (which draw made each folder) and `order.json` (which folder was shown as version 1 or 2, and which draw each set in the last question came from). **Sealed until the picks are in.**

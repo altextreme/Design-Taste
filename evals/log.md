@@ -325,7 +325,7 @@ Anthony asked for "taste", not recipes, so the presets now say what a tone needs
 - **Rule set beforehand:** the new text goes in only if it is picked on more briefs than today's text and its set is not called the less varied. A tie leaves the skill alone, because the new text narrows a rule he chose. If the repeated brief shows him choosing the position and not the page, the round counts as no result.
 - **Limits:** four briefs; pictures made in code, not by an image model or a photographer.
 
-**Found while building the shared pages: the draw does not stop the habits it was written for.** All four were built with the draw and none had seen another. All four came out yellow or amber with a slab serif headline.
+**Found while building the shared pages: the draw does not stop the habits it was written for.** *(Corrected under Run 10: the yellow did not come back when the same four clients were built the normal way, so do not cite this as a color habit.)* All four were built with the draw and none had seen another. All four came out yellow or amber with a slab serif headline.
 
 | Page | Dealt | Used | The designer's reason, from the names in the code |
 |---|---|---|---|
@@ -382,7 +382,7 @@ All eight are red, orange or yellow. Seven of eight headlines are slabs.
 - **Rule set beforehand:** it earns a blind round only if all of these hold: at most five of eight first screens are red, orange or yellow; no single color family leads more than three; no kind of headline face leads more than four; every struck idea stayed out; no page has script errors or runs wider than the screen. Otherwise it does not, and that is reported.
 - **Limits:** this counts sameness, not quality. A set can be varied and worse. Four of the earlier pages were built without pictures; color and type were chosen the same way. One page per brief.
 
-**Result: it passes, so it goes to a blind round. The skill is unchanged.** Totals only for now, because four of these pages are in that round; the table goes here when the picks are in.
+**Result: it passes, so it goes to a blind round. The skill is unchanged.** *(The comparison column is corrected under Run 10: half of it came from pages built with empty picture places.)* Totals only for now, because four of these pages are in that round; the table goes here when the picks are in.
 
 | Of eight first screens | Today's draw | A draw that can say no | Pass mark |
 |---|---|---|---|
@@ -404,4 +404,15 @@ Struck ideas stayed out on all six pages that lost one. No page has script error
 - **Blind page:** as in Run 8: both opened before a pick unlocks, a reason for each pick, each version first on two briefs, the first brief repeated in the other order, then the two sets of four.
 - **Rule set beforehand:** the stricter draw replaces today's if it is picked on at least as many briefs and its set is called the more varied. Otherwise it stays out. If the repeat shows him choosing the position, the round does not count.
 - **Limits:** four briefs. All four new pages lost at least one idea; in use about one job in four loses none. He has seen these four clients before, with other pages.
+
+**Correction, before any pick: the count in Run 9 was compared with the wrong pages.** The four fresh pages from today's draw do not lead with red, orange or yellow: they are indigo, plum, pale pink with teal, and pale blue with violet hills. The same clients came out yellow or amber four times out of four in Run 8, where the brief told the designer to leave the picture places empty. With no picture to carry the subject, the color carried it. The operator wrote that both kinds of page chose color "the same way". They did not.
+
+| Eight pages built the normal way | Today's draw (Run 7 and these four) | A draw that can say no |
+|---|---|---|
+| Red, orange or yellow | 4, all from Run 7 | 2 |
+| Slab headline | 6 | 4 |
+
+- Four against two, and six against four, on eight pages each, is well inside luck. **Nothing here shows that the stricter draw makes pages more varied.** It passed a fixed mark that today's draw would have passed on color as well.
+- The slab habit is the one that survives: 6 of 8 the normal way, 11 of 12 before.
+- **Bar raised for this round, before any pick:** the case for the change is weaker, so it now has to be picked on *more* briefs than today's draw, and its set has to be called the more varied. A tie on either leaves the skill alone.
 
