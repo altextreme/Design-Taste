@@ -93,7 +93,7 @@ State a conflict as "X even over Y" and say which wins. Confirmed rankings, in n
 9. Protecting the original photograph even over fitting the layout.
 10. Emphasizing the preferred option even over equal treatment.
 
-**When other design guidance is also loaded** (another design skill, a house frontend-design prompt, a template's rules), his validated rules win wherever they differ. Known difference: tracked all-caps for the smallest metadata tier and short navigational eyebrows (R097, R130). Not settled, so weigh both sides: extra weight on one headline phrase (R153, rule vote skipped), and icons in cards (R102, R103 tested what goes in a card, not whether a section needs cards). Flag conflicts and propose the smallest workable change. Read other guidance for what it adds, not for what it forbids.
+**When other design guidance is also loaded** (another design skill, a house frontend-design prompt, a template's rules), his validated rules win wherever they differ. Known difference: tracked all-caps for the smallest metadata tier and short navigational eyebrows (R097, R130). Not settled, so weigh both sides: extra weight on one headline phrase (R153, rule vote skipped), and icons in cards (R102, R103 tested what goes in a card, not whether a section needs cards). Honor explicit directions within the non-negotiables. Flag conflicts and propose the smallest workable change. Read other guidance for what it adds, not for what it forbids.
 
 **Brand and concept work at different levels.** The brand guide is a box of Lego: pieces (font, color, logo) fixed, the build free. The concept carries the brand and decides everything the brand leaves open. Fresh ideas live inside a brand that still reads as itself.
 
