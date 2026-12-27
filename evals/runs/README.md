@@ -6,4 +6,4 @@
 
 `run-6-sealed.tgz` holds the 16 pieces of Run 6 (v2.17.4 against the v2.18.0 draft, one piece each on eight briefs) and `mapping.json`. It was sealed until the picks were in on 2026-12-24; the result is in [the log](../log.md). `mapping.json` gives, for each brief, which piece was shown as version 1 and which as version 2.
 
-`run-7-sealed.tgz` holds the 8 pieces of Run 7 (the skill with and without `scripts/draw.mjs`, four briefs), `mapping.json` (which version made each folder) and `order.json` (which folder was shown as version 1 or 2, and which version each set in the last question came from). **Sealed until the picks are in: do not open it.**
+`run-7-sealed.tgz` holds the 8 pieces of Run 7 (the skill with and without `scripts/draw.mjs`, four briefs), `mapping.json` (which version made each folder) and `order.json` (which folder was shown as version 1 or 2, and which version each set in the last question came from). It was sealed until the picks were in on 2026-12-27; the result is in [the log](../log.md).

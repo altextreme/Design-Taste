@@ -292,3 +292,25 @@ Anthony asked for "taste", not recipes, so the presets now say what a tone needs
 - **Rule set beforehand:** the draw stays only if it is not picked less often than the version without it, and its set is the one called more varied. Otherwise it comes out.
 - **How far to trust it:** not far. With four briefs, two equal versions would still split 3 to 1 or 4 to 0 about 6 times in 10. The rule leans against the draw because it is an unproven extra step.
 - **Checked before sealing, as totals only:** all four workers with the draw ran it, none of the other four did, none opened the key or looked outside its own folder. All eight pages load at desktop and phone width with no script errors and nothing wider than the screen.
+
+**Result: 2 to 2 on the briefs, and the set made with the draw was called more varied.** By the rule above, the draw stays, as a `default`. This does not validate it.
+
+| Brief | Shown first, and picked | Dealt idea used: color, face, opening |
+|---|---|---|
+| Bike shop | With the draw | no, yes (Aleo), no |
+| Movers | Without | yes (orange), no, yes (wide picture, text below) |
+| Bill splitter | With the draw | no, no, no |
+| Science club | Without | yes (pink), no, no |
+| Which set looks like four clients | Set 1: with the draw | |
+
+- **All five picks were the first option.** Each version came first on two briefs, so choosing the first every time gives exactly 2 to 2. If position had no pull, five firsts would come up about 1 time in 32. He gave no reasons, so real preference and a pull toward the first look the same here. Run 5 also had its picks follow position.
+- **The measurement only half agrees with his pick on variety.** `habits.mjs` finds four different openings and four different faces with the draw, against three openings and three faces without. On color it says the opposite: three of the four pages with the draw lead with red (the fourth is orange); without it they were yellow, pink, red and green.
+- **The draw changed little.** Its ideas were used in 4 of 12 places.
+
+**What neither version varies** (seen by the operator before the picks and held back so it would not sway the last question):
+
+- Seven of eight headlines are slab serifs: Aleo, Kreon, Hepta Slab, Solway, and Besley three times. The odd one out is Special Gothic Expanded One. `habits.mjs` compares names, not kinds, so it missed this.
+- All six pages with a picture use the same thick-outline cartoon with flat fills. The skill asks for hand-drawn line when a brand has no style of its own (R182) and for a drawn subject when there is no photo (R181, R187), so every client without photos gets the same illustrator.
+- Two workers who never saw each other's page reached the same idea on all four briefs: three aprons for three people, a cat on a sofa between two movers, tear-off tabs on salmon and wine, books and a sheet of paper.
+
+**For the next blind page:** ask for a reason with each pick, and show the last brief again with the order swapped, so a pull toward the first can be told from a preference.
