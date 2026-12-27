@@ -2,6 +2,16 @@
 > **Read when:** you are planning the next quiz round, or tempted to promote a `default` rule to validated.
 > Rules tagged `default` in the reference files are unvalidated. Each needs a comparison round before it is promoted into `principles/<category>.md` with its round id.
 
+## Corrections from normal work
+When Anthony corrects a choice, fix the piece, then offer to add the correction here as a question. One correction shows what was wrong once; a blind round shows whether it holds. Write it as:
+
+> **Short name.** From a correction, <date>. *Shown:* what the piece did. *Changed to:* what he asked for, and his reason in his words. *Where:* surface, audience, tone. *Test:* the one variable, everything else the same. *Might flip when:* a case where the first version could win. Dimension: `name`.
+
+- Leave out client, project and people's names: this file is public. If the case cannot be told without them, do not add it.
+- If the same correction is already here, add the date to it. Repeats go to a round first.
+- A plain mistake (a typo, a collision, something a rule already covers) is not a question. Fix it.
+- No access to this file: put the entry in the delivery note under "For a blind round".
+
 ## Queue
 Candidates that need a comparison round before promotion. Each: question, the one variable, affected file or rule, suggested dimension.
 
@@ -72,7 +82,7 @@ R150 (24, 36, 37, 43), R151 (25–27), R152 (29, 33, 34, 42, 44), and R153 (28, 
 63. **Eval harness.** Run `evals/` once (baseline, Anthropic's frontend-design skill, this skill) and record the result. Adopted from field review. Dimension: `skill-vs-baseline`.
 64. **Description trigger test.** The skill description is long (about 1,400 characters). Test it against prompts that should and should not trigger it before changing anything. Dimension: `description-triggering`.
 65. *(Answered by his stated direction, 2026-12-26, no round wanted: presets say what a tone needs and never name a typeface or palette; brand guidelines that do are followed.)* **Registers as defaults.** Do the Quiet/premium, Paper, and Broadsheet registers, and tracked-caps metadata, risk becoming the safe escape from generic AI design? Does he want a guard beyond the self-sameness test? Dimension: `register-convergence`.
-66. **Other-skill precedence.** Confirm that his validated rules beat other design guidance on headline emphasis (R153), tracked-caps labels and eyebrows (R097, R130) and icon cards (R102, R103). Dimension: `other-skill-precedence`.
+66. **Other-skill precedence.** *(He agreed on 2026-12-26 that the first and third are not proven.)* Three separate questions: one heavier phrase in a headline vs one weight throughout (R153); a section of icon cards vs the same content without cards (R102, R103); tracked-caps labels and eyebrows vs none (R097, R130). Dimension: `other-skill-precedence`.
 67. **Field-review additions, unasked.** Platform asked first; facets and anti-reference; contradiction named; coverage gaps asked not invented; replace versus branch iteration; browser-surface theming; motion gate and motion claimed, motion shown; the retouch question. Each is an adopted default with no stated reason from him. Dimension: `field-review-defaults`.
 68. *(Ask-policy part resolved 2026-10-26 by Anthony: ask when a person can answer (R149); proceed and list assumptions only when no one can.)* *(Weak-model batches 1 and 2, 2026-10-10; unvalidated, needs regression.)* Contrast numbers in non-negotiable 1; "rules are reasons, not quotas" tenet; step-0 deliverable router; verification Modes A/B/C with no "looked at" claim unless an image was viewed; `scaleY` single-function chart rule; ask-policy reconciled (proceed by default, ask only on direction, structure, format or brand). Gate: Luna x2 and Sol x2 on the seven briefs, blind Astra, against the 89.25/125 Luna baseline; roll back if lower.
 69. *(Resolved R160, with in-context screens: see item 55.)* **When does a toast beat an inline note?**

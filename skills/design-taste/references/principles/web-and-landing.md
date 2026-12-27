@@ -9,7 +9,7 @@
 - **When the headline has to shine, let type lead and shrink the photo to an inset.** Use it where the message matters more than the picture. `L2 (message-led)` · R096
 - **An eyebrow is a navigational label: small, tracked all-caps, muted.** It helps with wayfinding and stays simple. Use it when a section needs a navigational cue (a category or section name). `L2 (web)` · R097, R130
 - **Never let an eyebrow read as a second headline.** A sentence-case, headline-like eyebrow over the real heading competes with it and complicates the section. Keep eyebrows to a short label, a word or two. `L2 (web)` · R097 (partial)
-- **On a web page, set grouped items in cards that carry a graphic: an icon or an image.** A stripe-accent card could work, but he prefers a stronger graphical treatment. A plain bordered card is clean but lacks personality. `L2 (web)` · R102, R103
+- **On a web page, set grouped items in cards that carry a graphic: an icon or an image.** A stripe-accent card could work, but he prefers a stronger graphical treatment. A plain bordered card is clean but lacks personality. *Not tested:* whether a section needs a set of cards at all; the rounds held the same three items fixed. Decide that from the content first. `L2 (web)` · R102, R103
 - **Open columns separated by a rule read as a presentation slide on the web.** The same structure is right for decks (R099), so the channel decides. Avoid it on web pages. `L2 (web)` · R102 (partial; compare R099)
 - **Informational cards (landing page) carry a small plain line icon.** Very clean; it conveys information, which is the job. `L2 (web)` · R103
 - **Cards that link to another area of the site can carry photography.** The image signals a destination. `L2 (web)` · R103

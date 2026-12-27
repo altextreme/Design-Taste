@@ -458,5 +458,5 @@ These defaults came from comparing other design-guidance projects and were not p
 - **Cause before fix for dropped frames; a cheaper property that looks the same; promote layers last** (emilkowalski/skills, animation-performance). Reason in source: a fast laptop hides almost every problem, and a premature layer promotion fixes nothing while costing memory.
 - **Motion opportunity pass is a filter that reports rejections; variants diverge on a named axis** (emilkowalski/skills). Reason in source: an opportunity finder that suggests motion everywhere produces the over-animated product it exists to prevent; three tints of one idea teach nothing.
 - **Simplicity is not minimalism; mapping; navigation named for contents; confirmation for the irreversible** (Apple's design-principles talk as distilled in emilkowalski/skills).
-- **Other guidance never overrides his validated rules** (the Anthropic frontend-design list of tells conflicts with R097, R130, R153, R102, R103).
+- **Other guidance never overrides his validated rules** (the Anthropic frontend-design list of tells conflicts with R097 and R130). R153 and R102/R103 are leans, not settled wins: the headline rule vote was skipped, and the card rounds never asked whether cards were needed (queue 66).
 
